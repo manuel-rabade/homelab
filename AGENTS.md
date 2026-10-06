@@ -32,7 +32,7 @@ Authored directly in [README.md](README.md). Defines the network zones.
 
 - The section summary (see [Resúmenes de sección](#resúmenes-de-sección)), which for this section also carries the note about the tailnets: one personal and the [RHED](https://rhed.xyz) one.
 - A table `Zona | Segmento | Propósito | Medio | Políticas`, one row per zone.
-- A `### Mapa` subsection holding an ASCII diagram of how the zones connect (only the hosts that route between networks, not every host). It comes from outside this repo: maintained in [textik.com](https://textik.com) and imported as-is, so never edit or regenerate it.
+- A `### Mapa` subsection holding an ASCII diagram of how the zones connect (only the hosts that route between networks, not every host). It comes from outside this repo: maintained in [textik.com](https://textik.com) and imported as-is, so never edit or regenerate it. Its lines stay within 93 columns, the widest a code block renders on the GitHub repo page without a horizontal scrollbar: check the widest line whenever the diagram changes and warn when it goes over, rather than fixing it here.
 
 Keep zone codes in backticks. Update the table when a zone is added or removed.
 
