@@ -113,6 +113,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;19,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-19-dns-local-por-salon-corona) | [la-esperanza](hosts/la-esperanza/) | Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a `salon-corona` con `homelab` como dominio de búsqueda, y el de Tailscale queda como secundario |
 | [Oct&nbsp;4,&nbsp;2026](hosts/la-faena/README.md#2026-10-04-instalación-de-la-faena) | [la-faena](hosts/la-faena/) | Alta del segundo hipervisor Proxmox VE, en la DMZ y conectado solo por Wi-Fi. Como una interfaz Wi-Fi no puede ser puerto de un bridge, los huéspedes quedan en una red interna ruteada detrás del host |
 | [Oct&nbsp;3,&nbsp;2026](hosts/covadonga/README.md#2026-10-03-migración-a-proxmox-ve) | [covadonga](hosts/covadonga/) | Reinstalación con Proxmox VE 9.2 para hospedar contenedores LXC y máquinas virtuales |
 | [Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga) | [covadonga](hosts/covadonga/) | Alta del mini PC dedicado a experimentar con LLMs locales. Se instaló Ubuntu Server 26.04 LTS con IP fija en la `LAN` |

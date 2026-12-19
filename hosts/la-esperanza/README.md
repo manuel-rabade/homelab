@@ -25,6 +25,7 @@
 
 ## Archivos de configuración y scripts
 
+- `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
 - [go-librespot/go-librespot.service](go-librespot/go-librespot.service): unidad systemd de usuario de go-librespot, va en `~/.config/systemd/user/`.
@@ -42,6 +43,24 @@
 Nada por ahora.
 
 ## Bitácora
+
+### 2026-12-19 DNS local por salon-corona
+
+Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a `salon-corona` y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
+
+```yaml
+      nameservers:
+        addresses:
+        - 192.168.1.1
+        search:
+        - homelab
+```
+
+```bash
+sudo netplan generate && sudo netplan apply
+```
+
+El DNS de Tailscale queda activo como secundario: systemd-resolved solo le manda el dominio de la tailnet y las búsquedas inversas de sus rangos (`100.64.0.0/10` y `fd7a:115c:a1e0::/48`). El orden de búsqueda en `/etc/resolv.conf` queda `homelab <tailnet>.ts.net`, así que un nombre que exista en las dos redes resuelve primero a su IP local. Verificado con `getent hosts` y `resolvectl query`: `savoy`, `el-respiro` y `dux-de-venecia` resuelven por `salon-corona`, y los equipos de la tailnet por el DNS de Tailscale.
 
 ### 2026-06-28 Migración a go-librespot
 
