@@ -13,7 +13,11 @@ Tareas de mantenimiento comunes a varios hosts. Las tareas propias de cada host 
 
 Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/) y [balalaika](cloud/balalaika/). Las excepciones se anotan en la página de cada host.
 
+- [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
 - [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
 - [ ] Actualizar dotfiles (`root` y `manuel`): `git -C ~ pull`
 - [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
 - [ ] Reiniciar: `reboot`
+- [ ] Revisar que el arranque esté limpio: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p warning`
+- [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`
+  - Debe responder con `salon-corona.homelab`; si no, revisar que `homelab` esté como dominio de búsqueda.

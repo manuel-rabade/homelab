@@ -29,7 +29,7 @@
 ## Archivos de configuración y scripts
 
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
-- `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan.
+- `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 
 ## Mantenimiento

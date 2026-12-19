@@ -16,6 +16,7 @@
 
 - Host para pruebas, scripts, automatizaciones y servicios dentro de la LAN.
 - Reproductor de Spotify Connect con salida a un amplificador [Fosi Audio TB10D1](https://fosiaudio.com/es/pages/2-channel-amplifier-tb10d) y bocinas LG FBS162V.
+- Nodo de Tailscale en el tailnet personal (`VPN`).
 
 ## Referencias
 
@@ -32,12 +33,21 @@
 
 ## Mantenimiento
 
+- [ ] Revisar salud del SSD NVMe: `smartctl -a /dev/nvme0n1`
+  - `SMART overall-health self-assessment test result` debe ser `PASSED`.
+  - En `SMART/Health Information`:
+    - `Critical Warning` debe ser `0x00`.
+    - `Available Spare` debe estar muy por arriba de `Available Spare Threshold`.
+    - `Percentage Used` debe ser bajo; cerca de `100%` el SSD llegó al final de su vida útil.
+    - `Media and Data Integrity Errors` debe ser `0`.
+    - `Temperature` debe estar por debajo de `Warning Comp. Temp. Threshold` (90 °C).
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
+- [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
 
 ## Pendientes
 
-Nada por ahora.
+- [ ] Probar si un kernel nuevo corrige el audio del rt5616: quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
 

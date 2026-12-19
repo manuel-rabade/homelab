@@ -27,7 +27,8 @@
 
 ## Archivos de configuración y scripts
 
-Nada por ahora.
+- `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
+- `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda; Tailscale corre con `--accept-dns=false` para no reemplazarlo.
 
 ## Mantenimiento
 
