@@ -14,6 +14,7 @@ This repository is the source of truth for my home infrastructure.
 
 - [README.md](README.md): top-level inventory of networks, computers and devices, plus the aggregated work log.
 - [MAINTENANCE.md](MAINTENANCE.md): recurring-maintenance tasks shared by several hosts.
+- [TODO.md](TODO.md): backlog of improvements for the homelab.
 - [hosts/](hosts/): one folder per computer (e.g. [hosts/la-esperanza/](hosts/la-esperanza/)): scripts, config files and a `README.md`.
 - [cloud/](cloud/): one folder per cloud host (e.g. [cloud/balalaika/](cloud/balalaika/)): same page structure as a host, for rented VMs off the home network.
 
@@ -198,10 +199,14 @@ Rows carry no trailing period. Rows sort by the entry date, newest first, regard
 
 Checked boxes (`[x]`) are ephemeral working state for a service pass; never commit them. Task lists live unchecked in git, here and on the host pages.
 
+## TODO
+
+[TODO.md](TODO.md) is authored directly: the backlog of improvements for the homelab, roughly in priority order. It follows the format of a host's `## Pendientes`: one `- [ ]` checkbox per item, a short instruction without a trailing period, with plain sub-bullets as full sentences for context and nested checkboxes for sub-steps. An item that concerns a single host goes to that host's `## Pendientes` instead. When an item is done, remove it; the work itself is recorded in the Bitácora of the hosts it touched.
+
 ## Writing conventions
 
 - **Language**:
-  - **Spanish**: only in the documentation prose: `README.md`, `MAINTENANCE.md` and the per-host `README.md` files. This is what a human reads.
+  - **Spanish**: only in the documentation prose: `README.md`, `MAINTENANCE.md`, `TODO.md` and the per-host `README.md` files. This is what a human reads.
   - **English**: everything else: this `AGENTS.md`, commit and PR messages, config files, scripts, code, inline commands, code comments, and file/folder names.
   - Technical vocabulary stays in English inside Spanish prose when that's the norm (router, hostname, RAID 1, NAS). Literal labels stay as written (`Propósito:`, `Redes:`, `## Bitácora`, ...).
   - When writing Spanish prose, translate «repository» as «depósito», not «repositorio».
@@ -209,14 +214,14 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
 - **Lines**: let prose flow, one line per paragraph; don't hard-wrap by hand.
 - **Heading hierarchy**: host and cloud pages go `# hostname` then `## section`. Root `README.md` goes `## category` for its sections, with one exception: the `### Mapa` subsection under `## Redes`. Other `### name` subsections appear only inside host and cloud pages (`## Bitácora` entries). A `## Bitácora` entry long enough to need parts breaks into `#### name` subsections; bold text is never used as a heading.
 - **No frontmatter**: files start straight with the content.
-- **Banner**: the three top-level docs open with an ASCII-art title (figlet) instead of an `#` heading, each in its own font: `larry3d` for `README.md`, `doom` for `MAINTENANCE.md`, `terminus` for `AGENTS.md`. Host pages use a plain `# hostname`.
+- **Banner**: the four top-level docs open with an ASCII-art title (figlet) instead of an `#` heading, each in its own font: `larry3d` for `README.md`, `doom` for `MAINTENANCE.md`, `small` for `TODO.md`, `terminus` for `AGENTS.md`. Host pages use a plain `# hostname`.
 - **Backticks** for technical terms: network zones (`LAN`, `GUEST`, `IOT`, `MEDIA`, `SBC`), CIDR segments and IPs, hostnames, file paths, inline commands, and GUI app names and menu navigation paths (`App Center`, `Panel de control → Estado del sistema`).
 - **Italics** (`*…*`): only for proper names, never for general emphasis. Two cases: (a) *hipermegaRHED*, the proper name of the `RHED` overlay network - used in narrative prose (Bitácora, and the Servicios/Pendientes items tied to it); in structured fields use the backticked zone code `` `RHED` `` instead (`Redes` bullets, `Mantenimiento` tasks, the README `## Redes` table and the inventory `Redes` column), the two being synonyms. (b) The codename of a planned experiment or project, e.g. `*Museo de SBCs*`, `*Disco duro hipermegaRHED*`; when the codename embeds the network name the whole phrase stays italic.
 - **Links**: use the bare filename or path as link text, without backticks (`[README.md](README.md)`). Internal references by anchor; external links to official documentation or repositories under `## Referencias`. A page may still link its own hosted sites or services inline in `## Servicios`.
 - **Sub-bullets** nest 2 spaces.
 - **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally.
 - **Lists** with `-`; checkboxes `- [ ]` for maintenance and pending tasks.
-- **Fenced code blocks** for multi-line commands, scripts or configuration; inline backticks for a single command. Warn when an opening fence has no language tag (`bash` for shell, `yaml`, `markdown`, ...); the only blocks that stay language-less are the figlet banners of the three top-level docs and the imported ASCII network diagram in `README.md`.
+- **Fenced code blocks** for multi-line commands, scripts or configuration; inline backticks for a single command. Warn when an opening fence has no language tag (`bash` for shell, `yaml`, `markdown`, ...); the only blocks that stay language-less are the figlet banners of the four top-level docs and the imported ASCII network diagram in `README.md`.
 - **Tone**: concise and technical; no filler. OS versions and hardware models always specific and linked.
 
 ## Commits
@@ -233,6 +238,17 @@ English, like everything outside the documentation prose. A commit reads:
 - **Changing a commit keeps its dates**: when I ask to change an existing commit, its content or its message, only what I asked for changes. Both of its dates, the author date and the committer date, stay exactly as they were, and so do the author and committer. A plain `git commit --amend` or `git rebase` keeps the author date but resets the committer date to now, so rebuild the commit with `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` taken from the original, rebuild the commits after it the same way, and then check that every rebuilt commit's header and message match the original. Only the hashes may change.
 
 PR messages follow the same voice.
+
+### Before a commit
+
+Before proposing a commit, check what it touches:
+
+1. **Derived views**: the tables in [README.md](README.md) match the host pages that changed: inventory cells, and for the Bitácora the date, anchor and order of each row, with one row per entry. The `## Linux` host list in [MAINTENANCE.md](MAINTENANCE.md) matches the hosts that link it.
+2. **Section summaries**: each summary paragraph in [README.md](README.md) still agrees with the content below it (see [Resúmenes de sección](#resúmenes-de-sección)).
+3. **Writing conventions**: no em or en dashes, link text without backticks, every fenced block tagged with its language, trailing periods by line kind, Spanish only in the documentation prose and «depósito» for repository (see [Writing conventions](#writing-conventions)).
+4. **Links**: internal links and anchors resolve, and new or changed external links respond. When a site refuses automated checks, say so instead of assuming the link works.
+5. **Public repository**: the check in [Public repository](#public-repository).
+6. **Report**: when proposing the commit, say what was checked and what could not be.
 
 ## Remote hosts
 

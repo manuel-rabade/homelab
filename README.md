@@ -11,6 +11,7 @@
 Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [dispositivos](#dispositivos-iot-y-multimedia) y [servicios cloud](#servicios-cloud), más la [bitácora](#bitácora) del trabajo hecho en cada host.
 
 - [MAINTENANCE.md](MAINTENANCE.md): tareas de mantenimiento comunes a varios hosts.
+- [TODO.md](TODO.md): pendientes de mejora del homelab.
 - [LICENSE](LICENSE): licencia del depósito (CC0 1.0).
 
 ## Redes
