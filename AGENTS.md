@@ -16,7 +16,6 @@ This repository is the source of truth for my home infrastructure.
 - [MAINTENANCE.md](MAINTENANCE.md): aggregated recurring-maintenance checklist.
 - [hosts/](hosts/): one folder per computer (e.g. [hosts/la-esperanza/](hosts/la-esperanza/)): scripts, config files and a `README.md`.
 - [cloud/](cloud/): one folder per cloud host (e.g. [cloud/balalaika/](cloud/balalaika/)): same page structure as a host, for rented VMs off the home network.
-- [deprecated/](deprecated/): retired computers and configurations.
 
 Each host's `hosts/hostname/README.md` (and each cloud host's `cloud/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Servicios Cloud` and `## Bitácora` tables in [README.md](README.md), and the sections in [MAINTENANCE.md](MAINTENANCE.md), are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
 
