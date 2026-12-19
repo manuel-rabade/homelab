@@ -77,7 +77,7 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
        - Antes de reiniciar, detener go-librespot: `systemctl --user stop go-librespot`.
      - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
      ```
-7. `## Pendientes`: one-off or future tasks for this host.
+7. `## Pendientes`: one-off or future tasks for this host, once decided; ideas still being evaluated go to [TODO.md](TODO.md) (see [TODO](#todo)).
 8. `## Bitácora`: work log, newest entry on top. Each entry is `### YYYY-MM-DD título corto` followed by a summary; commands go in fenced code blocks. Every entry also gets a row in the [Bitácora](#bitácora) table of [README.md](README.md): add it in the same edit that adds the entry.
 
 Template:
@@ -201,7 +201,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
 
 ## TODO
 
-[TODO.md](TODO.md) is authored directly: the backlog of improvements for the homelab, roughly in priority order. It follows the format of a host's `## Pendientes`: one `- [ ]` checkbox per item, a short instruction without a trailing period, with plain sub-bullets as full sentences for context and nested checkboxes for sub-steps. An item that concerns a single host goes to that host's `## Pendientes` instead. When an item is done, remove it; the work itself is recorded in the Bitácora of the hosts it touched.
+[TODO.md](TODO.md) is authored directly: the backlog of improvements for the homelab, roughly in priority order. It follows the format of a host's `## Pendientes`: one `- [ ]` checkbox per item, a short instruction without a trailing period, with plain sub-bullets as full sentences for context and nested checkboxes for sub-steps. An item that concerns a single host goes to that host's `## Pendientes` instead, unless it is still hypothetical: an idea to evaluate rather than decided work (a migration, a replacement, an experiment) stays here, naming the host in the item, so a host page only carries work that is actually planned. When an item is done, remove it; the work itself is recorded in the Bitácora of the hosts it touched.
 
 ## Writing conventions
 
