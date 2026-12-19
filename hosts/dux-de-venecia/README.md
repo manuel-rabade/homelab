@@ -31,10 +31,7 @@ Nada por ahora.
 
 ## Mantenimiento
 
-- [ ] Revisar uso de disco: `df -h`
-- [ ] Actualizar dotfiles (`root` y `manuel`): `git -C ~ pull`
-- [ ] Actualizar paquetes: `apt update && apt upgrade`
-- [ ] Reiniciar: `reboot`
+- [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
 - [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 

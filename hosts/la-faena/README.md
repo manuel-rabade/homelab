@@ -30,13 +30,11 @@
 
 ## Mantenimiento
 
-- [ ] Revisar uso de disco: `df -h -t ext4`
-- [ ] Revisar el enlace Wi-Fi: `iw dev nic1 link`
-- [ ] Actualizar paquetes: `apt update && apt full-upgrade`
-- [ ] Reiniciar: `reboot`
+Nada por ahora.
 
 ## Pendientes
 
+- [ ] Definir las tareas de mantenimiento de Proxmox VE
 - [ ] Configurar la ruta hacia `VPS`
 - [ ] Desactivar el ahorro de energía del Wi-Fi
 - [ ] Definir las reglas de firewall

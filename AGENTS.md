@@ -13,11 +13,11 @@ Guide for maintaining this repository's documentation. Read it before adding or 
 This repository is the source of truth for my home infrastructure.
 
 - [README.md](README.md): top-level inventory of networks, computers and devices, plus the aggregated work log.
-- [MAINTENANCE.md](MAINTENANCE.md): aggregated recurring-maintenance checklist.
+- [MAINTENANCE.md](MAINTENANCE.md): recurring-maintenance tasks shared by several hosts.
 - [hosts/](hosts/): one folder per computer (e.g. [hosts/la-esperanza/](hosts/la-esperanza/)): scripts, config files and a `README.md`.
 - [cloud/](cloud/): one folder per cloud host (e.g. [cloud/balalaika/](cloud/balalaika/)): same page structure as a host, for rented VMs off the home network.
 
-Each host's `hosts/hostname/README.md` (and each cloud host's `cloud/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Servicios Cloud` and `## Bitácora` tables in [README.md](README.md), and the sections in [MAINTENANCE.md](MAINTENANCE.md), are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
+Each host's `hosts/hostname/README.md` (and each cloud host's `cloud/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Servicios Cloud` and `## Bitácora` tables in [README.md](README.md) are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
 
 ## Resúmenes de sección
 
@@ -64,7 +64,7 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
 3. `## Servicios`: what the host runs. One bullet per service, each a full sentence ending in a period. A service another host consumes takes a sub-bullet per consumer, `- [hostname](../hostname/): qué hace por ese host.`, also a full sentence with its period. See [hosts/barba-azul/README.md](hosts/barba-azul/README.md).
 4. `## Referencias`: external links (official docs, repos).
 5. `## Archivos de configuración y scripts`: the host's configuration and scripts - repo files in the folder (filename linked), relevant on-host config paths, and the paths a script reads or writes when they matter for maintenance (its token file, its log), all backticked and each with a short description. Write on-host paths with `~/` when they sit in a user's home, absolute otherwise.
-6. `## Mantenimiento`: recurring service checklist, task definitions only, boxes left unchecked. Aggregated into [MAINTENANCE.md](MAINTENANCE.md). Each task names where it is done:
+6. `## Mantenimiento`: recurring service checklist, task definitions only, boxes left unchecked. Tasks shared by several hosts live in [MAINTENANCE.md](MAINTENANCE.md) instead: a host they apply to opens the section with a task linking there (`` - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux) ``), notes any exception and its reason as a plain sub-bullet beneath it, and lists only its own tasks after it. Each task names where it is done:
    - Shell host: an inline command (`` Tarea: `comando` ``).
    - GUI appliance: point at the UI instead - a single app or section woven in with a preposition (`` Revisar estado en `Almacenamiento e instantáneas` ``), or a multi-step navigation path as `` Tarea: `Menú → Submenú → Opción` ``. See [hosts/el-respiro/README.md](hosts/el-respiro/README.md) for a GUI-appliance example.
    - Trailing period depends on the kind of line, not how deeply it is nested. A task (a checkbox line, `- [ ]`) is a short instruction and takes no period, even when nested under another task. A plain sub-bullet (`-`, no checkbox) that adds a note about its task is a full sentence and ends with a period. Example in [hosts/el-respiro/README.md](hosts/el-respiro/README.md): the nested SMART `- [ ]` checkbox has no period, while the `-` note beneath it listing which attributes to watch does.
@@ -131,7 +131,7 @@ Strip the trailing period from every cell. When you add or retire a cloud host, 
 
 ### Cloud host page
 
-Each cloud host has a folder `cloud/hostname/` whose `README.md` is its source of truth. It follows the same section order and rules as a [host page](#host-page), and its `## Mantenimiento` is aggregated into [MAINTENANCE.md](MAINTENANCE.md) alongside the computers. Only the identity bullets differ: `Proveedor`, `Instancia` and a plain `IP:` bullet replace the physical `Hardware` and the zone-based `Redes`.
+Each cloud host has a folder `cloud/hostname/` whose `README.md` is its source of truth. It follows the same section order and rules as a [host page](#host-page), and its `## Mantenimiento` links the shared tasks in [MAINTENANCE.md](MAINTENANCE.md) the same way. Only the identity bullets differ: `Proveedor`, `Instancia` and a plain `IP:` bullet replace the physical `Hardware` and the zone-based `Redes`.
 
 Template:
 
@@ -183,9 +183,12 @@ Rows carry no trailing period. Rows sort by the entry date, newest first, regard
 
 ## Maintenance checklist
 
-[MAINTENANCE.md](MAINTENANCE.md) is a derived view: the recurring service checklist for all hosts. It lists **every** host, computers first then cloud hosts, one `## hostname` section in the same order as the `## Computadoras y Equipos` and `## Servicios Cloud` tables, copying that host's `## Mantenimiento` verbatim (including nested checkboxes and fenced commands). A host with no recurring tasks shows `Nada por ahora.`.
+[MAINTENANCE.md](MAINTENANCE.md) is authored directly: it holds the maintenance tasks shared by several hosts, while each host page keeps the tasks that are its own. One `## group` section per group of hosts (`## Linux` for the Linux hosts that share the same routine), opening with a sentence that lists the hosts it applies to, linked, in the order of the inventory tables, followed by the checklist under the same rules as a host page's `## Mantenimiento`.
 
-Checked boxes (`[x]`) are ephemeral working state for a service pass; never sync them back to the host page. Task lists live unchecked in git on both sides.
+- A task moves here only when it is the same on every host of the group. A host that does it differently keeps the shared task and notes the exception on its own page, with the reason.
+- When a host joins or leaves a group, update the host list here and the linking task on the host page in the same edit.
+
+Checked boxes (`[x]`) are ephemeral working state for a service pass; never commit them. Task lists live unchecked in git, here and on the host pages.
 
 ## Writing conventions
 
