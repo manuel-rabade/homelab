@@ -6,9 +6,9 @@
   - 16 GB DDR4 RAM
   - 1 TB SSD NVMe [Kingston NV3](https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd)
   - 2 × 16 TB SATA RAID 1
-    - [Toshiba N300](https://www.toshiba-storage.com/products/toshiba-n300-nas-hard-drive/)
+    - [Toshiba N300](https://www.toshiba-storage.com/products/toshiba-internal-hard-drives-n300/)
     - [WD Gold](https://www.westerndigital.com/products/internal-drives/wd-gold-sata-hdd)
-  - 16 TB USB 3.0 [Seagate Expansion Desktop](https://www.seagate.com/products/external-hard-drives/desktop-drives/expansion-desktop/)
+  - 16 TB USB 3.0 [Seagate Expansion Desktop](https://www.seagate.com/products/external-hard-drives/expansion-desktop-hard-drive/)
   - 2 Ethernet 2.5G
 - OS: [QTS](https://www.qnap.com/la/operating-system/qts) 5.2
 - Redes:
