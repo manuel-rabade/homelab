@@ -64,10 +64,18 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
 3. `## Servicios`: what the host runs. One bullet per service, each a full sentence ending in a period. A service another host consumes takes a sub-bullet per consumer, `- [hostname](../hostname/): qué hace por ese host.`, also a full sentence with its period. See [hosts/barba-azul/README.md](hosts/barba-azul/README.md).
 4. `## Referencias`: external links (official docs, repos).
 5. `## Archivos de configuración y scripts`: the host's configuration and scripts - repo files in the folder (filename linked), relevant on-host config paths, and the paths a script reads or writes when they matter for maintenance (its token file, its log), all backticked and each with a short description. Write on-host paths with `~/` when they sit in a user's home, absolute otherwise.
-6. `## Mantenimiento`: recurring service checklist, task definitions only, boxes left unchecked. Tasks shared by several hosts live in [MAINTENANCE.md](MAINTENANCE.md) instead: a host they apply to opens the section with a task linking there (`` - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux) ``), notes any exception and its reason as a plain sub-bullet beneath it, and lists only its own tasks after it. Each task names where it is done:
+6. `## Mantenimiento`: recurring service checklist, task definitions only, boxes left unchecked. Tasks shared by several hosts live in [MAINTENANCE.md](MAINTENANCE.md) instead. The list runs top to bottom, and a host they apply to places a task linking there (`` - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux) ``) at the point where they belong, with its own tasks above it (done before) or below it (done after). Plain sub-bullets beneath that task note any exception and its reason, or a step of the host's own that goes in the middle of the shared tasks. Each task names where it is done:
    - Shell host: an inline command (`` Tarea: `comando` ``).
    - GUI appliance: point at the UI instead - a single app or section woven in with a preposition (`` Revisar estado en `Almacenamiento e instantáneas` ``), or a multi-step navigation path as `` Tarea: `Menú → Submenú → Opción` ``. See [hosts/el-respiro/README.md](hosts/el-respiro/README.md) for a GUI-appliance example.
    - Trailing period depends on the kind of line, not how deeply it is nested. A task (a checkbox line, `- [ ]`) is a short instruction and takes no period, even when nested under another task. A plain sub-bullet (`-`, no checkbox) that adds a note about its task is a full sentence and ends with a period. Example in [hosts/el-respiro/README.md](hosts/el-respiro/README.md): the nested SMART `- [ ]` checkbox has no period, while the `-` note beneath it listing which attributes to watch does.
+   - Example of a host with a step before the shared tasks, one in the middle of them and one after:
+
+     ```markdown
+     - [ ] Avisar que el host se va a reiniciar
+     - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
+       - Antes de reiniciar, detener go-librespot: `systemctl --user stop go-librespot`.
+     - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
+     ```
 7. `## Pendientes`: one-off or future tasks for this host.
 8. `## Bitácora`: work log, newest entry on top. Each entry is `### YYYY-MM-DD título corto` followed by a summary; commands go in fenced code blocks. Every entry also gets a row in the [Bitácora](#bitácora) table of [README.md](README.md): add it in the same edit that adds the entry.
 
@@ -218,5 +226,32 @@ English, like everything outside the documentation prose. A commit reads:
 - **Subject**: one line in the imperative mood, capitalized, no trailing period, kept short (around 50-70 characters). It names the change as a whole (`Add per-section summaries to README and document the convention`).
 - **Body**: separated from the subject by a blank line, present whenever the change needs explaining. Unlike the documentation prose, commit bodies **are** hard-wrapped by hand, at around 72 columns. Open with a sentence on the what and why, then continue as prose paragraphs or a `-` bullet list. When several files or areas change, lead each bullet with the one it touches (`README.md:`, `AGENTS.md:`, `cloud/balalaika/README.md:`). Backtick technical terms as in the docs (`### Mapa`, `IOT`, `git -C ~ pull`).
 - **No trailers**: the message ends with the body. Never credit an assistant (no `Co-Authored-By:` line) and never link back to an assistant session (no `Claude-Session:` line or similar).
+- **Nothing staged ahead of time**: I decide what goes in and when. Changes stay in the working tree, without `git add`, until the commit is approved.
+- **Every commit confirmed on its own**: before committing, propose the message and the changes that go in (and what stays out), then wait for an explicit yes to that exact version. A reply with an adjustment is not approval: apply it and ask again. Approving one commit doesn't cover the next, and rewording a commit message needs the same confirmation.
+- **Only this session's changes**: several sessions work in parallel on the same tree, so a commit takes only what this session changed. A file that also holds another session's changes is staged in parts (a patch applied with `git apply --cached`), and its `git diff` is checked again right before staging: another session may have touched it between the proposal and the commit.
+- **No `.gitignore` changes on my own initiative**: if something looks like it should be ignored, ask first and let me decide.
+- **Changing a commit keeps its dates**: when I ask to change an existing commit, its content or its message, only what I asked for changes. Both of its dates, the author date and the committer date, stay exactly as they were, and so do the author and committer. A plain `git commit --amend` or `git rebase` keeps the author date but resets the committer date to now, so rebuild the commit with `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` taken from the original, rebuild the commits after it the same way, and then check that every rebuilt commit's header and message match the original. Only the hashes may change.
 
 PR messages follow the same voice.
+
+## Remote hosts
+
+Whenever a task involves a remote machine (a host or cloud host reached over SSH, a web UI, an API, or any other channel), confirm with me before making any change there: state the exact commands or actions and the host they target, then wait for my explicit go-ahead. Read-only inspection (checking status, reading config files and logs) needs no confirmation. An approval covers only the changes it names: anything new, or a retry after a failure, needs its own confirmation.
+
+### Maintenance passes
+
+When I ask for maintenance on a host, run its checklist with me step by step:
+
+- **Order**: follow the host's `## Mantenimiento` list from top to bottom (see step 6 of the [host page](#host-page), with its example). When the list reaches the task linking [MAINTENANCE.md](MAINTENANCE.md), run the shared tasks there, in their order, fitting in any step that a note beneath that task places among them.
+- **One task at a time**: before each task, state the exact command or action and wait for my go-ahead; after it, report the result and wait for my OK before the next one. Unlike the rule above, this covers read-only checks too. Never run two tasks together or skip one without asking.
+- **After the reboot**: as a step of its own, check that every service in the host's `## Servicios` is running again, and report any that is not before going on.
+
+## Public repository
+
+This repository is public on GitHub. Before writing anything into it, and again before every commit, check that the change exposes nothing private or that could weaken the security of the infrastructure. When in doubt, leave it out and ask me.
+
+- **Never**: secrets of any kind (passwords, API keys, tokens, auth keys, private keys, Wi-Fi passphrases, recovery codes), even in an example or a command; public IPs of the home connection; the tailnet name (`*.ts.net`), device tailnet IPs and node keys; MAC addresses and serial numbers; account emails and usernames on external services; personal data of other people.
+- **Use placeholders** when a command or config needs one of the above (`<tailnet>.ts.net`, `<token>`), and point at the on-host path where the real value lives instead of copying it.
+- **Already accepted**: private LAN addresses and segments (`192.168.x.y`), hostnames, the local domain `homelab`, hardware models and OS versions. These are the inventory this repository exists for.
+- **Config files pulled from a host** are read in full and scrubbed before they are added: strip or replace every value covered above.
+- **Untracked scratch files** in the working tree (notes, dumps, lists) stay out of commits unless I ask for them, and get reviewed like any other change when I do.
