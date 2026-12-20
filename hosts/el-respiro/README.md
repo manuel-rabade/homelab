@@ -13,12 +13,14 @@
 - OS: [QTS](https://www.qnap.com/la/operating-system/qts) 5.2
 - Redes:
   - `LAN` 192.168.1.3
+  - `VPN` tailnet
 
 ## Servicios
 
 - Servidor de archivos SMB para la red local.
 - Servidor multimedia [Jellyfin](https://jellyfin.org), puerto `8096`.
 - Respaldo automático de datos al disco externo.
+- Nodo de Tailscale en el tailnet personal (`VPN`).
 
 ## Referencias
 
@@ -77,7 +79,9 @@
   - [ ] Verificar el contenedor de Jellyfin: `Container Station → Containers`
     - `jellyfin` debe estar en `Running`, y la pestaña `Logs` del panel inferior debe terminar sin errores después de `Startup complete`.
   - [ ] Abrir una carpeta compartida por SMB
-    - Fuera de casa, listar los shares desde `la-esperanza`, que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
+    - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde `la-esperanza`, que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
+  - [ ] Verificar Tailscale desde una computadora del tailnet: `tailscale ping el-respiro`
+    - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de QuFirewall.
   - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
     - Es una línea agregada a mano en un archivo que QTS administra y puede reescribir; para reponerla, ver la [Bitácora del 2026-08-16](#programación-periódica).
 - [ ] Revisar de nuevo las alertas en la campana de la barra superior
@@ -90,15 +94,23 @@
 - [ ] Configurar instantáneas.
 - [ ] Actualizar Jellyfin.
 - [ ] Automatizar el respaldo de las demás computadoras hacia el-respiro.
-- [ ] Averiguar por qué la copia de seguridad programada de la configuración no genera archivos desde el 2026-08-23
-  - La programación de `Control Panel → System → Backup / Restore` está activa y cron corre `/usr/local/sbin/qmigrate pack --schedule` a diario a las 03:00, pero `/share/backups/el-respiro` no recibe archivos desde entonces.
-  - Hipótesis 1: no hubo cambios. QTS no crea un respaldo nuevo si la configuración no cambió desde el anterior, y guarda como máximo 10, reemplazando el más viejo.
-  - Hipótesis 2: falla en cron. `qmigrate` arranca con `#!/usr/bin/env python` y Python solo existe en `/usr/local/bin`. Con un `PATH` sin esa carpeta muere con `env: can't execute 'python2.7'`, lo que se reproduce con `sudo env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /usr/local/sbin/qmigrate pack --schedule`. Falta confirmar que ese sea el `PATH` real de cron.
-  - [ ] Revisar si el 2026-12-20 apareció un archivo nuevo en `/share/backups/el-respiro`
-    - La configuración cambió el 2026-12-19 (idioma, Security Center, QTS 5.2.11) y a propósito no se hizo `Back Up Now`, para no arruinar la prueba. Si el archivo aparece, la programación funciona y se cierra este pendiente; si no, se descarta la hipótesis 1.
-  - [ ] Si no apareció, respaldar a mano con `Back Up Now` y reportarlo a QNAP con esta evidencia
+- [ ] Monitorear la copia de seguridad programada de la configuración
+  - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
+  - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración
 
 ## Bitácora
+
+### 2026-12-19 Tailscale y mantenimiento a fondo
+
+Se instaló Tailscale desde `App Center` y la NAS quedó como nodo del tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo desde fuera de casa.
+
+El perfil activo de QuFirewall, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
+
+De paso se hizo un mantenimiento a fondo:
+
+- QTS pasó de 5.2.9 a 5.2.11, junto con seis apps. Como la NAS llevaba encendida desde septiembre, QTS se reinició primero sin instalar nada y hubo que volver a dar `Update` al regresar.
+- El `Security Checkup` programado no corría desde el 2026-06-30: la autorización de la cuenta `Log On As` había caducado (`Authorization Expired`) y la programación aparecía como `Unavailable`, con una alerta cada semana. Se renovó con `Apply` en el icono de calendario, la programación quedó los viernes a las 03:00 y el escaneo, ya con todo actualizado, salió `No risk detected`.
+- La carpeta `backups`, donde QTS guarda los respaldos de su configuración, no estaba en ningún trabajo de HBS y solo vivía en el RAID. Se agregó a `Backup RAID`, que la copia a `Backup/RAID/backups` en el disco externo.
 
 ### 2026-08-16 respaldo automático al disco externo
 

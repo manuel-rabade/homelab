@@ -69,7 +69,7 @@ Las computadoras administradas del hogar, excluyendo las personales. Cada una co
 | --------------------------------- | ----------- | ---------------------------------------------------------------- | --- | --- |
 | [salon-corona](hosts/salon-corona/)     | Router y AP | [GL.iNet GL-MT6000](https://www.gl-inet.com/products/gl-mt6000/) | [OpenWrt](https://openwrt.org) 24 | `LAN`&nbsp;192.168.1.1<br>`GUEST`&nbsp;192.168.2.1<br>`IOT`&nbsp;192.168.3.1<br>`MEDIA`&nbsp;192.168.4.1 |
 | [la-esperanza](hosts/la-esperanza/)     | Laboratorio LAN | [NanoPC T6 LTS](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=292) | [Armbian](https://armbian.com) 26 (trixie) | `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet |
-| [el-respiro](hosts/el-respiro/)         | NAS         | [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e) | [QTS](https://www.qnap.com/la/operating-system/qts) 5.2 | `LAN`&nbsp;192.168.1.3 |
+| [el-respiro](hosts/el-respiro/)         | NAS         | [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e) | [QTS](https://www.qnap.com/la/operating-system/qts) 5.2 | `LAN`&nbsp;192.168.1.3<br>`VPN`&nbsp;tailnet |
 | [barba-azul](hosts/barba-azul/)         | Hub IoT     | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [Home Assistant OS](https://www.home-assistant.io) 18 | `LAN`&nbsp;192.168.1.4<br>`IOT`&nbsp;192.168.3.3 |
 | [covadonga](hosts/covadonga/)           | Hipervisor LAN | [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.2 (trixie) | `LAN`&nbsp;192.168.1.5 |
 | [savoy](hosts/savoy/)                   | Laboratorio DMZ | [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [Armbian](https://armbian.com) 26 (trixie) | `GUEST`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1<br>`RHED`&nbsp;tailnet |
@@ -114,6 +114,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;19,&nbsp;2026](hosts/el-respiro/README.md#2026-12-19-tailscale-y-mantenimiento-a-fondo) | [el-respiro](hosts/el-respiro/) | Tailscale conecta la NAS al tailnet personal (`VPN`) y QTS pasó a 5.2.11. Se reparó el `Security Checkup`, que no corría desde junio por una autorización caducada, y la carpeta `backups` se sumó a la copia al disco externo |
 | [Dic&nbsp;19,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-19-dns-local-por-salon-corona) | [la-esperanza](hosts/la-esperanza/) | Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a `salon-corona` con `homelab` como dominio de búsqueda, y el de Tailscale queda como secundario |
 | [Oct&nbsp;4,&nbsp;2026](hosts/la-faena/README.md#2026-10-04-instalación-de-la-faena) | [la-faena](hosts/la-faena/) | Alta del segundo hipervisor Proxmox VE, en la DMZ y conectado solo por Wi-Fi. Como una interfaz Wi-Fi no puede ser puerto de un bridge, los huéspedes quedan en una red interna ruteada detrás del host |
 | [Oct&nbsp;3,&nbsp;2026](hosts/covadonga/README.md#2026-10-03-migración-a-proxmox-ve) | [covadonga](hosts/covadonga/) | Reinstalación con Proxmox VE 9.2 para hospedar contenedores LXC y máquinas virtuales |

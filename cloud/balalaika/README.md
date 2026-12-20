@@ -37,6 +37,7 @@ Nada por ahora.
 ## Pendientes
 
 - [ ] Conectar a tailnet `VPN`
+  - Es un servidor expuesto a internet: conectarlo con ACLs de Tailscale que limiten a qué nodos del homelab puede llegar.
 
 ## Bitácora
 
