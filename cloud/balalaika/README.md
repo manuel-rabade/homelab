@@ -28,7 +28,7 @@ Nada por ahora.
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
-  - No aplica la verificación del DNS local: `balalaika` está fuera del homelab.
+  - No aplican la revisión de `/etc/hosts` ni la verificación del DNS local: `balalaika` está fuera del homelab.
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 - [ ] Revisar la vigencia de los certificados SSL: `certbot certificates`
 - [ ] Verificar que los sitios web respondan correctamente
