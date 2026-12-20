@@ -18,7 +18,7 @@
 ## Servicios
 
 - Servidor de archivos SMB para la red local.
-- Servidor multimedia [Jellyfin](https://jellyfin.org), puerto `8096`.
+- Servidor multimedia Jellyfin, puerto `8096`.
 - Respaldo automático de datos al disco externo.
 - Nodo de Tailscale en el tailnet personal (`VPN`).
 
@@ -95,7 +95,6 @@
 - [ ] Configurar reglas de alerta para eventos SMART, de temperatura y del ventilador
 - [ ] Configurar instantáneas
 - [ ] Actualizar Jellyfin
-- [ ] Automatizar el respaldo de las demás computadoras hacia el-respiro
 - [ ] Monitorear la copia de seguridad programada de la configuración
   - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
   - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración

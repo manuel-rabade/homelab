@@ -44,7 +44,7 @@ Nada por ahora.
 
 ### 2026-10-04 Instalación de la-faena
 
-Segundo hipervisor Proxmox VE, este en la DMZ y conectado solo por Wi-Fi. Una interfaz Wi-Fi en modo cliente no puede ser puerto de un bridge, así que el `vmbr0` del instalador no sirve: el equipo sale por la tarjeta Wi-Fi con IP fija 192.168.2.3 y los huéspedes viven en una red interna ruteada, 192.168.7.0/24, con direcciones fijas. Falta la ruta hacia esa red, así que por ahora los huéspedes no tienen salida.
+Segundo hipervisor Proxmox VE, este en la DMZ y conectado solo por Wi-Fi. Una interfaz Wi-Fi en modo cliente no puede ser puerto de un bridge, así que el `vmbr0` del instalador no sirve: el equipo sale por la tarjeta Wi-Fi con IP fija `192.168.2.3` y los huéspedes viven en una red interna ruteada, `192.168.7.0/24`, con direcciones fijas. Falta la ruta hacia esa red, así que por ahora los huéspedes no tienen salida.
 
 #### Red temporal por Ethernet
 
@@ -72,7 +72,7 @@ La tarjeta seguía llamándose `wlp1s0` porque `/usr/local/lib/systemd/network/5
 
 #### Red interna de los huéspedes
 
-`vmbr0` se volvió a declarar, ahora sin puertos físicos y como gateway de 192.168.7.0/24, y se activó el reenvío de paquetes, que se aplica en el siguiente arranque:
+`vmbr0` se volvió a declarar, ahora sin puertos físicos y como gateway de `192.168.7.0/24`, y se activó el reenvío de paquetes, que se aplica en el siguiente arranque:
 
 ```bash
 echo "net.ipv4.ip_forward=1" > /etc/sysctl.d/10-forward.conf

@@ -34,9 +34,8 @@ Nada por ahora.
 
 - [ ] Definir las tareas de mantenimiento de Proxmox VE
 - [ ] Crear los contenedores LXC con el stack de inferencia para correr LLMs locales
-- [ ] Mover la IP 192.168.1.5 a `nic0` y dejar `vmbr0` como bridge interno de `VMS` (192.168.5.1)
+- [ ] Mover la IP `192.168.1.5` a `nic0` y dejar `vmbr0` como bridge interno de `VMS` (`192.168.5.1`)
 - [ ] Configurar la ruta hacia `VMS`
-- [ ] Evaluar una eGPU por el puerto OCuLink
 
 ## Bitácora
 
@@ -46,4 +45,4 @@ Se reemplazó Ubuntu Server por Proxmox VE 9.2 para que el equipo hospede conten
 
 ### 2026-08-22 Instalación de covadonga
 
-Nuevo mini PC dedicado a experimentar con LLMs locales. Se instaló Ubuntu Server 26.04 LTS con IP fija 192.168.1.5.
+Nuevo mini PC dedicado a experimentar con LLMs locales. Se instaló Ubuntu Server 26.04 LTS con IP fija `192.168.1.5`.

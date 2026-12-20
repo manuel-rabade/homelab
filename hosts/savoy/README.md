@@ -17,6 +17,7 @@
 
 - Nodo de la *hipermegaRHED*.
 - Router de la red `SBC`.
+  - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia `GUEST` e internet.
 
 ## Referencias
 
@@ -43,7 +44,7 @@
 - [ ] NGINX con phpSysInfo
 - [ ] Proxy TinyGS
   - Migrar el proxy de [dux-de-venecia](../dux-de-venecia/), que responde `502`: apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
-  - Ni `SBC` ni `GUEST` llegan a `IOT`: hay que abrir en `salon-corona` el paso de `savoy` a la estación.
+  - Ni `SBC` ni `GUEST` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
 - [ ] Rutear entre red `SBC` e *hipermegaRHED*
 - [ ] *Museo de SBCs*
 - [ ] *Disco duro hipermegaRHED*
@@ -55,7 +56,7 @@
 
 Primer pase completo de [MAINTENANCE.md](../../MAINTENANCE.md#linux).
 
-La actualización de paquetes se cortó a la mitad porque savoy se apagó por bajo voltaje: el registro tenía más de mil avisos y la alarma de `rpi_volt` seguía activa. La alimentaba un cable USB-A largo y delgado desde un puerto de 15 W de la EcoFlow, y la Raspberry Pi 4 pide 5.1 V y 3 A. Con un cable nuevo, una prueba de carga ya no marcó bajo voltaje.
+La actualización de paquetes se cortó a la mitad porque `savoy` se apagó por bajo voltaje: el registro tenía más de mil avisos y la alarma de `rpi_volt` seguía activa. La alimentaba un cable USB-A largo y delgado desde un puerto de 15 W de la EcoFlow, y la Raspberry Pi 4 pide 5.1 V y 3 A. Con un cable nuevo, una prueba de carga ya no marcó bajo voltaje.
 
 El corte dejó varios paquetes sin configurar y dañó `/var/lib/dpkg/triggers/Unincorp`, donde dpkg anota los triggers que tiene pendientes. El archivo quedó lleno de bytes nulos y dpkg fallaba antes de empezar. Se reparó en este orden:
 
@@ -84,7 +85,7 @@ De paso:
 
 La *hipermegaRHED* es la red de la Red Hispana de Entusiastas Digitales, una red privada para conectar equipos, servicios y experimentos. Técnicamente, es una red mesh basada en WireGuard que usa los clientes de Tailscale y un servidor Headscale hospedado por el KPR para coordinar los nodos.
 
-Agregar la llave de firma y el repositorio de Tailscale:
+Agregar la llave de firma y el depósito de Tailscale:
 
 ```bash
 curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null

@@ -18,7 +18,7 @@
 - Integra y controla dispositivos IoT.
 - Servidor API para que otros equipos operen dispositivos IoT.
   - [el-respiro](../el-respiro/): enciende y apaga el enchufe de su disco externo con [backup-usb](../el-respiro/backup-usb).
-- Terminal web con la app Terminal & SSH, sin exponer SSH en la red.
+- Terminal web con la app `Terminal & SSH`, sin exponer SSH en la red.
 
 ## Referencias
 
@@ -51,6 +51,7 @@ Nada por ahora.
 
 ## Pendientes
 
+- [ ] Revisar a detalle las capacidades de los dispositivos en Home Assistant
 - [ ] Guardar las copias de seguridad también en [el-respiro](../el-respiro/)
   - Hoy se guardan en la microSD y en `Off-site backups` de `Home Assistant Link`, que conserva solo la más reciente.
   - Home Assistant puede montar una carpeta SMB del NAS con `Settings → System → Storage → Add network storage`, con uso `Backup`, y agregarla como ubicación en `Settings → System → Backups → Configure backup settings`.
@@ -65,13 +66,13 @@ Primer pase de mantenimiento completo, ya con la interfaz en inglés. Home Assis
 
 1. EcoFlowCloud quedó en 1.8.1. Una caída de internet cortó la primera descarga y al reintentar HACS bajó la versión más reciente. Desde 1.8.0 el nivel de batería se lee de `soc` en lugar de `cmsBattSoc`; la DELTA 3 siguió reportando bien.
 2. Core pasó de 2026.7.1 a 2026.12.3, que reemplaza `orjson` por `meteorjson` y resolvió el aviso. Con el salto llegaron dos cambios de 2026.11 y 2026.12: HACS se migró solo a `Marketplace`, dentro de `Settings`, y Home Assistant Cloud pasó a llamarse `Home Assistant Link`. `Remote access` volvió a `On` sin intervención.
-3. Terminal & SSH pasó a 10.6.0.
+3. `Terminal & SSH` pasó a 10.6.0.
 4. OS pasó de 18.1 a 18.5 en dos pasos. El canal estable obliga a pasar por 18.3 (`hassos-upgrade` en `stable.json`), y cada instalación necesitó el `Reboot` manual de la tarjeta de la actualización. El segundo paso terminó el 2026-12-20.
 
 #### Seguridad
 
 - Se activó la autenticación de dos factores con `Authenticator app`.
-- Después del reinicio, el token de el-respiro respondió `API running.` y `switch.hdd_backup` siguió disponible.
+- Después del reinicio, el token de `el-respiro` respondió `API running.` y `switch.hdd_backup` siguió disponible.
 
 ### 2026-07-20 Monitoreo de la estación EcoFlow
 

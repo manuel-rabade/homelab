@@ -4,7 +4,7 @@
 - Hardware: [GL.iNet GL-MT6000](https://www.gl-inet.com/products/gl-mt6000/)
   - MediaTek MT7986A (Filogic 830, Cortex-A53 quad-core 2.0 GHz)
   - 1 GB DDR4 RAM
-  - 8 GB NAND Flash
+  - 8 GB eMMC
   - 2 Ethernet 2.5G
   - 4 Ethernet 1G
   - Wi-Fi 802.11ac/ax/n
@@ -26,10 +26,11 @@
 ## Referencias
 
 - [[OpenWrt Wiki] GL.iNet GL-MT6000](https://openwrt.org/toh/gl.inet/gl-mt6000)
+- [OpenWrt Firmware Selector](https://firmware-selector.openwrt.org/?target=mediatek%2Ffilogic&id=glinet_gl-mt6000): imágenes de OpenWrt para el GL-MT6000.
 
 ## Archivos de configuración y scripts
 
-- Ruta estática a `192.168.6.0/24` por medio de [savoy](../savoy/) en `Network → Routing`.
+- `/etc/config/network`: interfaces de red, con la ruta estática a `192.168.6.0/24` por medio de [savoy](../savoy/), que se edita en `Network → Routing`.
 
 ## Mantenimiento
 
@@ -48,12 +49,11 @@
 ## Pendientes
 
 - [ ] Actualizar a OpenWrt 25
-```bash
-https://firmware-selector.openwrt.org/?target=mediatek%2Ffilogic&id=glinet_gl-mt6000
-
-# owut check --version-to 25.12.4 --verbose
-# owut upgrade --version-to 25.12.4
-```
+  - La imagen del GL-MT6000 está en el Firmware Selector de `## Referencias`.
+  - [ ] Revisar la actualización: `owut check --version-to 25.12.4 --verbose`
+  - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
+- [ ] Abrir el paso de `savoy` a la estación TinyGS en `IOT`
+  - Lo necesita el proxy de TinyGS que se va a migrar a [savoy](../savoy/).
 
 ## Bitácora
 

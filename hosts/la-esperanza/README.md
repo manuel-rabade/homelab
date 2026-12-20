@@ -14,8 +14,8 @@
 
 ## Servicios
 
-- Host para pruebas, scripts, automatizaciones y servicios dentro de la LAN.
-- Reproductor de Spotify Connect con salida a un amplificador [Fosi Audio TB10D1](https://fosiaudio.com/es/pages/2-channel-amplifier-tb10d) y bocinas LG FBS162V.
+- Host para pruebas, scripts, automatizaciones y servicios dentro de la `LAN`.
+- Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
 - Nodo de Tailscale en el tailnet personal (`VPN`).
 
 ## Referencias
@@ -23,6 +23,7 @@
 - [NanoPC-T6 - FriendlyELEC WiKi](https://wiki.friendlyelec.com/wiki/index.php/NanoPC-T6)
 - [NanoPC T6 LTS - Armbian](https://www.armbian.com/nanopct6-lts/)
 - [go-librespot](https://github.com/devgianlu/go-librespot)
+- [Fosi Audio TB10D1](https://fosiaudio.com/es/pages/2-channel-amplifier-tb10d): amplificador de la salida de audio.
 
 ## Archivos de configuración y scripts
 
@@ -49,7 +50,7 @@
 ## Pendientes
 
 - [ ] Probar si un kernel nuevo corrige el audio del rt5616
-  - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
+  - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
 
@@ -77,7 +78,7 @@ La revisión del arranque del mantenimiento muestra `go-librespot.service: Faile
 
 ### 2026-06-28 Migración a go-librespot
 
-Endpoint de Spotify Connect ejecutándose como servicio systemd de usuario. Se eligió go-librespot sobre raspotify por estar activamente mantenido y manejar mejor la API actual de Spotify. Se instala como binario precompilado (no está en los repos de Armbian/Debian). La salida de audio es el codec rt5616 (`card 0`), con volumen manejado por software y controlado desde la app de Spotify.
+Endpoint de Spotify Connect ejecutándose como servicio systemd de usuario. Se eligió go-librespot sobre raspotify por estar activamente mantenido y manejar mejor la API actual de Spotify. Se instala como binario precompilado (no está en los depósitos de Armbian/Debian). La salida de audio es el códec rt5616 (`card 0`), con volumen manejado por software y controlado desde la app de Spotify.
 
 #### Instalación
 
@@ -119,9 +120,9 @@ journalctl -t go-librespot -f
 
 ### 2026-06-23 Audio roto por kernel 6.18
 
-El mantenimiento del 21 de junio subió el kernel a la serie 6.18 (6.18.35-current-rockchip64) y rompió la salida de audio: ALSA detecta el codec rt5616 y aplay no da error, pero no hay sonido (PCM en CLOSED, el i2s no inicializa). Es regresión del driver, no config.
+El mantenimiento del 21 de junio subió el kernel a la serie 6.18 (6.18.35-current-rockchip64) y rompió la salida de audio: ALSA detecta el códec rt5616 y aplay no da error, pero no hay sonido (PCM en CLOSED, el i2s no inicializa). Es regresión del driver, no config.
 
-Solución: downgrade vía armbian-config (System → Kernel) a la versión 25.11.2, serie 6.12 (6.12.58-current-rockchip64).
+Solución: downgrade vía armbian-config (`System → Kernel`) a la versión 25.11.2, serie 6.12 (6.12.58-current-rockchip64).
 
 Para evitar que una futura actualización reinstale el 6.18, se retuvieron los paquetes del kernel:
 

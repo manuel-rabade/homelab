@@ -16,7 +16,7 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes ruteadas detrás de `covadonga`, `savoy` y `la-faena`. Algunos equipos participan en tailnets, una personal en [Tailscale](https://tailscale.com) y otra de la [RHED](https://rhed.xyz) sobre [Headscale](https://headscale.net).
+Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de `covadonga`, `savoy` y `la-faena`. Algunos equipos participan en tailnets, una personal en [Tailscale](https://tailscale.com) y otra de la [RHED](https://rhed.xyz) sobre [Headscale](https://headscale.net).
 
 | Zona    | Segmento       | Propósito                     | Medio                     | Políticas         |
 |---------|----------------|-------------------------------|---------------------------|-------------------|
@@ -63,7 +63,7 @@ Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` 
 
 ## Computadoras y Equipos
 
-Las computadoras administradas del hogar, excluyendo las personales. Cada una con su página en [hosts/](hosts/) como fuente de verdad. `salon-corona` es el router OpenWrt que segmenta, aplica firewall entre zonas y provee DHCP y DNS; `la-esperanza`, laboratorio de la `LAN`, corre scripts, automatizaciones y un Spotify Connect hacia un amplificador; `el-respiro` es el NAS QNAP con SMB, Jellyfin y respaldo automático de datos a un disco externo; `barba-azul` aloja Home Assistant para controlar los dispositivos IoT; `covadonga` es el mini PC con Proxmox VE que hospeda contenedores y máquinas virtuales en la `LAN`, sobre todo para LLMs locales; `la-faena` es el segundo hipervisor Proxmox VE, conectado por Wi-Fi a `GUEST` para hospedar los servicios pesados de la DMZ; y `savoy` junto con la BeagleBone vintage `dux-de-venecia` forman la DMZ como nodos de la *hipermegaRHED*.
+Las computadoras administradas del hogar, excluyendo las personales. Cada una con su página en [hosts/](hosts/) como fuente de verdad. `salon-corona` es el router OpenWrt que segmenta, aplica firewall entre zonas y provee DHCP y DNS; `la-esperanza`, laboratorio de la `LAN`, corre scripts, automatizaciones y un Spotify Connect hacia un amplificador; `el-respiro` es el NAS QNAP con SMB, Jellyfin y respaldo automático de datos a un disco externo; `barba-azul` aloja Home Assistant para controlar los dispositivos IoT; `covadonga` es el mini PC con Proxmox VE que hospeda contenedores y máquinas virtuales en la `LAN`, sobre todo para LLMs locales; `la-faena` es el segundo hipervisor Proxmox VE, conectado por Wi-Fi a `GUEST` para hospedar los servicios pesados de la DMZ. `savoy` y la BeagleBone vintage `dux-de-venecia` son nodos de la *hipermegaRHED* en la DMZ.
 
 | Hostname                          | Propósito   | Hardware | OS | Redes |
 | --------------------------------- | ----------- | ---------------------------------------------------------------- | --- | --- |
@@ -86,10 +86,10 @@ Dispositivos de propósito específico, a diferencia de las computadoras de prop
 | EcoFlow DELTA 3 Classic          | UPS del homelab                 | `IOT`   | | |
 | Google Nest Hub                  | Pantalla cocina                 | `MEDIA` | | |
 | Google Nest Mini                 | Bocina estudio                  | `MEDIA` | | |
-| Google Nest Mini                 | Bocina recamara                 | `MEDIA` | | |
+| Google Nest Mini                 | Bocina recámara                 | `MEDIA` | | |
 | Google TV Streamer 4K            | Reproductor multimedia          | `MEDIA` | | |
-| Lilygo TTGO LoRa 32 V1.6.1       | Estación TinyGS                 | `IOT`   | tinygs | 192.168.3.2 |
-| Heltec WiFi LoRa 32 (V4)         | Nodo Meshtastic                 | `IOT`   | meshtastic | 192.168.3.10 |
+| Lilygo TTGO LoRa 32 V1.6.1       | Estación TinyGS                 | `IOT`   | `tinygs` | 192.168.3.2 |
+| Heltec WiFi LoRa 32 (V4)         | Nodo Meshtastic                 | `IOT`   | `meshtastic` | 192.168.3.10 |
 | Kasa Smart Power Strip KP303     | Multicontacto                   | `IOT`   | | |
 | Magic Home WiFi LED Controller   | Tira led                        | `IOT`   | | |
 | Mi Air Purifier 3C               | Purificador de aire             | `IOT`   | | |
@@ -123,8 +123,8 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | [Oct&nbsp;4,&nbsp;2026](hosts/la-faena/README.md#2026-10-04-instalación-de-la-faena) | [la-faena](hosts/la-faena/) | Alta del segundo hipervisor Proxmox VE, en la DMZ y conectado solo por Wi-Fi. Como una interfaz Wi-Fi no puede ser puerto de un bridge, los huéspedes quedan en una red interna ruteada detrás del host |
 | [Oct&nbsp;3,&nbsp;2026](hosts/covadonga/README.md#2026-10-03-migración-a-proxmox-ve) | [covadonga](hosts/covadonga/) | Reinstalación con Proxmox VE 9.2 para hospedar contenedores LXC y máquinas virtuales |
 | [Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga) | [covadonga](hosts/covadonga/) | Alta del mini PC dedicado a experimentar con LLMs locales. Se instaló Ubuntu Server 26.04 LTS con IP fija en la `LAN` |
-| [Ago&nbsp;16,&nbsp;2026](hosts/el-respiro/README.md#2026-08-16-respaldo-automático-al-disco-externo) | [el-respiro](hosts/el-respiro/) | El script `backup-usb` prende el enchufe inteligente del disco externo, espera el montaje y vigila el registro de eventos hasta que terminan los trabajos de HBS. Si todos salen bien desmonta y apaga el disco, reportando cada paso por Notification Center |
+| [Ago&nbsp;16,&nbsp;2026](hosts/el-respiro/README.md#2026-08-16-respaldo-automático-al-disco-externo) | [el-respiro](hosts/el-respiro/) | El script `backup-usb` prende el enchufe inteligente del disco externo, espera el montaje y vigila el registro de eventos hasta que terminan los trabajos de HBS. Si todos salen bien desmonta y apaga el disco, reportando cada paso por `Notification Center` |
 | [Jul&nbsp;20,&nbsp;2026](hosts/barba-azul/README.md#2026-07-20-monitoreo-de-la-estación-ecoflow) | [barba-azul](hosts/barba-azul/) | Instalación de HACS y de la integración EcoFlow Cloud en Home Assistant. Con ella se monitorea y controla la estación DELTA 3 Classic en modo `private_api` |
-| [Jul&nbsp;4,&nbsp;2026](hosts/savoy/README.md#2026-07-04-conexión-a-la-hipermegarhed) | [savoy](hosts/savoy/) | Alta del nodo en la *hipermegaRHED*, la red mesh sobre WireGuard de la RHED. Se instaló Tailscale desde su repositorio y se registró el nodo contra el servidor Headscale del KPR |
-| [Jun&nbsp;28,&nbsp;2026](hosts/la-esperanza/README.md#2026-06-28-migración-a-go-librespot) | [la-esperanza](hosts/la-esperanza/) | Endpoint de Spotify Connect corriendo como servicio systemd de usuario. Se eligió go-librespot sobre raspotify por estar activamente mantenido, con salida por el codec rt5616 y volumen por software |
-| [Jun&nbsp;23,&nbsp;2026](hosts/la-esperanza/README.md#2026-06-23-audio-roto-por-kernel-618) | [la-esperanza](hosts/la-esperanza/) | El kernel 6.18 rompió la salida de audio del codec rt5616, una regresión del driver y no de la configuración. Se bajó a la serie 6.12 con armbian-config y se retuvieron los paquetes con `apt-mark hold` |
+| [Jul&nbsp;4,&nbsp;2026](hosts/savoy/README.md#2026-07-04-conexión-a-la-hipermegarhed) | [savoy](hosts/savoy/) | Alta del nodo en la *hipermegaRHED*, la red mesh sobre WireGuard de la RHED. Se instaló Tailscale desde su depósito y se registró el nodo contra el servidor Headscale del KPR |
+| [Jun&nbsp;28,&nbsp;2026](hosts/la-esperanza/README.md#2026-06-28-migración-a-go-librespot) | [la-esperanza](hosts/la-esperanza/) | Endpoint de Spotify Connect corriendo como servicio systemd de usuario. Se eligió go-librespot sobre raspotify por estar activamente mantenido, con salida por el códec rt5616 y volumen por software |
+| [Jun&nbsp;23,&nbsp;2026](hosts/la-esperanza/README.md#2026-06-23-audio-roto-por-kernel-618) | [la-esperanza](hosts/la-esperanza/) | El kernel 6.18 rompió la salida de audio del códec rt5616, una regresión del driver y no de la configuración. Se bajó a la serie 6.12 con armbian-config y se retuvieron los paquetes con `apt-mark hold` |
