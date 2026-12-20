@@ -38,3 +38,4 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
   - Con el filtro, el puerto 22 de la app Terminal & SSH podría abrirse sin quedar expuesto a `IOT`.
   - [ ] Revisar que el camino de `salon-corona` a `barba-azul` deje pasar tramas con VLAN etiquetada
 - [ ] Revisar a detalle las capacidades de los dispositivos en Home Assistant
+- [ ] Evaluar un CDN frente a `balalaika`
