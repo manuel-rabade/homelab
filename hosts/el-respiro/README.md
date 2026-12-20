@@ -19,12 +19,14 @@
 
 - Servidor de archivos SMB para la red local.
 - Servidor multimedia Jellyfin, puerto `8096`.
+- Cliente de torrents qBittorrent, puerto `8090`.
 - Respaldo automático de datos al disco externo.
 - Nodo de Tailscale en el tailnet personal (`VPN`).
 
 ## Referencias
 
 - [Jellyfin](https://hub.docker.com/r/jellyfin/jellyfin): imagen oficial de Docker del servidor multimedia.
+- [qBittorrent](https://hub.docker.com/r/qbittorrentofficial/qbittorrent-nox): imagen oficial de Docker del cliente de torrents.
 - [Hybrid Backup Sync](https://www.qnap.com/en/software/hybrid-backup-sync): la aplicación de QTS que hace los respaldos al disco externo.
 - [Home Assistant REST API](https://developers.home-assistant.io/docs/api/rest/): API HTTP con la que el script de respaldo prende y apaga el enchufe del disco externo.
 
@@ -34,6 +36,8 @@
 - `/etc/config/crontab`: programación de [backup-usb](backup-usb).
 - `~/.ha-token`: token de acceso a Home Assistant.
 - `~/backup-usb.log`: bitácora que deja el script de respaldo.
+- `/share/containers/jellyfin/config`: configuración y base de datos de Jellyfin, montada en `/config`.
+- `/share/containers/qbittorrent/config`: configuración de qBittorrent, montada en `/config`.
 
 ## Mantenimiento
 
@@ -80,6 +84,8 @@
 - [ ] Verificar los servicios
   - [ ] Verificar el contenedor de Jellyfin: `Container Station → Containers`
     - `jellyfin` debe estar en `Running`, y la pestaña `Logs` del panel inferior debe terminar sin errores después de `Startup complete`.
+  - [ ] Verificar el contenedor de qBittorrent: `Container Station → Containers`
+    - `qbittorrent` debe estar en `Running`, y su interfaz web debe abrir en `http://el-respiro:8090`.
   - [ ] Abrir una carpeta compartida por SMB
     - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde `la-esperanza`, que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
   - [ ] Verificar Tailscale desde una computadora del tailnet: `tailscale ping el-respiro`
@@ -95,11 +101,46 @@
 - [ ] Configurar reglas de alerta para eventos SMART, de temperatura y del ventilador
 - [ ] Configurar instantáneas
 - [ ] Actualizar Jellyfin
+- [ ] Activar la transcodificación por GPU en Jellyfin
+  - El contenedor no recibe `/dev/dri`, así que transcodifica por CPU aunque la NAS tiene la GPU integrada del Celeron J6412. Hay que recrearlo con `--device /dev/dri`, así que conviene hacerlo junto con la actualización, y después activar Intel QuickSync en `Dashboard → Playback → Transcoding`.
 - [ ] Monitorear la copia de seguridad programada de la configuración
   - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
   - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración
+- [ ] Confirmar que `Backup SSD` excluya `incomplete`
+  - La regla de `Rules` se puso con la ruta completa de la carpeta, y no es seguro que HBS filtre por ruta y no solo por nombre. Después del respaldo del 2026-12-24, el archivo testigo `hbs-filter-test` de `incomplete` debe aparecer como `Filtered` en el reporte `Filtered and Skipped files`; si no aparece, cambiar la regla al nombre `incomplete` a secas.
+  - [ ] Borrar el testigo al terminar
+- [ ] Sacar el tráfico de qBittorrent por ProtonVPN con `gluetun`
 
 ## Bitácora
+
+### 2026-12-20 cliente de torrents qBittorrent
+
+Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentofficial/qbittorrent-nox`. El contenedor se creó por SSH con `docker run`, en lugar del formulario de `Container Station`, para poder fijar `--stop-timeout` y tener el comando exacto para recrearlo. `docker` no está en el `PATH` de SSH:
+
+```bash
+/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker run -d \
+  --name qbittorrent \
+  --restart unless-stopped \
+  --stop-timeout 300 \
+  -e QBT_LEGAL_NOTICE=confirm \
+  -e QBT_WEBUI_PORT=8090 \
+  -e PUID=1000 -e PGID=100 -e UMASK=000 \
+  -e TZ=America/Mexico_City \
+  -p 8090:8090 \
+  -v /share/containers/qbittorrent/config:/config \
+  -v /share/containers/qbittorrent/incomplete:/incomplete \
+  -v /share/media/Descargas:/downloads \
+  qbittorrentofficial/qbittorrent-nox:latest
+```
+
+- La interfaz web va en el `8090` porque el `8080`, el de omisión, lo ocupa la interfaz de QTS.
+- El `--stop-timeout 300` le da hasta 5 minutos para guardar el estado de los torrents al detenerse.
+- Las descargas en curso se escriben en `incomplete`, en el SSD, para no llenar el RAID de escrituras dispersas, y qBittorrent las mueve a `/share/media/Descargas` al terminar. Jellyfin monta todo `/share/media`, pero su única biblioteca es `Películas`, así que lo que llega a `Descargas` no aparece hasta acomodarlo ahí.
+- No se publica el puerto de entrada de los peers, y en qBittorrent se desactivó UPnP / NAT-PMP para que no le pida uno a `salon-corona`: el puerto de entrada llegará con ProtonVPN. Los límites globales quedaron en 20 MB/s de bajada y 10 MB/s de subida, de un enlace de 700 Mbps simétrico.
+
+#### Respaldos
+
+`Backup SSD` respalda todo `containers`, así que `incomplete` se excluyó en `Rules`: son archivos a medias que cambian todo el tiempo y se pueden volver a bajar. `Descargas` sí entra en `Backup RAID`, y como ese trabajo borra en el destino lo que ya no está en el origen, mover algo de `Descargas` a `Películas` no deja duplicados en el disco externo.
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
 
@@ -154,3 +195,20 @@ Todo esto es sobre la parte de `notify` de `backup-usb`, o sea la función `noti
 - Los avisos no salen por correo solos. Hay que crear una regla en `Notification Center` que empate con el `NOTIFY_PREFIX` en los tres niveles (`info`, `warning` y `error`), porque la regla general de la NAS arranca en `warning` y tira todo el `info`.
 - `notify` siempre termina en 0, aunque el evento no empate con ninguna regla y nunca salga de la NAS. El veredicto está en `/var/log/nc.log` (`1 policies matched` contra `not match any policy`) y el resultado del envío en `/mnt/ext/opt/NotificationCenter/qanalytics/analytic.log`.
 - QTS guarda los registros en dos lugares: `notify` escribe en la base MariaDB de `QuLog Center` (`qulogdb`) y `log_tool` en el SQLite `/mnt/HDA_ROOT/.logs/event.log`. `QuLog Center` muestra los dos, así que buscar en el archivo equivocado hace creer que la herramienta no sirve.
+
+### 2026-04-01 servidor multimedia Jellyfin
+
+Jellyfin corre en un contenedor creado desde el formulario de `Container Station` con la imagen oficial `jellyfin/jellyfin:latest`, que entonces era la 10.11.7. Corre como root, con la política de reinicio `unless-stopped`, y monta todo `/share/media`, aunque su única biblioteca es `Películas`. El formulario no deja el comando; este es el equivalente, reconstruido con `docker inspect`, para recrearlo:
+
+```bash
+/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker run -d \
+  --name jellyfin \
+  --restart unless-stopped \
+  -p 8096:8096 \
+  -v /share/containers/jellyfin/config:/config \
+  -v /share/containers/jellyfin/cache:/cache \
+  -v /share/media:/media \
+  jellyfin/jellyfin:latest
+```
+
+El contenedor no recibe `/dev/dri`, así que no usa la GPU integrada del Celeron J6412 y cualquier transcodificación va por CPU.
