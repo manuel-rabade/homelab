@@ -1,6 +1,6 @@
 # covadonga
 
-- Propósito: Hipervisor LAN.
+- Propósito: Hipervisor LAN
 - Hardware: [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro)
   - AMD Ryzen 9 8945HS (Zen 4 8C/16T, hasta 5.2 GHz)
   - AMD Radeon 780M (RDNA 3, 12 CU)

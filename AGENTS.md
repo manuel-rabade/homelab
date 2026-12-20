@@ -68,7 +68,7 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
 6. `## Mantenimiento`: recurring service checklist, task definitions only, boxes left unchecked. Tasks shared by several hosts live in [MAINTENANCE.md](MAINTENANCE.md) instead. The list runs top to bottom, and a host they apply to places a task linking there (`` - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux) ``) at the point where they belong, with its own tasks above it (done before) or below it (done after). Plain sub-bullets beneath that task note any exception and its reason, or a step of the host's own that goes in the middle of the shared tasks. Each task names where it is done:
    - Shell host: an inline command (`` Tarea: `comando` ``).
    - GUI appliance: point at the UI instead - a single app or section woven in with a preposition (`` Verificar el contenedor de Jellyfin en `Container Station` ``), or a multi-step navigation path as `` Tarea: `Menú → Submenú → Opción` ``. See [hosts/el-respiro/README.md](hosts/el-respiro/README.md) for a GUI-appliance example.
-   - Trailing period depends on the kind of line, not how deeply it is nested. A task (a checkbox line, `- [ ]`) is a short instruction and takes no period, even when nested under another task. A plain sub-bullet (`-`, no checkbox) that adds a note about its task is a full sentence and ends with a period. Example in [hosts/el-respiro/README.md](hosts/el-respiro/README.md): the nested SMART `- [ ]` checkbox has no period, while the `-` note beneath it listing which attributes to watch does.
+   - Trailing periods follow the rule by kind of line in [Writing conventions](#writing-conventions). Example in [hosts/el-respiro/README.md](hosts/el-respiro/README.md): the nested SMART `- [ ]` checkbox has no period, the notes beneath it do, the ones that introduce a list of attributes end with a colon, and the attribute names in those lists take nothing.
    - Example of a host with a step before the shared tasks, one in the middle of them and one after:
 
      ```markdown
@@ -85,7 +85,7 @@ Template:
 ```markdown
 # hostname
 
-- Propósito: Rol breve.
+- Propósito: Rol breve
 - Hardware: [Modelo](url)
   - Componente adicional si aplica
 - OS: [Nombre](url) versión
@@ -147,7 +147,7 @@ Template:
 ```markdown
 # hostname
 
-- Propósito: Rol breve.
+- Propósito: Rol breve
 - Proveedor: [Proveedor](url)
 - Instancia: `tipo`
 - OS: [Nombre](url) versión
@@ -222,6 +222,10 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
 - **Sub-bullets** nest 2 spaces.
 - **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally.
 - **Lists** with `-`; checkboxes `- [ ]` for maintenance and pending tasks.
+- **Trailing periods** in a list go by the kind of line, never by its section or how deeply it is nested:
+  - A task (a checkbox line, `- [ ]`) is a short title with no period, wherever it sits: `## Mantenimiento`, `## Pendientes`, [MAINTENANCE.md](MAINTENANCE.md) or [TODO.md](TODO.md). The title names a single action, and a command or GUI path it names is part of it (`` - [ ] Revisar uso de disco: `df -h` ``). The how, the why and the expected result go in a plain sub-bullet beneath it.
+  - A plain bullet that is a sentence ends with a period: the items of `## Servicios`, the notes beneath a task, the bullets and numbered steps of a Bitácora entry. A `name: description` line counts as a sentence when the part after the colon says what the thing is or does: the entries of `## Archivos de configuración y scripts`, the described links of `## Referencias`, the file list in [README.md](README.md). A sentence keeps its period even when a list hangs from it (`Hospeda sitios web.` on [cloud/balalaika/README.md](cloud/balalaika/README.md)).
+  - A plain bullet that is a fragment, a name, link, value or attribute, takes no period, even with a short qualifier (`` `22 Unknown_Attribute` en el WD ``): the identity bullets and their sub-bullets, a bare link in `## Referencias`, a `label: value` pair (`Sitio de experimentos: [rabade.dev](https://rabade.dev)`). A line that only introduces the list below it and doesn't stand on its own ends with a colon instead (`` En el NVMe, por `Raw Value`: ``).
 - **Fenced code blocks** for multi-line commands, scripts or configuration; inline backticks for a single command. Warn when an opening fence has no language tag (`bash` for shell, `yaml`, `markdown`, ...); the only blocks that stay language-less are the figlet banners of the four top-level docs and the imported ASCII network diagram in `README.md`.
 - **Tone**: concise and technical; no filler. OS versions and hardware models always specific and linked.
 
@@ -246,7 +250,7 @@ Before proposing a commit, check what it touches:
 
 1. **Derived views**: the tables in [README.md](README.md) match the host pages that changed: inventory cells, and for the Bitácora the date, anchor and order of each row, with one row per entry. The `## Linux` host list in [MAINTENANCE.md](MAINTENANCE.md) matches the hosts that link it.
 2. **Section summaries**: each summary paragraph in [README.md](README.md) still agrees with the content below it (see [Resúmenes de sección](#resúmenes-de-sección)).
-3. **Writing conventions**: no em or en dashes, link text without backticks, every fenced block tagged with its language, trailing periods by line kind, Spanish only in the documentation prose and «depósito» for repository (see [Writing conventions](#writing-conventions)).
+3. **Writing conventions**: no em or en dashes, link text without backticks, every fenced block tagged with its language, trailing periods and colons by kind of line (task, sentence or fragment), Spanish only in the documentation prose and «depósito» for repository (see [Writing conventions](#writing-conventions)).
 4. **Links**: internal links and anchors resolve, and new or changed external links respond. When a site refuses automated checks, say so instead of assuming the link works.
 5. **Public repository**: the check in [Public repository](#public-repository).
 6. **Report**: when proposing the commit, say what was checked and what could not be.

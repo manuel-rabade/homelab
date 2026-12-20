@@ -1,6 +1,6 @@
 # salon-corona
 
-- Propósito: Router y AP.
+- Propósito: Router y AP
 - Hardware: [GL.iNet GL-MT6000](https://www.gl-inet.com/products/gl-mt6000/)
   - MediaTek MT7986A (Filogic 830, Cortex-A53 quad-core 2.0 GHz)
   - 1 GB DDR4 RAM

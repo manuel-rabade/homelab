@@ -1,6 +1,6 @@
 # barba-azul
 
-- Propósito: Hub IoT.
+- Propósito: Hub IoT
 - Hardware: [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/)
   - Broadcom BCM2712 (Cortex-A76 quad-core 2.4 GHz)
   - 8 GB LPDDR4X RAM
@@ -32,7 +32,8 @@ Nada por ahora.
 
 ## Mantenimiento
 
-- [ ] Revisar las notificaciones en `Notifications` de la barra lateral, investigar cada una y después limpiarlas con `Dismiss all`
+- [ ] Revisar las notificaciones en `Notifications` de la barra lateral
+  - Investigar cada una y después limpiarlas con `Dismiss all`.
 - [ ] Revisar `Repairs` y `Logs` en `Settings → System`
 - [ ] Revisar uso de disco: `Settings → System → Storage`
   - La base de datos (`Home Assistant` en la barra) debe seguir en cientos de MB; si crece a varios GB, revisar qué guarda el `recorder`.

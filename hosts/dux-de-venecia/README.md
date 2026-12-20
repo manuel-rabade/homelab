@@ -1,6 +1,6 @@
 # dux-de-venecia
 
-- Propósito: SBC vintage.
+- Propósito: SBC vintage
 - Hardware: [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original)
   - TI Sitara AM3359 (Cortex-A8 720 MHz)
   - 256 MB DDR2 RAM

@@ -1,6 +1,6 @@
 # savoy
 
-- Propósito: Laboratorio DMZ.
+- Propósito: Laboratorio DMZ
 - Hardware: [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
   - Broadcom BCM2711 (Cortex-A72 quad-core 1.8 GHz)
   - 4 GB LPDDR4 RAM
@@ -21,7 +21,7 @@
 ## Referencias
 
 - [Red Hispana de Entusiastas Digitales](https://rhed.xyz)
-- [Kernel Panic Room](https://kernelpanic.lol), hackerspace en Querétaro
+- [Kernel Panic Room](https://kernelpanic.lol): hackerspace en Querétaro.
 - [WireGuard](https://www.wireguard.com)
 - [Tailscale](https://tailscale.com)
 - [Headscale](https://headscale.net)

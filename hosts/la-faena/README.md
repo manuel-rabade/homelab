@@ -1,6 +1,6 @@
 # la-faena
 
-- Propósito: Hipervisor DMZ.
+- Propósito: Hipervisor DMZ
 - Hardware: [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc)
   - AMD Ryzen 7 7730U (Zen 3 8C/16T, hasta 4.5 GHz)
   - AMD Radeon Graphics (Vega, 8 CU)

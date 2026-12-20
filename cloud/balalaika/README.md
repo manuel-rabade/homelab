@@ -1,6 +1,6 @@
 # balalaika
 
-- Propósito: Servidor público.
+- Propósito: Servidor público
 - Proveedor: [Google Cloud](https://cloud.google.com)
 - Instancia: `e2-micro`
 - OS: [Debian](https://www.debian.org) 12 (bookworm)

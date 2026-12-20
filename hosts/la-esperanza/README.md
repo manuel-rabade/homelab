@@ -1,6 +1,6 @@
 # la-esperanza
 
-- Propósito: Laboratorio LAN.
+- Propósito: Laboratorio LAN
 - Hardware: [NanoPC T6 LTS](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=292)
   - Rockchip RK3588 (4× Cortex-A76 + 4× Cortex-A55, hasta 2.4 GHz)
   - 16 GB LPDDR4X RAM
@@ -47,7 +47,8 @@
 
 ## Pendientes
 
-- [ ] Probar si un kernel nuevo corrige el audio del rt5616: quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
+- [ ] Probar si un kernel nuevo corrige el audio del rt5616
+  - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
 
@@ -83,7 +84,7 @@ mv go-librespot ~/bin/
 
 #### Configuración
 
-- [go-librespot/config.yml](go-librespot/config.yml) en `~/.config/go-librespot/`.
+- [go-librespot/config.yml](go-librespot/config.yml) en `~/.config/go-librespot/`
 - [go-librespot/go-librespot.service](go-librespot/go-librespot.service) en `~/.config/systemd/user/`
 
 Notas de configuración:

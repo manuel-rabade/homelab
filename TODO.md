@@ -10,7 +10,8 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
 - [ ] Terminar el DNS local y el de Tailscale
   - El lado de la LAN ya funciona: `salon-corona` resuelve todos los hosts con `homelab`, y `la-esperanza` lo usa desde el 2026-12-19, con el DNS de Tailscale como secundario para el dominio de la tailnet.
   - [ ] Revisar que los demás hosts Linux resuelvan los nombres cortos igual
-  - [ ] Resolver los nombres de la LAN desde la tailnet con una ruta de split DNS para `homelab` hacia `salon-corona` y un subnet router para la LAN
+  - [ ] Resolver los nombres de la LAN desde la tailnet
+    - Con una ruta de split DNS para `homelab` hacia `salon-corona` y un subnet router para la LAN.
 - [ ] Actualizar `dux-de-venecia` y `balalaika` a Debian 13 (trixie)
   - Debian 12 dejó el soporte de seguridad regular en julio de 2026 y solo tiene LTS hasta el 2028-06-30. El resto de los hosts Debian ya están en trixie.
 - [ ] Darle al mantenimiento una cadencia y un registro
@@ -29,8 +30,9 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
   - QTS queda intacto en la flash interna y TrueNAS arranca desde un disco propio (un SSD por USB o un slot M.2 libre), así que el cambio se revierte con el orden de arranque del BIOS.
   - El RAID 1 de QTS (mdadm y LVM) no sirve para ZFS: hay que borrar los dos discos de 16 TB y volver a copiar todo, con el disco externo como única copia mientras tanto, salvo que antes exista la copia fuera de casa del punto de respaldos.
   - Lo que depende de QTS, como [backup-usb](hosts/el-respiro/backup-usb) con HBS y Notification Center, se reimplementa; las instantáneas, las pruebas SMART programadas y las alertas vienen integradas.
-  - [ ] Investigar si alguien ya instaló TrueNAS en un TS-253E (o un modelo con el mismo hardware) y qué problemas encontró, sobre todo con el ventilador y los LEDs del frente
-- [ ] Evaluar conectar `barba-azul` a `IOT` por una VLAN en su Ethernet en lugar del Wi-Fi, y filtrar en `salon-corona` lo que le llega desde `IOT`
+  - [ ] Investigar si alguien ya instaló TrueNAS en un TS-253E
+    - También en modelos con el mismo hardware. Interesan sobre todo los problemas con el ventilador y los LEDs del frente.
+- [ ] Evaluar conectar `barba-azul` a `IOT` por una VLAN y filtrar lo que le llega
   - Hoy entra a `IOT` por Wi-Fi. Una VLAN etiquetada desde `salon-corona` le daría su IP de `IOT` por cable (`ha network vlan`) y permitiría apagar el Wi-Fi.
   - La VLAN sola no filtra: `barba-azul` seguiría en el mismo segmento que los dispositivos y ese tráfico pasa por el bridge de `IOT`, no por el firewall de zonas. Para filtrarlo hay que agregar reglas de bridge en nftables, o sacarlo a un segmento propio ruteado hacia `IOT`, a costa del descubrimiento por broadcast (mDNS, SSDP) de integraciones como Wemo, Kasa y WiZ.
   - Con el filtro, el puerto 22 de la app Terminal & SSH podría abrirse sin quedar expuesto a `IOT`.

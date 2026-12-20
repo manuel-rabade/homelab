@@ -1,6 +1,6 @@
 # el-respiro
 
-- Propósito: NAS.
+- Propósito: NAS
 - Hardware: [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e)
   - Intel Celeron J6412 (quad-core 2.0 GHz)
   - 16 GB DDR4 RAM
@@ -37,19 +37,20 @@
 
 ## Mantenimiento
 
-- [ ] Revisar las alertas en la campana de la barra superior, investigar cada una y después limpiarlas con `Clear All`
+- [ ] Revisar las alertas en la campana de la barra superior
+  - Investigar cada una y después limpiarlas con `Clear All`.
 - [ ] Revisar estado de discos y volúmenes: `Control Panel → System → Storage & Snapshots → Overview`
   - `NAS Host` y los discos `HDD 1`, `HDD 2` y `SSD 1` deben estar en verde (`Good`), y los volúmenes `RAID` y `SSD` en `Ready`.
   - [ ] Revisar temperatura y atributos SMART de cada disco: `Storage → Disks/VJBOD → Health → View Details → SMART Information`
     - El selector de la parte superior del diálogo cambia de disco sin cerrarlo.
     - En los discos SATA, el `Raw Value` de estos atributos debe ser `0`; cualquiera mayor es señal temprana de falla:
-      - `5 Retired_Block_Count`.
-      - `197 Current_Pending_Sector`.
-      - `198 Uncorrectable_Sector_Count`.
-      - `199 SATA_R-Error_Count`.
+      - `5 Retired_Block_Count`
+      - `197 Current_Pending_Sector`
+      - `198 Uncorrectable_Sector_Count`
+      - `199 SATA_R-Error_Count`
     - En los discos SATA con helio, el `Value` de la condición del helio debe seguir en `100`:
-      - `22 Unknown_Attribute` en el WD.
-      - `23 Unknown_Attribute` y `24 Unknown_Attribute` en el Toshiba.
+      - `22 Unknown_Attribute` en el WD
+      - `23 Unknown_Attribute` y `24 Unknown_Attribute` en el Toshiba
     - En el NVMe, por `Raw Value`:
       - `0 Critial Warning` debe ser `0`.
       - `3 Available Spare` debe estar muy por arriba de `4 Available Spare Threshold`.
@@ -72,7 +73,8 @@
   - Actualizar `Container Station` reinicia los contenedores, y `SMB Service` corta un momento las carpetas compartidas.
   - Repetir hasta que la sección `Update` quede vacía: al actualizar unas apps pueden aparecer otras.
 - [ ] Revisar el escaneo de seguridad: `Security Center → Security Checkup`
-  - [ ] Ejecutar un escaneo con `Scan`; el resultado debe ser `No risk detected`
+  - [ ] Ejecutar un escaneo con `Scan`
+    - El resultado debe ser `No risk detected`.
     - Si detecta algún riesgo, investigarlo antes de seguir con el mantenimiento.
   - `Scan schedule` no debe estar en `Unavailable`. Si lo está, el icono de calendario muestra `Authorization Expired` en la cuenta `Log On As`, y se renueva con `Apply`.
 - [ ] Verificar los servicios
@@ -89,11 +91,11 @@
 
 ## Pendientes
 
-- [ ] Programar pruebas SMART en cada disco: rápida semanal y completa mensual.
-- [ ] Configurar reglas de alerta para eventos SMART, de temperatura y del ventilador.
-- [ ] Configurar instantáneas.
-- [ ] Actualizar Jellyfin.
-- [ ] Automatizar el respaldo de las demás computadoras hacia el-respiro.
+- [ ] Programar pruebas SMART en cada disco: rápida semanal y completa mensual
+- [ ] Configurar reglas de alerta para eventos SMART, de temperatura y del ventilador
+- [ ] Configurar instantáneas
+- [ ] Actualizar Jellyfin
+- [ ] Automatizar el respaldo de las demás computadoras hacia el-respiro
 - [ ] Monitorear la copia de seguridad programada de la configuración
   - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
   - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración
