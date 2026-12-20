@@ -78,7 +78,7 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
      - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
      ```
 7. `## Pendientes`: one-off or future tasks for this host, once decided; ideas still being evaluated go to [TODO.md](TODO.md) (see [TODO](#todo)).
-8. `## Bitácora`: work log, newest entry on top. Each entry is `### YYYY-MM-DD título corto` followed by a summary; commands go in fenced code blocks. Every entry also gets a row in the [Bitácora](#bitácora) table of [README.md](README.md): add it in the same edit that adds the entry.
+8. `## Bitácora`: work log, newest entry on top. Each entry is `### YYYY-MM-DD Título corto` followed by a summary; the title starts with a capital letter (`### 2026-12-19 Mantenimiento y actualización a 2026.12`); commands go in fenced code blocks. Every entry also gets a row in the [Bitácora](#bitácora) table of [README.md](README.md): add it in the same edit that adds the entry.
 
 Template:
 
@@ -116,7 +116,7 @@ Nada por ahora.
 
 ## Bitácora
 
-### 2026-06-24 título corto
+### 2026-06-24 Título corto
 
 Resumen del trabajo realizado.
 ```
@@ -175,7 +175,7 @@ Nada por ahora.
 
 ## Bitácora
 
-### 2026-06-24 título corto
+### 2026-06-24 Título corto
 
 Resumen del trabajo realizado.
 ```
@@ -184,7 +184,7 @@ Resumen del trabajo realizado.
 
 The `## Bitácora` table in [README.md](README.md) is a **derived** view of the `## Bitácora` entries of every host and cloud page: one row per entry, all hosts merged into a single timeline, newest first. It sits at the bottom of [README.md](README.md), after [Servicios Cloud](#servicios-cloud), because it grows without bound and the inventory is what the page is for. Columns `Fecha | Host | Descripción`:
 
-- **Fecha** ← the date of the entry heading, written `Mmm D, YYYY` with the Spanish month abbreviated (`Ene`, `Feb`, `Mar`, `Abr`, `May`, `Jun`, `Jul`, `Ago`, `Sep`, `Oct`, `Nov`, `Dic`) and the day without a leading zero, both spaces written as `&nbsp;` so the date never wraps (`Ago&nbsp;22,&nbsp;2026`). The entry heading itself keeps the `YYYY-MM-DD` form, so the link target is the ISO date: `[Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
+- **Fecha** ← the date of the entry heading, written `Mmm D, YYYY` with the Spanish month abbreviated (`Ene`, `Feb`, `Mar`, `Abr`, `May`, `Jun`, `Jul`, `Ago`, `Sep`, `Oct`, `Nov`, `Dic`) and the day without a leading zero, both spaces written as `&nbsp;` so the date never wraps (`Ago&nbsp;22,&nbsp;2026`). The entry heading itself keeps the `YYYY-MM-DD` form, so the link target is the ISO date: `[Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
 - **Host** ← folder name, linked to `hosts/hostname/` or `cloud/hostname/`, the same link text as the inventory tables.
 - **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering. Keep the prose conventions of the entry itself, backticks for technical terms and italics for *hipermegaRHED*.
 

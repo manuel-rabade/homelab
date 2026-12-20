@@ -72,7 +72,7 @@ Primer pase de mantenimiento completo, ya con la interfaz en inglés. Home Assis
 - Se activó la autenticación de dos factores con `Authenticator app`.
 - Después del reinicio, el token de el-respiro respondió `API running.` y `switch.hdd_backup` siguió disponible.
 
-### 2026-07-20 monitoreo de la estación EcoFlow
+### 2026-07-20 Monitoreo de la estación EcoFlow
 
 Para monitorear y controlar la DELTA 3 Classic desde Home Assistant instalé HACS y la integración EcoFlow Cloud.
 

@@ -111,7 +111,7 @@ systemctl --user status go-librespot
 journalctl -t go-librespot -f
 ```
 
-### 2026-06-23 audio roto por kernel 6.18
+### 2026-06-23 Audio roto por kernel 6.18
 
 El mantenimiento del 21 de junio subió el kernel a la serie 6.18 (6.18.35-current-rockchip64) y rompió la salida de audio: ALSA detecta el codec rt5616 y aplay no da error, pero no hay sonido (PCM en CLOSED, el i2s no inicializa). Es regresión del driver, no config.
 

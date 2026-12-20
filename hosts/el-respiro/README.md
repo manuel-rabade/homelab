@@ -112,7 +112,7 @@ De paso se hizo un mantenimiento a fondo:
 - El `Security Checkup` programado no corría desde el 2026-06-30: la autorización de la cuenta `Log On As` había caducado (`Authorization Expired`) y la programación aparecía como `Unavailable`, con una alerta cada semana. Se renovó con `Apply` en el icono de calendario, la programación quedó los viernes a las 03:00 y el escaneo, ya con todo actualizado, salió `No risk detected`.
 - La carpeta `backups`, donde QTS guarda los respaldos de su configuración, no estaba en ningún trabajo de HBS y solo vivía en el RAID. Se agregó a `Backup RAID`, que la copia a `Backup/RAID/backups` en el disco externo.
 
-### 2026-08-16 respaldo automático al disco externo
+### 2026-08-16 Respaldo automático al disco externo
 
 El disco externo está alimentado por un enchufe inteligente y permanece apagado entre respaldos. Quien copia los datos es HBS, con sus propios trabajos y su propia programación; [backup-usb](backup-usb) solo se encarga de la corriente y de mirar: prende el enchufe, espera el montaje, sigue en el registro de eventos cuándo arranca y cuándo termina cada trabajo, reporta lo que vio y, si todo salió bien, desmonta y apaga el disco. El proceso completo es:
 
