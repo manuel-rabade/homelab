@@ -114,6 +114,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;19,&nbsp;2026](hosts/barba-azul/README.md#2026-12-19-mantenimiento-y-actualización-a-202612) | [barba-azul](hosts/barba-azul/) | Home Assistant pasó de 2026.7.1 a 2026.12.3 y el OS a 18.5, lo que resolvió la vulnerabilidad de `orjson` por la que Nabu Casa había cortado el acceso remoto. HACS se migró a `Marketplace` y se activó la autenticación de dos factores |
 | [Dic&nbsp;19,&nbsp;2026](hosts/el-respiro/README.md#2026-12-19-tailscale-y-mantenimiento-a-fondo) | [el-respiro](hosts/el-respiro/) | Tailscale conecta la NAS al tailnet personal (`VPN`) y QTS pasó a 5.2.11. Se reparó el `Security Checkup`, que no corría desde junio por una autorización caducada, y la carpeta `backups` se sumó a la copia al disco externo |
 | [Dic&nbsp;19,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-19-dns-local-por-salon-corona) | [la-esperanza](hosts/la-esperanza/) | Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a `salon-corona` con `homelab` como dominio de búsqueda, y el de Tailscale queda como secundario |
 | [Oct&nbsp;4,&nbsp;2026](hosts/la-faena/README.md#2026-10-04-instalación-de-la-faena) | [la-faena](hosts/la-faena/) | Alta del segundo hipervisor Proxmox VE, en la DMZ y conectado solo por Wi-Fi. Como una interfaz Wi-Fi no puede ser puerto de un bridge, los huéspedes quedan en una red interna ruteada detrás del host |
