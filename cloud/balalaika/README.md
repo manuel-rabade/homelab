@@ -38,6 +38,8 @@ Nada por ahora.
 
 - [ ] Conectar a tailnet `VPN`
   - Es un servidor expuesto a internet: conectarlo con ACLs de Tailscale que limiten a qué nodos del homelab puede llegar.
+- [ ] Rotar los logs de oPodSync
+  - `~/www/opodsync/server/data/debug.log` crece sin límite y ya pesa más de 10 MB; no tiene regla en `/etc/logrotate.d/`.
 
 ## Bitácora
 

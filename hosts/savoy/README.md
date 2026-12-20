@@ -42,12 +42,43 @@
 
 - [ ] NGINX con phpSysInfo
 - [ ] Proxy TinyGS
+  - Migrar el proxy de [dux-de-venecia](../dux-de-venecia/), que responde `502`: apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
+  - Ni `SBC` ni `GUEST` llegan a `IOT`: hay que abrir en `salon-corona` el paso de `savoy` a la estación.
 - [ ] Rutear entre red `SBC` e *hipermegaRHED*
 - [ ] *Museo de SBCs*
 - [ ] *Disco duro hipermegaRHED*
 - [ ] *MQTT hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-19 Mantenimiento y cambio de cable
+
+Primer pase completo de [MAINTENANCE.md](../../MAINTENANCE.md#linux).
+
+La actualización de paquetes se cortó a la mitad porque savoy se apagó por bajo voltaje: el registro tenía más de mil avisos y la alarma de `rpi_volt` seguía activa. La alimentaba un cable USB-A largo y delgado desde un puerto de 15 W de la EcoFlow, y la Raspberry Pi 4 pide 5.1 V y 3 A. Con un cable nuevo, una prueba de carga ya no marcó bajo voltaje.
+
+El corte dejó varios paquetes sin configurar y dañó `/var/lib/dpkg/triggers/Unincorp`, donde dpkg anota los triggers que tiene pendientes. El archivo quedó lleno de bytes nulos y dpkg fallaba antes de empezar. Se reparó en este orden:
+
+```bash
+# Empty the corrupted triggers file so dpkg can read its state again
+truncate -s 0 /var/lib/dpkg/triggers/Unincorp
+# Finish configuring the packages the crash left half-installed
+dpkg --configure -a
+# Fix broken dependencies, then rerun the interrupted upgrade
+apt -f install
+apt full-upgrade && apt autoremove
+# Check installed files against their package checksums
+dpkg --verify
+```
+
+`dpkg --verify` solo marcó archivos de configuración y los de `base-files` que Armbian reescribe, igual que en [la-esperanza](../la-esperanza/).
+
+De paso:
+
+- El bootloader se actualizó a la EEPROM del 2026-11-17 y el kernel quedó en 6.18.68.
+- `/etc/netplan/30-wifi-static.yaml` agregó `homelab` como dominio de búsqueda, así que los nombres cortos del homelab resuelven por `salon-corona`.
+- Los archivos de `/etc/netplan/` quedaron en `600`, como pide netplan, y los dos `.bak` de la instalación se renombraron a `.orig`.
+- `/etc/hosts` quedó con la plantilla estándar.
 
 ### 2026-07-04 Conexión a la *hipermegaRHED*
 

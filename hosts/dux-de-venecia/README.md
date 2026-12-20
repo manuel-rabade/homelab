@@ -15,13 +15,17 @@
 
 - SBC (single board computer) de colección.
 - Nodo de la *hipermegaRHED*.
-- Servidor web con phpSysInfo.
+- Servidor web NGINX con una portada que enlaza a phpSysInfo y a la estación TinyGS.
+- phpSysInfo en `/phpsysinfo`, con el estado del host.
+- Proxy de solo lectura en `/tinygs` hacia el dashboard de la estación TinyGS; responde `502`, y en lugar de corregirlo se va a migrar a [savoy](../savoy/) (ver [Pendientes](#pendientes)).
 
 ## Referencias
 
 - [BeagleBone System Reference Manual](https://github.com/beagleboard/BeagleBone/blob/master/BeagleBone_SRM_A6_0_1.pdf)
 - [Debian 12.x (Bookworm) - Monthly Snapshot - 2023-10-07](https://forum.beagleboard.org/t/debian-12-x-bookworm-monthly-snapshot-2023-10-07/36175)
+- [NGINX](https://nginx.org)
 - [phpSysInfo](https://phpsysinfo.github.io)
+- [TinyGS](https://tinygs.com)
 - [Red Hispana de Entusiastas Digitales](https://rhed.xyz)
 - [Tailscale](https://tailscale.com)
 
@@ -29,6 +33,10 @@
 
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
 - `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda; Tailscale corre con `--accept-dns=false` para no reemplazarlo.
+- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
+- `/etc/nginx/snippets/tinygs.conf`: proxy de `/tinygs` hacia el dashboard de la estación TinyGS; solo acepta `GET`, rechaza el parámetro `c1` y agrega la autenticación de la estación, por eso tiene permisos `600`.
+- `~/www/`: portada (`index.html` y `style.css`) y phpSysInfo en `~/www/phpsysinfo/`.
+- `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo.
 
 ## Mantenimiento
 
@@ -38,9 +46,27 @@
 
 ## Pendientes
 
-- [ ] Documentar servidor web
+- [ ] Migrar el proxy de TinyGS a [savoy](../savoy/)
+  - Al terminar, quitar `/etc/nginx/snippets/tinygs.conf`, su `include` en el sitio y el enlace de la portada.
 - [ ] *Web Shell Museo de SBCs*
 
 ## Bitácora
 
-Nada por ahora.
+### 2026-12-19 Mantenimiento y DNS solo local
+
+Primer pase completo de [MAINTENANCE.md](../../MAINTENANCE.md#linux). Se actualizaron 100 paquetes, lo que corrigió la falla de `bb-usb-gadgets` al arrancar, y `apt autoremove` quitó 8, entre ellos `unattended-upgrades`: las actualizaciones se hacen a mano en cada mantenimiento.
+
+El DNS quedó solo en la red local. openresolv usa `salon-corona` como único servidor, con `homelab` como dominio de búsqueda, en `/etc/resolvconf.conf`:
+
+```sh
+name_servers=192.168.2.1
+search_domains=homelab
+```
+
+Para que Tailscale no lo reemplace con el DNS de la *hipermegaRHED*, corre con `tailscale set --accept-dns=false`.
+
+De paso:
+
+- `/etc/hosts` quedó con la plantilla estándar.
+- Se purgaron los paquetes que solo dejaban configuración (`rc`).
+- Se borraron los kernels r72 y r79. Quedan tres, de r82 a r84, y arranca con r84.
