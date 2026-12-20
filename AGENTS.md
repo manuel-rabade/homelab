@@ -265,7 +265,7 @@ When I ask for maintenance on a host, run its checklist with me step by step:
 
 - **Order**: follow the host's `## Mantenimiento` list from top to bottom (see step 6 of the [host page](#host-page), with its example). When the list reaches the task linking [MAINTENANCE.md](MAINTENANCE.md), run the shared tasks there, in their order, fitting in any step that a note beneath that task places among them.
 - **One task at a time**: before each task, state the exact command or action and wait for my go-ahead; after it, report the result and wait for my OK before the next one. Unlike the rule above, this covers read-only checks too. Never run two tasks together or skip one without asking.
-- **After the reboot**: as a step of its own, check that every service in the host's `## Servicios` is running again, and report any that is not before going on.
+- **After the reboot**: as a step of its own, check that every service in the host's `## Servicios` is running again, and report any that is not before going on. This includes services with their own task later in the list: the repeat is a deliberate double check.
 
 ## Public repository
 
