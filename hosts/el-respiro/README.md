@@ -35,17 +35,53 @@
 
 ## Mantenimiento
 
-- [ ] Revisar y limpiar notificaciones/alertas de la barra de tareas
-- [ ] Revisar estado de sistema y volúmenes en `Almacenamiento e instantáneas`
-  - [ ] Revisar salud, temperatura y atributos SMART de los discos en `Discos/VJBOD`
-    - Vigilar `Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable` y `UDMA_CRC_Error`; cualquiera `> 0` es señal temprana de falla.
-- [ ] Revisar temperatura del sistema/CPU y velocidad del ventilador: `Panel de control → Estado del sistema`
-- [ ] Validar últimas sincronizaciones: `HBS 3 → Trabajos → Informe`
+- [ ] Revisar las alertas en la campana de la barra superior, investigar cada una y después limpiarlas con `Clear All`
+- [ ] Revisar estado de discos y volúmenes: `Control Panel → System → Storage & Snapshots → Overview`
+  - `NAS Host` y los discos `HDD 1`, `HDD 2` y `SSD 1` deben estar en verde (`Good`), y los volúmenes `RAID` y `SSD` en `Ready`.
+  - [ ] Revisar temperatura y atributos SMART de cada disco: `Storage → Disks/VJBOD → Health → View Details → SMART Information`
+    - El selector de la parte superior del diálogo cambia de disco sin cerrarlo.
+    - En los discos SATA, el `Raw Value` de estos atributos debe ser `0`; cualquiera mayor es señal temprana de falla:
+      - `5 Retired_Block_Count`.
+      - `197 Current_Pending_Sector`.
+      - `198 Uncorrectable_Sector_Count`.
+      - `199 SATA_R-Error_Count`.
+    - En los discos SATA con helio, el `Value` de la condición del helio debe seguir en `100`:
+      - `22 Unknown_Attribute` en el WD.
+      - `23 Unknown_Attribute` y `24 Unknown_Attribute` en el Toshiba.
+    - En el NVMe, por `Raw Value`:
+      - `0 Critial Warning` debe ser `0`.
+      - `3 Available Spare` debe estar muy por arriba de `4 Available Spare Threshold`.
+      - `5 Percentage Used` debe ser bajo; cerca de `100` el SSD llegó al final de su vida útil.
+      - `160 Media and Data Integrity Errors` debe ser `0`.
+- [ ] Revisar temperaturas, fuente y ventilador: `Control Panel → System → System Status → Hardware Information`
+  - `CPU temperature` debe estar por debajo de 70 °C.
+  - `System temperature` debe estar por debajo de 45 °C.
+  - Las temperaturas de los discos (`3.5" SATA HDD 1 temperature`, `M.2 SSD 1 controller temperature`, etc.) deben estar por debajo de 50 °C.
+  - `PSU status` debe ser `Ready`.
+  - `System fan 1 speed` debe ser mayor a `0 RPM`; en `0` el ventilador está detenido.
+- [ ] Validar últimas sincronizaciones: `HBS 3 → Jobs → My Jobs`
+  - `Backup SSD` y `Backup RAID` deben estar en `Success`, con fecha del jueves más reciente a las 02:05.
+  - Si alguno falló, el icono de registros en la columna `Action` muestra el detalle.
 - [ ] Verificar respaldos automáticos del sistema: `File Station → RAID → backups → el-respiro`
-- [ ] Revisar el `Centro de seguridad` y ejecutar un `Security Checkup`
-- [ ] Buscar actualizaciones de QTS: `Panel de control → Actualización de firmware`
-- [ ] Buscar actualizaciones de Apps: `App Center → Actualizaciones`
-- [ ] Verificar el contenedor de Jellyfin en `Container Station`
+  - [ ] Respaldar la configuración antes de actualizar: `Control Panel → System → Backup / Restore → Back Up Now`
+- [ ] Actualizar QTS: `Control Panel → System → Firmware Update`
+  - Si la NAS lleva mucho tiempo encendida, QTS la reinicia primero sin instalar nada; al volver hay que dar `Update` otra vez.
+- [ ] Actualizar las apps: `App Center → My Apps → Install Updates: All`
+  - Actualizar `Container Station` reinicia los contenedores, y `SMB Service` corta un momento las carpetas compartidas.
+  - Repetir hasta que la sección `Update` quede vacía: al actualizar unas apps pueden aparecer otras.
+- [ ] Revisar el escaneo de seguridad: `Security Center → Security Checkup`
+  - [ ] Ejecutar un escaneo con `Scan`; el resultado debe ser `No risk detected`
+    - Si detecta algún riesgo, investigarlo antes de seguir con el mantenimiento.
+  - `Scan schedule` no debe estar en `Unavailable`. Si lo está, el icono de calendario muestra `Authorization Expired` en la cuenta `Log On As`, y se renueva con `Apply`.
+- [ ] Verificar los servicios
+  - [ ] Verificar el contenedor de Jellyfin: `Container Station → Containers`
+    - `jellyfin` debe estar en `Running`, y la pestaña `Logs` del panel inferior debe terminar sin errores después de `Startup complete`.
+  - [ ] Abrir una carpeta compartida por SMB
+    - Fuera de casa, listar los shares desde `la-esperanza`, que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
+  - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
+    - Es una línea agregada a mano en un archivo que QTS administra y puede reescribir; para reponerla, ver la [Bitácora del 2026-08-16](#programación-periódica).
+- [ ] Revisar de nuevo las alertas en la campana de la barra superior
+  - El reinicio y las actualizaciones generan alertas nuevas que la primera revisión no alcanzó a ver.
 
 ## Pendientes
 
@@ -54,6 +90,13 @@
 - [ ] Configurar instantáneas.
 - [ ] Actualizar Jellyfin.
 - [ ] Automatizar el respaldo de las demás computadoras hacia el-respiro.
+- [ ] Averiguar por qué la copia de seguridad programada de la configuración no genera archivos desde el 2026-08-23
+  - La programación de `Control Panel → System → Backup / Restore` está activa y cron corre `/usr/local/sbin/qmigrate pack --schedule` a diario a las 03:00, pero `/share/backups/el-respiro` no recibe archivos desde entonces.
+  - Hipótesis 1: no hubo cambios. QTS no crea un respaldo nuevo si la configuración no cambió desde el anterior, y guarda como máximo 10, reemplazando el más viejo.
+  - Hipótesis 2: falla en cron. `qmigrate` arranca con `#!/usr/bin/env python` y Python solo existe en `/usr/local/bin`. Con un `PATH` sin esa carpeta muere con `env: can't execute 'python2.7'`, lo que se reproduce con `sudo env -i PATH=/usr/bin:/bin:/usr/sbin:/sbin /usr/local/sbin/qmigrate pack --schedule`. Falta confirmar que ese sea el `PATH` real de cron.
+  - [ ] Revisar si el 2026-12-20 apareció un archivo nuevo en `/share/backups/el-respiro`
+    - La configuración cambió el 2026-12-19 (idioma, Security Center, QTS 5.2.11) y a propósito no se hizo `Back Up Now`, para no arruinar la prueba. Si el archivo aparece, la programación funciona y se cierra este pendiente; si no, se descarta la hipótesis 1.
+  - [ ] Si no apareció, respaldar a mano con `Back Up Now` y reportarlo a QNAP con esta evidencia
 
 ## Bitácora
 
@@ -70,7 +113,7 @@ El disco externo está alimentado por un enchufe inteligente y permanece apagado
 7. Reporta tres cuentas: cuántos trabajos arrancaron, cuántos terminaron bien y cuántos terminaron con errores.
 8. Si todos terminaron bien desmonta el disco y llama a `switch.turn_off`. Cualquier otro desenlace lo deja montado y encendido para revisarlo a mano.
 
-Las llamadas a Home Assistant van autenticadas con un token de acceso de larga duración que el script lee de `~/.ha-token`. Antes de leerlo verifica que el archivo tenga permisos `600` y cancela si están más abiertos. Cada paso manda una notificación con `notify`, la utilería de Notification Center, y todo queda además registrado en `~/backup-usb.log`.
+Las llamadas a Home Assistant van autenticadas con un token de acceso de larga duración que el script lee de `~/.ha-token`. Antes de leerlo verifica que el archivo tenga permisos `600` y cancela si están más abiertos. Cada paso manda una notificación con `notify`, la utilería de `Notification Center`, y todo queda además registrado en `~/backup-usb.log`.
 
 #### ¿Por qué el script no lanza los trabajos?
 
@@ -87,7 +130,7 @@ echo "0 2 * * 4 /share/homes/manuel/backup-usb" >> /etc/config/crontab
 crontab /etc/config/crontab && /etc/init.d/crond.sh restart
 ```
 
-Las actualizaciones de QTS suelen borrar esa entrada, así que conviene revisar `crontab -l` después de cada una. El entorno de cron se prueba con `env -i PATH=/usr/bin:/bin /bin/bash`, más pobre que el real: si el `PATH` y el `USER_HOME` que fija el script bastan ahí, bastan en cron.
+La entrada está agregada a mano en un archivo que QTS administra y puede reescribir, así que se revisa con `grep backup-usb /etc/config/crontab` en cada mantenimiento. El entorno de cron se prueba con `env -i PATH=/usr/bin:/bin /bin/bash`, más pobre que el real: si el `PATH` y el `USER_HOME` que fija el script bastan ahí, bastan en cron.
 
 #### Notas de QTS
 
@@ -95,6 +138,6 @@ Todo esto es sobre la parte de `notify` de `backup-usb`, o sea la función `noti
 
 - `NOTIFY_KEY` pasado por `-M` no es un identificador del mensaje, es una llave que `notify` busca en el catálogo de la app que se pasa en `-A`. Si la encuentra imprime la plantilla de QNAP y tira el texto del script, así que la llave tiene que no existir: `backup-usb` sirve porque las llaves de `A200` son todas numéricas o `Vnnn`.
 - `-A` tiene que ser una app registrada: un ID inventado devuelve código 12 y no manda nada. `-C` no se valida y una categoría inventada devuelve 0, pero el evento sale sin categoría. Se usa `A200` (Hybrid Backup Sync) con `C006` (System).
-- Los avisos no salen por correo solos. Hay que crear una regla en Notification Center que empate con el `NOTIFY_PREFIX` en los tres niveles (`info`, `warning` y `error`), porque la regla general de la NAS arranca en `warning` y tira todo el `info`.
+- Los avisos no salen por correo solos. Hay que crear una regla en `Notification Center` que empate con el `NOTIFY_PREFIX` en los tres niveles (`info`, `warning` y `error`), porque la regla general de la NAS arranca en `warning` y tira todo el `info`.
 - `notify` siempre termina en 0, aunque el evento no empate con ninguna regla y nunca salga de la NAS. El veredicto está en `/var/log/nc.log` (`1 policies matched` contra `not match any policy`) y el resultado del envío en `/mnt/ext/opt/NotificationCenter/qanalytics/analytic.log`.
-- QTS guarda los registros en dos lugares: `notify` escribe en la base MariaDB de QuLog Center (`qulogdb`) y `log_tool` en el SQLite `/mnt/HDA_ROOT/.logs/event.log`. QuLog Center muestra los dos, así que buscar en el archivo equivocado hace creer que la herramienta no sirve.
+- QTS guarda los registros en dos lugares: `notify` escribe en la base MariaDB de `QuLog Center` (`qulogdb`) y `log_tool` en el SQLite `/mnt/HDA_ROOT/.logs/event.log`. `QuLog Center` muestra los dos, así que buscar en el archivo equivocado hace creer que la herramienta no sirve.
