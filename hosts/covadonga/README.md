@@ -25,6 +25,8 @@
 ## Archivos de configuración y scripts
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública.
+- `/etc/apt/sources.list.d/proxmox.sources`: depósitos gratuitos de Proxmox VE y Ceph.
+- `/etc/apt/sources.list.d/pve-enterprise.sources` y `/etc/apt/sources.list.d/ceph.sources`: depósitos enterprise, desactivados con `Enabled: no`.
 
 ## Mantenimiento
 
@@ -39,7 +41,7 @@
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH y cuenta web
+### 2026-12-25 Endurecimiento de SSH, cuenta web y depósitos gratuitos
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
@@ -50,6 +52,8 @@ pveum user add <usuario>@pve
 pveum acl modify / --users <usuario>@pve --roles Administrator
 pveum passwd <usuario>@pve
 ```
+
+Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
 
 ### 2026-10-03 Migración a Proxmox VE
 
