@@ -12,10 +12,12 @@
 - OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie)
 - Redes:
   - `LAN` 192.168.1.5
+  - `VMS` 192.168.5.1
 
 ## Servicios
 
 - Hipervisor para contenedores LXC y máquinas virtuales dentro de la `LAN`, pensado sobre todo para cargas de IA y LLMs locales.
+- Gateway de `VMS`, la red interna de los huéspedes.
 
 ## Referencias
 
@@ -27,6 +29,8 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública.
 - `/etc/apt/sources.list.d/proxmox.sources`: depósitos gratuitos de Proxmox VE y Ceph.
 - `/etc/apt/sources.list.d/pve-enterprise.sources` y `/etc/apt/sources.list.d/ceph.sources`: depósitos enterprise, desactivados con `Enabled: no`.
+- `/etc/network/interfaces`: Ethernet `nic0` con IP fija y bridge interno `vmbr0` sin puertos físicos.
+- `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic0`.
 
 ## Mantenimiento
 
@@ -44,12 +48,10 @@
 
 - [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
 - [ ] Crear los contenedores LXC con el stack de inferencia para correr LLMs locales
-- [ ] Mover la IP `192.168.1.5` a `nic0` y dejar `vmbr0` como bridge interno de `VMS` (`192.168.5.1`)
-- [ ] Configurar la ruta hacia `VMS`
 
 ## Bitácora
 
-### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
+### 2026-12-25 Mantenimiento, accesos, red interna y actualización a 9.3
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
@@ -64,6 +66,37 @@ pveum passwd <usuario>@pve
 Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
 
 Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
+
+Se movió la IP `192.168.1.5` de `vmbr0` a `nic0` y `vmbr0` quedó como bridge interno de `VMS`. `/etc/network/interfaces` quedó así:
+
+```text
+auto lo
+iface lo inet loopback
+
+auto nic0
+iface nic0 inet static
+    address 192.168.1.5/24
+    gateway 192.168.1.1
+
+auto vmbr0
+iface vmbr0 inet static
+    address 192.168.5.1/24
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+
+iface nic1 inet manual
+
+iface nic2 inet manual
+
+source /etc/network/interfaces.d/*
+```
+
+Se activó el reenvío de paquetes en `/etc/sysctl.d/10-forward.conf`:
+
+```bash
+echo 'net.ipv4.ip_forward=1' > /etc/sysctl.d/10-forward.conf
+```
 
 ### 2026-10-03 Migración a Proxmox VE
 
