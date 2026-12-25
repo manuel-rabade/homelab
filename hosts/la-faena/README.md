@@ -35,6 +35,7 @@
 
 ## Pendientes
 
+- [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
 - [ ] Configurar la ruta hacia `VPS`
 - [ ] Desactivar el ahorro de energía del Wi-Fi
 - [ ] Definir las reglas de firewall
@@ -42,9 +43,17 @@
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH
+### 2026-12-25 Endurecimiento de SSH y cuenta web
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
+
+Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
+
+```bash
+pveum user add <usuario>@pve
+pveum acl modify / --users <usuario>@pve --roles Administrator
+pveum passwd <usuario>@pve
+```
 
 ### 2026-10-04 Instalación de la-faena
 

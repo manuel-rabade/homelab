@@ -114,8 +114,8 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
-| [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-endurecimiento-de-ssh) | [covadonga](hosts/covadonga/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública |
-| [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-endurecimiento-de-ssh) | [la-faena](hosts/la-faena/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública |
+| [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-endurecimiento-de-ssh-y-cuenta-web) | [covadonga](hosts/covadonga/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública. Se creó una cuenta propia para la interfaz web |
+| [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-endurecimiento-de-ssh-y-cuenta-web) | [la-faena](hosts/la-faena/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública. Se creó una cuenta propia para la interfaz web |
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh) | [la-esperanza](hosts/la-esperanza/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh) | [savoy](hosts/savoy/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh) | [dux-de-venecia](hosts/dux-de-venecia/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |

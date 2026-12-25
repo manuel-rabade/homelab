@@ -32,15 +32,24 @@
 
 ## Pendientes
 
+- [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
 - [ ] Crear los contenedores LXC con el stack de inferencia para correr LLMs locales
 - [ ] Mover la IP `192.168.1.5` a `nic0` y dejar `vmbr0` como bridge interno de `VMS` (`192.168.5.1`)
 - [ ] Configurar la ruta hacia `VMS`
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH
+### 2026-12-25 Endurecimiento de SSH y cuenta web
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
+
+Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
+
+```bash
+pveum user add <usuario>@pve
+pveum acl modify / --users <usuario>@pve --roles Administrator
+pveum passwd <usuario>@pve
+```
 
 ### 2026-10-03 Migración a Proxmox VE
 
