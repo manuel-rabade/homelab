@@ -13,11 +13,14 @@
 - Redes:
   - `LAN` 192.168.1.5
   - `VMS` 192.168.5.1
+  - `VPN` tailnet
 
 ## Servicios
 
 - Hipervisor para contenedores LXC y máquinas virtuales dentro de la `LAN`, pensado sobre todo para cargas de IA y LLMs locales.
 - Gateway de `VMS`, la red interna de los huéspedes.
+- Nodo de Tailscale en la tailnet personal (`VPN`).
+- Subnet router de la tailnet hacia `VMS` (`192.168.5.0/24`), con SNAT.
 
 ## Referencias
 
@@ -29,8 +32,9 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública.
 - `/etc/apt/sources.list.d/proxmox.sources`: depósitos gratuitos de Proxmox VE y Ceph.
 - `/etc/apt/sources.list.d/pve-enterprise.sources` y `/etc/apt/sources.list.d/ceph.sources`: depósitos enterprise, desactivados con `Enabled: no`.
+- `/etc/apt/sources.list.d/tailscale.list`: depósito oficial de Tailscale.
 - `/etc/network/interfaces`: Ethernet `nic0` con IP fija y bridge interno `vmbr0` sin puertos físicos.
-- `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic0`.
+- `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0`, `nic0` y la tailnet.
 
 ## Mantenimiento
 
@@ -43,6 +47,9 @@
     - `Media and Data Integrity Errors` debe ser `0`.
     - `Temperature` debe estar por debajo de `Warning Comp. Temp. Threshold` (75 °C).
 - [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
+- [ ] Verificar estado de Tailscale: `tailscale status`
+- [ ] Verificar la ruta anunciada: `tailscale debug prefs | grep -A2 AdvertiseRoutes`
+  - Debe aparecer `192.168.5.0/24`, y `/proc/sys/net/ipv4/ip_forward` debe valer `1`.
 
 ## Pendientes
 
@@ -97,6 +104,17 @@ Se activó el reenvío de paquetes en `/etc/sysctl.d/10-forward.conf`:
 ```bash
 echo 'net.ipv4.ip_forward=1' > /etc/sysctl.d/10-forward.conf
 ```
+
+Se instaló Tailscale desde su depósito oficial y se anunció `VMS` a la tailnet personal:
+
+```bash
+curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg -o /usr/share/keyrings/tailscale-archive-keyring.gpg
+curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list -o /etc/apt/sources.list.d/tailscale.list
+apt update && apt install tailscale
+tailscale up --advertise-routes=192.168.5.0/24 --accept-dns=false
+```
+
+Con `--accept-dns=false`, Tailscale no reescribe `/etc/resolv.conf`, que los contenedores heredan por omisión. En la consola de Tailscale se aprobó la ruta y se desactivó la expiración de la llave.
 
 ### 2026-10-03 Migración a Proxmox VE
 
