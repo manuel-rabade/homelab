@@ -30,6 +30,7 @@
 ## Archivos de configuración y scripts
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
+- `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.

@@ -28,6 +28,7 @@
 ## Archivos de configuración y scripts
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
+- `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
