@@ -9,12 +9,10 @@
 - OS: [Debian](https://www.debian.org) 12 (bookworm)
 - Redes:
   - `SBC` 192.168.6.2
-  - `RHED` tailnet
 
 ## Servicios
 
 - SBC (single board computer) de colección.
-- Nodo de la *hipermegaRHED*.
 - Servidor web NGINX con una portada que enlaza a phpSysInfo y a la estación TinyGS.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
 - Proxy de solo lectura en `/tinygs` hacia el dashboard de la estación TinyGS; responde `502`, y en lugar de corregirlo se va a migrar a [savoy](../savoy/) (ver [Pendientes](#pendientes)).
@@ -26,15 +24,13 @@
 - [NGINX](https://nginx.org)
 - [phpSysInfo](https://phpsysinfo.github.io/phpsysinfo/)
 - [TinyGS](https://tinygs.com)
-- [Red Hispana de Entusiastas Digitales](https://rhed.xyz)
-- [Tailscale](https://tailscale.com)
 
 ## Archivos de configuración y scripts
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
-- `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda; Tailscale corre con `--accept-dns=false` para no reemplazarlo.
+- `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
 - `/etc/nginx/snippets/tinygs.conf`: proxy de `/tinygs` hacia el dashboard de la estación TinyGS; solo acepta `GET`, rechaza el parámetro `c1` y agrega la autenticación de la estación, por eso tiene permisos `600`.
 - `~/www/`: portada (`index.html` y `style.css`) y phpSysInfo en `~/www/phpsysinfo/`.
@@ -43,7 +39,6 @@
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
-- [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 - [ ] Verificar estado de PHP-FPM: `systemctl status php8.2-fpm`
 
@@ -52,14 +47,14 @@
 - [ ] Migrar el proxy de TinyGS a [savoy](../savoy/)
   - Al terminar, quitar `/etc/nginx/snippets/tinygs.conf`, su `include` en el sitio y el enlace de la portada.
 - [ ] *Web Shell Museo de SBCs*
-- [ ] Quitar Tailscale
-  - `SBC` es una red aislada: solo la `LAN` y `savoy` deben tener acceso.
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH
+### 2026-12-25 Endurecimiento de SSH y desinstalación de Tailscale
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
+
+Se desinstaló Tailscale (`apt purge tailscale tailscale-archive-keyring`) y se quitó `/etc/apt/sources.list.d/tailscale.list`.
 
 ### 2026-12-19 Mantenimiento y DNS solo local
 

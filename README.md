@@ -16,7 +16,7 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de `covadonga`, `savoy` y `la-faena`. Encima corren dos tailnets: `VPN`, la personal en [Tailscale](https://tailscale.com), y `RHED`, la de la [RHED](https://rhed.xyz) sobre [Headscale](https://headscale.net).
+Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de `covadonga`, `savoy` y `la-faena`. Encima corre `VPN`, la tailnet personal en [Tailscale](https://tailscale.com).
 
 | Zona    | Segmento       | Propósito                     | Medio                     | Políticas         |
 |---------|----------------|-------------------------------|---------------------------|-------------------|
@@ -28,7 +28,6 @@ Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` 
 | `SBC`   | 192.168.6.0/24 | Colección SBC                 | Ethernet                  | Red aislada<br>Acceso a internet limitado |
 | `VPS`   | 192.168.7.0/24 | Servidores virtuales públicos | Bridge virtual            | Red aislada<br>Acceso a internet limitado por servidor |
 | `VPN`   | 100.64.0.0/10  | Acceso remoto                 | WireGuard (Tailscale)     | Acceso controlado por cliente |
-| `RHED`  | 100.64.0.0/10  | Red de la RHED                | WireGuard (Headscale)     | Red semipública |
 
 ### Mapa
 
@@ -65,7 +64,7 @@ Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` 
 
 ## Computadoras y Equipos
 
-Las computadoras administradas del hogar, excluyendo las personales. Cada una con su página en [hosts/](hosts/) como fuente de verdad. `salon-corona` es el router OpenWrt que segmenta, aplica firewall entre zonas y provee DHCP y DNS; `la-esperanza`, laboratorio de la `LAN`, corre scripts, automatizaciones y un Spotify Connect hacia un amplificador, y da acceso desde la tailnet a `GUEST`, `SBC` y `VPS`; `el-respiro` es el NAS QNAP con SMB, Jellyfin, qBittorrent y respaldo automático de datos a un disco externo; `barba-azul` aloja Home Assistant para controlar los dispositivos IoT; `covadonga` es el mini PC con Proxmox VE que hospeda contenedores y máquinas virtuales en la `LAN`, sobre todo para LLMs locales; `la-faena` es el segundo hipervisor Proxmox VE, conectado por Wi-Fi a `GUEST` para hospedar los servicios pesados de la DMZ. `savoy` y la BeagleBone vintage `dux-de-venecia` son nodos de la *hipermegaRHED* en la DMZ.
+Las computadoras administradas del hogar, sin contar las personales, cada una con su página en [hosts/](hosts/) como fuente de verdad. Los equipos dedicados son el router `salon-corona`, el NAS `el-respiro` y el hub IoT `barba-azul`. Los hosts Linux son los laboratorios `la-esperanza` en la `LAN` y `savoy` en `GUEST`, nodo de la *hipermegaRHED* y router de la red `SBC`, donde vive `dux-de-venecia`. Los hipervisores son `covadonga` en la `LAN` y `la-faena` en `GUEST`.
 
 | Hostname                          | Propósito   | Hardware | OS | Redes |
 | --------------------------------- | ----------- | ---------------------------------------------------------------- | --- | --- |
@@ -76,7 +75,7 @@ Las computadoras administradas del hogar, excluyendo las personales. Cada una co
 | [covadonga](hosts/covadonga/)           | Hipervisor LAN | [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `LAN`&nbsp;192.168.1.5<br>`VMS`&nbsp;192.168.5.1<br>`VPN`&nbsp;tailnet |
 | [savoy](hosts/savoy/)                   | Laboratorio DMZ | [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [Armbian](https://armbian.com) 26 (trixie) | `GUEST`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1<br>`RHED`&nbsp;tailnet |
 | [la-faena](hosts/la-faena/)             | Hipervisor DMZ | [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `GUEST`&nbsp;192.168.2.3<br>`VPS`&nbsp;192.168.7.1 |
-| [dux-de-venecia](hosts/dux-de-venecia/) | SBC vintage | [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original) | [Debian](https://www.debian.org) 12 (bookworm) | `SBC`&nbsp;192.168.6.2<br>`RHED`&nbsp;tailnet |
+| [dux-de-venecia](hosts/dux-de-venecia/) | SBC vintage | [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original) | [Debian](https://www.debian.org) 12 (bookworm) | `SBC`&nbsp;192.168.6.2 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -121,7 +120,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-mantenimiento-accesos-y-actualización-a-93) | [la-faena](hosts/la-faena/) | Actualización a Proxmox VE 9.3, con los depósitos gratuitos en lugar de los enterprise. SSH solo acepta llave pública y la interfaz web tiene una cuenta propia |
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh-y-subnet-router-de-tailscale) | [la-esperanza](hosts/la-esperanza/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`. Tailscale anuncia `GUEST`, `SBC` y `VPS` como subnet router, con split DNS de `homelab` hacia `salon-corona` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh) | [savoy](hosts/savoy/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
-| [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh) | [dux-de-venecia](hosts/dux-de-venecia/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
+| [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh-y-desinstalación-de-tailscale) | [dux-de-venecia](hosts/dux-de-venecia/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`. Se desinstaló Tailscale y dejó de ser nodo de la *hipermegaRHED* |
 | [Dic&nbsp;20,&nbsp;2026](hosts/el-respiro/README.md#2026-12-20-cliente-de-torrents-qbittorrent) | [el-respiro](hosts/el-respiro/) | qBittorrent corre en un contenedor con la imagen oficial, con la interfaz web en el `8090` porque QTS ocupa el `8080`. Descarga en el SSD y deja lo terminado en `media/Descargas`; el tráfico por ProtonVPN queda pendiente |
 | [Dic&nbsp;19,&nbsp;2026](cloud/balalaika/README.md#2026-12-19-mantenimiento-y-ajustes-de-seguridad) | [balalaika](cloud/balalaika/) | Primer mantenimiento completo: el reinicio pasó del kernel 6.1.0-50, que corría desde julio, al 6.1.0-59, y se purgaron 39 kernels viejos. La IP dejó de mostrar la página por omisión de NGINX y ahora sirve `rabade.com`, se apagó LLMNR y oPodSync dejó de mostrar sus errores a los visitantes |
 | [Dic&nbsp;19,&nbsp;2026](hosts/barba-azul/README.md#2026-12-19-mantenimiento-y-actualización-a-202612) | [barba-azul](hosts/barba-azul/) | Home Assistant pasó de 2026.7.1 a 2026.12.3 y el OS a 18.5, lo que resolvió la vulnerabilidad de `orjson` por la que Nabu Casa había cortado el acceso remoto. HACS se migró a `Marketplace` y se activó la autenticación de dos factores |
