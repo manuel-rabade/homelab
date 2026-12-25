@@ -23,6 +23,8 @@ Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-ven
   - Debe tener `localhost` en `127.0.0.1`, el propio host en `127.0.1.1` como `<hostname>.homelab <hostname>` y las líneas de IPv6 de Debian; los demás equipos se resuelven por el DNS de `salon-corona`.
 - [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`
   - Debe responder con `salon-corona.homelab`; si no, revisar que `homelab` esté como dominio de búsqueda.
+- [ ] Verificar que la hora esté sincronizada: `timedatectl`
+  - Debe mostrar `System clock synchronized: yes` y `NTP service: active`; tras reiniciar puede tardar unos minutos.
 - [ ] Verificar que SSH solo acepte llave pública y nunca `root`: `sshd -T | grep -E '^(passwordauthentication|permitrootlogin) '`
   - Debe mostrar `passwordauthentication no` y `permitrootlogin no`.
 
@@ -39,5 +41,7 @@ Aplica a [covadonga](hosts/covadonga/) y [la-faena](hosts/la-faena/). Es la ruti
 - [ ] Revisar que el arranque esté limpio: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p warning`
 - [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`
   - Debe responder con `salon-corona.homelab`; si no, revisar que `homelab` esté como dominio de búsqueda.
+- [ ] Verificar que la hora esté sincronizada: `chronyc tracking`
+  - Debe mostrar `Leap status: Normal` y un `System time` a menos de un segundo de la hora de NTP.
 - [ ] Verificar que SSH solo acepte llave pública: `sshd -T | grep -E '^(passwordauthentication|permitrootlogin) '`
   - Debe mostrar `passwordauthentication no` y `permitrootlogin without-password`, el nombre con el que `sshd -T` reporta `prohibit-password`.

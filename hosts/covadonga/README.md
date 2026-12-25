@@ -30,6 +30,14 @@
 
 ## Mantenimiento
 
+- [ ] Revisar salud del SSD NVMe: `smartctl -a /dev/nvme0n1`
+  - `SMART overall-health self-assessment test result` debe ser `PASSED`.
+  - En `SMART/Health Information`:
+    - `Critical Warning` debe ser `0x00`.
+    - `Available Spare` debe estar muy por arriba de `Available Spare Threshold`.
+    - `Percentage Used` debe ser bajo; cerca de `100%` el SSD llegó al final de su vida útil.
+    - `Media and Data Integrity Errors` debe ser `0`.
+    - `Temperature` debe estar por debajo de `Warning Comp. Temp. Threshold` (75 °C).
 - [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
 
 ## Pendientes

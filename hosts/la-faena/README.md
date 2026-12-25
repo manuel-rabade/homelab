@@ -33,6 +33,13 @@
 
 ## Mantenimiento
 
+- [ ] Revisar salud del SSD SATA: `smartctl -a /dev/sda`
+  - `SMART overall-health self-assessment test result` debe ser `PASSED`.
+  - Por `RAW_VALUE`, deben estar en `0`:
+    - `Reallocated_Sector_Ct`
+    - `Current_Pending_Sector`
+    - `Offline_Uncorrectable`
+    - `UDMA_CRC_Error_Count`
 - [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
 
 ## Pendientes
