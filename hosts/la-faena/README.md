@@ -30,11 +30,10 @@
 
 ## Mantenimiento
 
-Nada por ahora.
+- [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
 
 ## Pendientes
 
-- [ ] Definir las tareas de mantenimiento de Proxmox VE
 - [ ] Configurar la ruta hacia `VPS`
 - [ ] Desactivar el ahorro de energía del Wi-Fi
 - [ ] Definir las reglas de firewall

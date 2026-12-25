@@ -28,11 +28,10 @@ Nada por ahora.
 
 ## Mantenimiento
 
-Nada por ahora.
+- [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
 
 ## Pendientes
 
-- [ ] Definir las tareas de mantenimiento de Proxmox VE
 - [ ] Crear los contenedores LXC con el stack de inferencia para correr LLMs locales
 - [ ] Mover la IP `192.168.1.5` a `nic0` y dejar `vmbr0` como bridge interno de `VMS` (`192.168.5.1`)
 - [ ] Configurar la ruta hacia `VMS`

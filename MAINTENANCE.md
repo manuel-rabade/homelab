@@ -23,3 +23,17 @@ Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-ven
   - Debe tener `localhost` en `127.0.0.1`, el propio host en `127.0.1.1` como `<hostname>.homelab <hostname>` y las líneas de IPv6 de Debian; los demás equipos se resuelven por el DNS de `salon-corona`.
 - [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`
   - Debe responder con `salon-corona.homelab`; si no, revisar que `homelab` esté como dominio de búsqueda.
+
+## Proxmox
+
+Aplica a [covadonga](hosts/covadonga/) y [la-faena](hosts/la-faena/). Es la rutina de [Linux](#linux) sin los dotfiles, que estos hosts no tienen, ni la plantilla de `/etc/hosts`, porque Proxmox necesita que el hostname resuelva a la IP real del host. Las excepciones se anotan en la página de cada host.
+
+- [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
+- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
+- [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
+- [ ] Revisar los huéspedes antes de reiniciar: `qm list` y `pct list`
+  - Al reiniciar, Proxmox apaga los huéspedes en orden, pero al arrancar solo levanta los que tienen `onboot: 1`; anotar los que estén corriendo sin esa opción para arrancarlos a mano después.
+- [ ] Reiniciar: `reboot`
+- [ ] Revisar que el arranque esté limpio: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p warning`
+- [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`
+  - Debe responder con `salon-corona.homelab`; si no, revisar que `homelab` esté como dominio de búsqueda.
