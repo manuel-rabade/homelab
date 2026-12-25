@@ -114,6 +114,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;25,&nbsp;2026](hosts/salon-corona/README.md#2026-12-25-rutas-wi-fi-y-ssh) | [salon-corona](hosts/salon-corona/) | Rutas a `VMS` y `VPS`, seguridad del Wi-Fi normalizada y canales fijos, 11 en 2.4 GHz y 161 en 5 GHz. SSH solo acepta llave pública, también para `root` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-mantenimiento-accesos-red-interna-y-actualización-a-93) | [covadonga](hosts/covadonga/) | Actualización a Proxmox VE 9.3 con los depósitos gratuitos, SSH solo con llave pública y cuenta propia para la interfaz web. La IP pasó a `nic0` y `vmbr0` quedó como bridge interno de `VMS` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-mantenimiento-accesos-y-actualización-a-93) | [la-faena](hosts/la-faena/) | Actualización a Proxmox VE 9.3, con los depósitos gratuitos en lugar de los enterprise. SSH solo acepta llave pública y la interfaz web tiene una cuenta propia |
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh) | [la-esperanza](hosts/la-esperanza/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |

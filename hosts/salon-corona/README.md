@@ -21,7 +21,7 @@
 - Router principal y punto de acceso inalámbrico.
 - Aplica segmentación, enrutamiento y políticas de firewall entre las zonas de red.
 - Servidor DHCP de las redes `LAN`, `GUEST`, `IOT` y `MEDIA`.
-- Servidor DNS de todas las redes, incluida `SBC`, con los hosts locales bajo el dominio `homelab`.
+- Servidor DNS de todas las redes con los hosts locales bajo el dominio `homelab`.
 
 ## Referencias
 
@@ -30,7 +30,11 @@
 
 ## Archivos de configuración y scripts
 
-- `/etc/config/network`: interfaces de red, con la ruta estática a `192.168.6.0/24` por medio de [savoy](../savoy/), que se edita en `Network → Routing`.
+- `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-guest`, `br-iot` y `br-media` no tienen puertos y solo reciben sus redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
+- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `guest`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, y `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`).
+- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `tinygs` y `meshtastic` en `IOT` tienen IP reservada.
+- `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `guest` y `media` con WPA2/WPA3 (`sae-mixed`), y en `guest` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
+- `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
 
 ## Mantenimiento
 
@@ -52,9 +56,32 @@
   - La imagen del GL-MT6000 está en el Firmware Selector de `## Referencias`.
   - [ ] Revisar la actualización: `owut check --version-to 25.12.4 --verbose`
   - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
+  - [ ] Cambiar la lista de paquetes de `## Mantenimiento` de `opkg list-installed` a `apk`
+    - OpenWrt 25 reemplaza `opkg` por `apk`.
 - [ ] Abrir el paso de `savoy` a la estación TinyGS en `IOT`
   - Lo necesita el proxy de TinyGS que se va a migrar a [savoy](../savoy/).
+- [ ] Limitar la salida a internet de `GUEST`
+  - Hoy la zona `guest` reenvía sin restricciones a `wan`. La idea es limitar a los equipos de `GUEST`, sobre todo en ancho de banda.
+- [ ] Controlar por dispositivo la salida a internet de `IOT`
+  - Hoy la zona `iot` reenvía sin restricciones a `wan`. Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
+- [ ] Limitar la salida a internet de `SBC`
+  - Hoy su tráfico llega por [savoy](../savoy/) a la zona `guest` y sale sin restricciones a `wan`.
+- [ ] Limitar la salida a internet de `VPS`
+  - Hoy su tráfico llega por [la-faena](../la-faena/) a la zona `guest` y sale sin restricciones a `wan`.
+- [ ] Aislar entre sí los dispositivos de `IOT`
+  - Hoy solo la Wi-Fi de `guest` tiene `isolate`. [barba-azul](../barba-azul/) entra a `IOT` por la misma Wi-Fi y habla directo con los dispositivos, así que el aislamiento también lo cortaría a él.
+- [ ] Aislar entre sí los dispositivos de `MEDIA`
+  - Hoy solo la Wi-Fi de `guest` tiene `isolate`.
+- [ ] Quitar el gateway sobrante de `lan`: `Network → Interfaces → lan → General Settings`
+  - `network.lan.gateway` apunta a `192.168.100.1`, que no está en `br-lan`, así que el kernel no instala esa ruta y la ruta por omisión real sale por `wan`.
 
 ## Bitácora
 
-Nada por ahora.
+### 2026-12-25 Rutas, Wi-Fi y SSH
+
+- Se agregaron las rutas estáticas a `VMS` por [covadonga](../covadonga/) y a `VPS` por [la-faena](../la-faena/).
+- Se normalizó la configuración de seguridad del Wi-Fi.
+- Se fijaron los canales tras revisar la ocupación de cada radio y escanear 2.4 GHz:
+  - 2.4 GHz pasó del canal 1 al 11. El 1 pasaba ocupado el 80% del tiempo, casi todo por redes ajenas, y en el escaneo de 78 redes el 11 tenía encima 11 redes fuertes, contra 20 del 1 y 19 del 6.
+  - 5 GHz dejó el modo automático y quedó fijo en el 161, donde ya estaba, con 19% de ocupación y fuera de los canales DFS.
+- Se apagaron `PasswordAuth` y `RootPasswordAuth` en dropbear, así que SSH solo acepta llave pública.
