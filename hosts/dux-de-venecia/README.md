@@ -30,7 +30,7 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
-- `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda.
+- `/etc/resolvconf.conf`: DNS por openresolv, con [salon-corona](../salon-corona/) como único servidor y `homelab` como dominio de búsqueda.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
 - `/etc/nginx/snippets/tinygs.conf`: proxy de `/tinygs` hacia el dashboard de la estación TinyGS; solo acepta `GET`, rechaza el parámetro `c1` y agrega la autenticación de la estación, por eso tiene permisos `600`.
 - `~/www/`: portada (`index.html` y `style.css`) y phpSysInfo en `~/www/phpsysinfo/`.
@@ -60,7 +60,7 @@ Se desinstaló Tailscale (`apt purge tailscale tailscale-archive-keyring`) y se 
 
 Primer pase completo de [MAINTENANCE.md](../../MAINTENANCE.md#linux). Se actualizaron 100 paquetes, lo que corrigió la falla de `bb-usb-gadgets` al arrancar, y `apt autoremove` quitó 8, entre ellos `unattended-upgrades`: las actualizaciones se hacen a mano en cada mantenimiento.
 
-El DNS quedó solo en la red local. openresolv usa `salon-corona` como único servidor, con `homelab` como dominio de búsqueda, en `/etc/resolvconf.conf`:
+El DNS quedó solo en la red local. openresolv usa [salon-corona](../salon-corona/) como único servidor, con `homelab` como dominio de búsqueda, en `/etc/resolvconf.conf`:
 
 ```bash
 name_servers=192.168.2.1

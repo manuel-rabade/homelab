@@ -47,7 +47,7 @@ Nada por ahora.
 - [ ] Revisar que la conexión remota siga activa: `Settings → Home Assistant Link → Remote access` en `On`
 - [ ] Revisar entidades no disponibles: `Settings → Devices & services → Entities` con `Filters → Status → Unavailable`
 - [ ] Revisar sesiones y tokens: `Profile → Security`
-  - `Refresh tokens` solo debe tener sesiones conocidas, y `Long-lived access tokens` solo el de `el-respiro`, usado por última vez en el respaldo del jueves.
+  - `Refresh tokens` solo debe tener sesiones conocidas, y `Long-lived access tokens` solo el de [el-respiro](../el-respiro/), usado por última vez en el respaldo del jueves.
 
 ## Pendientes
 
@@ -72,7 +72,7 @@ Primer pase de mantenimiento completo, ya con la interfaz en inglés. Home Assis
 #### Seguridad
 
 - Se activó la autenticación de dos factores con `Authenticator app`.
-- Después del reinicio, el token de `el-respiro` respondió `API running.` y `switch.hdd_backup` siguió disponible.
+- Después del reinicio, el token de [el-respiro](../el-respiro/) respondió `API running.` y `switch.hdd_backup` siguió disponible.
 
 ### 2026-07-20 Monitoreo de la estación EcoFlow
 

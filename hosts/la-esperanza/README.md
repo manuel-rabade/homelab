@@ -18,7 +18,7 @@
 - Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 - Subnet router de la tailnet hacia `GUEST` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
-  - El acceso va en un solo sentido: `salon-corona` no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, las rutas las puede usar cualquier equipo que permita la política de acceso.
+  - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, las rutas las puede usar cualquier equipo que permita la política de acceso.
 
 ## Referencias
 
@@ -31,7 +31,7 @@
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
-- `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
+- `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/sysctl.d/99-tailscale.conf`: activa el reenvío de IPv4 para el subnet router de Tailscale.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
@@ -56,7 +56,7 @@
 
 ## Pendientes
 
-- [ ] Pasar el subnet router de Tailscale a `salon-corona`
+- [ ] Pasar el subnet router de Tailscale a [salon-corona](../salon-corona/)
   - Mientras se prueba, `la-esperanza` sigue anunciando las mismas rutas como respaldo. Al terminar, quitarlas con `sudo tailscale set --advertise-routes=` y borrar `/etc/sysctl.d/99-tailscale.conf`.
 - [ ] Probar si un kernel nuevo corrige el audio del rt5616
   - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
@@ -67,11 +67,11 @@
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
-Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `GUEST`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia `salon-corona` (`192.168.2.1`) y como dominio de búsqueda.
+Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `GUEST`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia [salon-corona](../salon-corona/) (`192.168.2.1`) y como dominio de búsqueda.
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot
 
-Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a `salon-corona` y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
+Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a [salon-corona](../salon-corona/) y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
 
 ```yaml
       nameservers:
@@ -85,7 +85,7 @@ Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS 
 sudo netplan generate && sudo netplan apply
 ```
 
-El DNS de Tailscale queda activo como secundario: systemd-resolved solo le manda el dominio de la tailnet y las búsquedas inversas de sus rangos (`100.64.0.0/10` y `fd7a:115c:a1e0::/48`). El orden de búsqueda en `/etc/resolv.conf` queda `homelab <tailnet>.ts.net`, así que un nombre que exista en las dos redes resuelve primero a su IP local. Verificado con `getent hosts` y `resolvectl query`: `savoy`, `el-respiro` y `dux-de-venecia` resuelven por `salon-corona`, y los equipos de la tailnet por el DNS de Tailscale.
+El DNS de Tailscale queda activo como secundario: systemd-resolved solo le manda el dominio de la tailnet y las búsquedas inversas de sus rangos (`100.64.0.0/10` y `fd7a:115c:a1e0::/48`). El orden de búsqueda en `/etc/resolv.conf` queda `homelab <tailnet>.ts.net`, así que un nombre que exista en las dos redes resuelve primero a su IP local. Verificado con `getent hosts` y `resolvectl query`: `savoy`, `el-respiro` y `dux-de-venecia` resuelven por [salon-corona](../salon-corona/), y los equipos de la tailnet por el DNS de Tailscale.
 
 #### Fallo de go-librespot al arrancar
 

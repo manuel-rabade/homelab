@@ -58,7 +58,7 @@
   - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
   - [ ] Cambiar la lista de paquetes de `## Mantenimiento` de `opkg list-installed` a `apk`
     - OpenWrt 25 reemplaza `opkg` por `apk`.
-- [ ] Abrir el paso de `savoy` a la estación TinyGS en `IOT`
+- [ ] Abrir el paso de [savoy](../savoy/) a la estación TinyGS en `IOT`
   - Lo necesita el proxy de TinyGS que se va a migrar a [savoy](../savoy/).
 - [ ] Limitar la salida a internet de `GUEST`
   - Hoy la zona `guest` reenvía sin restricciones a `wan`. La idea es limitar a los equipos de `GUEST`, sobre todo en ancho de banda.

@@ -16,7 +16,7 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de `covadonga`, `savoy` y `la-faena`. Encima corre `VPN`, la tailnet personal en [Tailscale](https://tailscale.com).
+Cuatro zonas segmentan la casa por nivel de confianza: `LAN` confiable, `GUEST` aislada, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). Encima corre `VPN`, la tailnet personal en [Tailscale](https://tailscale.com).
 
 | Zona    | Segmento       | Propósito                     | Medio                     | Políticas         |
 |---------|----------------|-------------------------------|---------------------------|-------------------|

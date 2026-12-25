@@ -32,7 +32,7 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
-- `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
+- `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 
 ## Mantenimiento
@@ -84,7 +84,7 @@ dpkg --verify
 De paso:
 
 - El bootloader se actualizó a la EEPROM del 2026-11-17 y el kernel quedó en 6.18.68.
-- `/etc/netplan/30-wifi-static.yaml` agregó `homelab` como dominio de búsqueda, así que los nombres cortos del homelab resuelven por `salon-corona`.
+- `/etc/netplan/30-wifi-static.yaml` agregó `homelab` como dominio de búsqueda, así que los nombres cortos del homelab resuelven por [salon-corona](../salon-corona/).
 - Los archivos de `/etc/netplan/` quedaron en `600`, como pide netplan, y los dos `.bak` de la instalación se renombraron a `.orig`.
 - `/etc/hosts` quedó con la plantilla estándar.
 

@@ -87,7 +87,7 @@
   - [ ] Verificar el contenedor de qBittorrent: `Container Station → Containers`
     - `qbittorrent` debe estar en `Running`, y su interfaz web debe abrir en `http://el-respiro:8090`.
   - [ ] Abrir una carpeta compartida por SMB
-    - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde `la-esperanza`, que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
+    - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde [la-esperanza](../la-esperanza/), que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
   - [ ] Verificar Tailscale desde una computadora de la tailnet: `tailscale ping el-respiro`
     - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de QuFirewall.
   - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
@@ -136,7 +136,7 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 - La interfaz web va en el `8090` porque el `8080`, el de omisión, lo ocupa la interfaz de QTS.
 - El `--stop-timeout 300` le da hasta 5 minutos para guardar el estado de los torrents al detenerse.
 - Las descargas en curso se escriben en `incomplete`, en el SSD, para no llenar el RAID de escrituras dispersas, y qBittorrent las mueve a `/share/media/Descargas` al terminar. Jellyfin monta todo `/share/media`, pero su única biblioteca es `Películas`, así que lo que llega a `Descargas` no aparece hasta acomodarlo ahí.
-- No se publica el puerto de entrada de los peers, y en qBittorrent se desactivó UPnP / NAT-PMP para que no le pida uno a `salon-corona`: el puerto de entrada llegará con ProtonVPN. Los límites globales quedaron en 20 MB/s de bajada y 10 MB/s de subida, de un enlace de 700 Mbps simétrico.
+- No se publica el puerto de entrada de los peers, y en qBittorrent se desactivó UPnP / NAT-PMP para que no le pida uno a [salon-corona](../salon-corona/): el puerto de entrada llegará con ProtonVPN. Los límites globales quedaron en 20 MB/s de bajada y 10 MB/s de subida, de un enlace de 700 Mbps simétrico.
 
 #### Respaldos
 
