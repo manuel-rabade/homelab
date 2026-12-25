@@ -114,6 +114,11 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-endurecimiento-de-ssh) | [covadonga](hosts/covadonga/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública |
+| [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-endurecimiento-de-ssh) | [la-faena](hosts/la-faena/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública |
+| [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh) | [la-esperanza](hosts/la-esperanza/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
+| [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh) | [savoy](hosts/savoy/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
+| [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh) | [dux-de-venecia](hosts/dux-de-venecia/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root` |
 | [Dic&nbsp;20,&nbsp;2026](hosts/el-respiro/README.md#2026-12-20-cliente-de-torrents-qbittorrent) | [el-respiro](hosts/el-respiro/) | qBittorrent corre en un contenedor con la imagen oficial, con la interfaz web en el `8090` porque QTS ocupa el `8080`. Descarga en el SSD y deja lo terminado en `media/Descargas`; el tráfico por ProtonVPN queda pendiente |
 | [Dic&nbsp;19,&nbsp;2026](cloud/balalaika/README.md#2026-12-19-mantenimiento-y-ajustes-de-seguridad) | [balalaika](cloud/balalaika/) | Primer mantenimiento completo: el reinicio pasó del kernel 6.1.0-50, que corría desde julio, al 6.1.0-59, y se purgaron 39 kernels viejos. La IP dejó de mostrar la página por omisión de NGINX y ahora sirve `rabade.com`, se apagó LLMNR y oPodSync dejó de mostrar sus errores a los visitantes |
 | [Dic&nbsp;19,&nbsp;2026](hosts/barba-azul/README.md#2026-12-19-mantenimiento-y-actualización-a-202612) | [barba-azul](hosts/barba-azul/) | Home Assistant pasó de 2026.7.1 a 2026.12.3 y el OS a 18.5, lo que resolvió la vulnerabilidad de `orjson` por la que Nabu Casa había cortado el acceso remoto. HACS se migró a `Marketplace` y se activó la autenticación de dos factores |

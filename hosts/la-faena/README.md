@@ -24,6 +24,7 @@
 
 ## Archivos de configuración y scripts
 
+- `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública.
 - `/etc/network/interfaces`: Wi-Fi `nic1` con IP fija y las credenciales de la red, bridge interno `vmbr0` sin puertos físicos y Ethernet `nic0` sin dirección.
 - `/usr/local/lib/systemd/network/50-pmx-nic1.link`: fija el nombre `nic1` de la tarjeta Wi-Fi. Lo genera Proxmox con `Type=ether` y está cambiado a mano a `Type=wlan`.
 - `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic1`.
@@ -40,6 +41,10 @@
 - [ ] Instalar el servidor Matrix de la *hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-25 Endurecimiento de SSH
+
+Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
 ### 2026-10-04 Instalación de la-faena
 

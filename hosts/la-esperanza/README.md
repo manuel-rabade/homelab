@@ -27,6 +27,7 @@
 
 ## Archivos de configuración y scripts
 
+- `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
@@ -53,6 +54,10 @@
   - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
+
+### 2026-12-25 Endurecimiento de SSH
+
+Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot
 

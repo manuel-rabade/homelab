@@ -29,6 +29,7 @@
 
 ## Archivos de configuración y scripts
 
+- `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
@@ -51,6 +52,10 @@
 - [ ] *MQTT hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-25 Endurecimiento de SSH
+
+Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
 ### 2026-12-19 Mantenimiento y cambio de cable
 

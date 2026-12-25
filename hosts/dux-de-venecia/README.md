@@ -31,6 +31,7 @@
 
 ## Archivos de configuración y scripts
 
+- `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
 - `/etc/resolvconf.conf`: DNS por openresolv, con `salon-corona` como único servidor y `homelab` como dominio de búsqueda; Tailscale corre con `--accept-dns=false` para no reemplazarlo.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
@@ -52,6 +53,10 @@
 - [ ] *Web Shell Museo de SBCs*
 
 ## Bitácora
+
+### 2026-12-25 Endurecimiento de SSH
+
+Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
 ### 2026-12-19 Mantenimiento y DNS solo local
 

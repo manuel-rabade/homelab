@@ -24,7 +24,7 @@
 
 ## Archivos de configuración y scripts
 
-Nada por ahora.
+- `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública.
 
 ## Mantenimiento
 
@@ -37,6 +37,10 @@ Nada por ahora.
 - [ ] Configurar la ruta hacia `VMS`
 
 ## Bitácora
+
+### 2026-12-25 Endurecimiento de SSH
+
+Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
 ### 2026-10-03 Migración a Proxmox VE
 
