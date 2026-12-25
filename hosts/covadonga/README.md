@@ -9,7 +9,7 @@
   - 2 Ethernet 2.5G
   - Wi-Fi 802.11ax
   - OCuLink PCIe 4.0 x4 disponible para eGPU
-- OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.2 (trixie)
+- OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie)
 - Redes:
   - `LAN` 192.168.1.5
 
@@ -41,7 +41,7 @@
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH, cuenta web y depósitos gratuitos
+### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
@@ -54,6 +54,8 @@ pveum passwd <usuario>@pve
 ```
 
 Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
+
+Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
 
 ### 2026-10-03 Migración a Proxmox VE
 

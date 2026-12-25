@@ -8,7 +8,7 @@
   - 512 GB SSD SATA M.2 Superheer
   - Ethernet 1G
   - Wi-Fi 802.11ax
-- OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.2 (trixie)
+- OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie)
 - Redes:
   - `GUEST` 192.168.2.3
   - `VPS` 192.168.7.1
@@ -40,12 +40,15 @@
 - [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
 - [ ] Configurar la ruta hacia `VPS`
 - [ ] Desactivar el ahorro de energía del Wi-Fi
+- [ ] Buscar una actualización del BIOS que corrija el reloj `tsc`
+  - El kernel lo marca como inestable y usa `hpet`, que es más lento.
 - [ ] Definir las reglas de firewall
+- [ ] Endurecer los permisos de `/etc/network/interfaces`
 - [ ] Instalar el servidor Matrix de la *hipermegaRHED*
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH, cuenta web y depósitos gratuitos
+### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
@@ -58,6 +61,8 @@ pveum passwd <usuario>@pve
 ```
 
 Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
+
+Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
 
 ### 2026-10-04 Instalación de la-faena
 
