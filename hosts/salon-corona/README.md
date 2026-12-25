@@ -21,7 +21,7 @@
 - Router principal y punto de acceso inalámbrico.
 - Aplica segmentación, enrutamiento y políticas de firewall entre las zonas de red.
 - Servidor DHCP de las redes `LAN`, `GUEST`, `IOT` y `MEDIA`.
-- Servidor DNS de todas las redes con los hosts locales bajo el dominio `homelab`.
+- Servidor DNS de todas las redes con los hosts locales bajo el dominio `homelab`, también para la tailnet personal: en la consola de Tailscale, `DNS → Nameservers` le manda `homelab` por split DNS a `192.168.2.1`, alcanzable por el subnet router de [la-esperanza](../la-esperanza/), y `DNS → Search domains` agrega `homelab` para los nombres cortos.
 
 ## Referencias
 

@@ -7,11 +7,6 @@
 
 Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada de esto tiene fecha; se toma de aquí cuando haya tiempo.
 
-- [ ] Terminar el DNS local y el de Tailscale
-  - El lado de la `LAN` ya funciona: `salon-corona` resuelve todos los hosts con `homelab`, y `la-esperanza` lo usa desde el 2026-12-19, con el DNS de Tailscale como secundario para el dominio de la tailnet.
-  - [ ] Revisar que los demás hosts Linux resuelvan los nombres cortos igual
-  - [ ] Resolver los nombres de la `LAN` desde la tailnet
-    - Con una ruta de split DNS para `homelab` hacia `salon-corona` y un subnet router para la `LAN`.
 - [ ] Actualizar `dux-de-venecia` y `balalaika` a Debian 13 (trixie)
   - Debian 12 dejó el soporte de seguridad regular en julio de 2026 y solo tiene LTS hasta el 2028-06-30. El resto de los hosts Debian ya están en trixie.
 - [ ] Darle al mantenimiento una cadencia y un registro

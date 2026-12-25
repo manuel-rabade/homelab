@@ -52,6 +52,8 @@
 - [ ] Migrar el proxy de TinyGS a [savoy](../savoy/)
   - Al terminar, quitar `/etc/nginx/snippets/tinygs.conf`, su `include` en el sitio y el enlace de la portada.
 - [ ] *Web Shell Museo de SBCs*
+- [ ] Quitar Tailscale
+  - `SBC` es una red aislada: solo la `LAN` y `savoy` deben tener acceso.
 
 ## Bitácora
 

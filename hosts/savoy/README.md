@@ -47,7 +47,8 @@
 - [ ] Proxy TinyGS
   - Migrar el proxy de [dux-de-venecia](../dux-de-venecia/), que responde `502`: apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
   - Ni `SBC` ni `GUEST` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
-- [ ] Rutear entre red `SBC` e *hipermegaRHED*
+- [ ] Endurecer el firewall de la red `SBC`
+  - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
 - [ ] *Museo de SBCs*
 - [ ] *Disco duro hipermegaRHED*
 - [ ] *MQTT hipermegaRHED*

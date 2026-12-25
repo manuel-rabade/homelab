@@ -16,7 +16,9 @@
 
 - Host para pruebas, scripts, automatizaciones y servicios dentro de la `LAN`.
 - Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
-- Nodo de Tailscale en el tailnet personal (`VPN`).
+- Nodo de Tailscale en la tailnet personal (`VPN`).
+- Subnet router de la tailnet hacia `GUEST` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
+  - El acceso va en un solo sentido: `salon-corona` no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, las rutas las puede usar cualquier equipo que permita la política de acceso.
 
 ## Referencias
 
@@ -30,6 +32,7 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con `salon-corona` como DNS y `homelab` como dominio de búsqueda.
+- `/etc/sysctl.d/99-tailscale.conf`: activa el reenvío de IPv4 para el subnet router de Tailscale.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
 - [go-librespot/go-librespot.service](go-librespot/go-librespot.service): unidad systemd de usuario de go-librespot, va en `~/.config/systemd/user/`.
@@ -47,18 +50,24 @@
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
   - La revisión del arranque muestra `go-librespot.service: Failed with result 'exit-code'`. Es esperado: el servicio se recupera solo a los 5 segundos, como explica la [Bitácora del 2026-12-19](#fallo-de-go-librespot-al-arrancar).
 - [ ] Verificar estado de Tailscale: `tailscale status`
+- [ ] Verificar las rutas anunciadas: `tailscale debug prefs | grep -A4 AdvertiseRoutes`
+  - Deben aparecer `192.168.2.0/24`, `192.168.6.0/24` y `192.168.7.0/24`, y `/proc/sys/net/ipv4/ip_forward` debe valer `1`.
 - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
 
 ## Pendientes
 
+- [ ] Pasar el subnet router de Tailscale a `salon-corona`
+  - Mientras se prueba, `la-esperanza` sigue anunciando las mismas rutas como respaldo. Al terminar, quitarlas con `sudo tailscale set --advertise-routes=` y borrar `/etc/sysctl.d/99-tailscale.conf`.
 - [ ] Probar si un kernel nuevo corrige el audio del rt5616
   - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio, como explica la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH
+### 2026-12-25 Endurecimiento de SSH y subnet router de Tailscale
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
+
+Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `GUEST`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia `salon-corona` (`192.168.2.1`) y como dominio de búsqueda.
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot
 
