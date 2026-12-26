@@ -18,6 +18,8 @@
 - Nodo de la *hipermegaRHED*.
 - Router de la red `SBC`.
   - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia `GUEST` e internet.
+- Servidor web NGINX con la página de `savoy` para la *hipermegaRHED*.
+- phpSysInfo en `/phpsysinfo`, con el estado del host.
 
 ## Referencias
 
@@ -26,6 +28,8 @@
 - [WireGuard](https://www.wireguard.com)
 - [Tailscale](https://tailscale.com)
 - [Headscale](https://headscale.net)
+- [NGINX](https://nginx.org)
+- [phpSysInfo](https://phpsysinfo.github.io/phpsysinfo/)
 
 ## Archivos de configuración y scripts
 
@@ -34,18 +38,25 @@
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
+- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
+- `~/www/`: página de `savoy`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
+- `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
+- `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo.
+- `/root/tinygs.conf`: el proxy de TinyGS que tenía [dux-de-venecia](../dux-de-venecia/), en espera de finalizar la migración.
 
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
 - [ ] Verificar conectividad hacia la red `SBC`: `ping -c 3 192.168.6.2`
 - [ ] Verificar estado de Tailscale: `tailscale status`
+- [ ] Verificar estado de NGINX: `systemctl status nginx`
+- [ ] Verificar estado de PHP-FPM: `systemctl status php8.4-fpm`
+- [ ] Tareas de phpSysInfo: [MAINTENANCE.md](../../MAINTENANCE.md#phpsysinfo)
 
 ## Pendientes
 
-- [ ] NGINX con phpSysInfo
 - [ ] Proxy TinyGS
-  - Migrar el proxy de [dux-de-venecia](../dux-de-venecia/), que responde `502`: apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
+  - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/): apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
   - Ni `SBC` ni `GUEST` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
 - [ ] Endurecer el firewall de la red `SBC`
   - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
@@ -55,9 +66,13 @@
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH
+### 2026-12-25 Endurecimiento de SSH, phpSysInfo y copia del proxy de TinyGS
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
+
+Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
+
+Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
 
 ### 2026-12-19 Mantenimiento y cambio de cable
 

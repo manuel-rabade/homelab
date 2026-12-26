@@ -18,7 +18,7 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
   - Las páginas de host documentan rutas como `/etc/netplan` en `savoy` y `la-esperanza` o las rutas estáticas de `salon-corona`, pero los archivos solo viven en los equipos. Traerlos a la carpeta `hosts/hostname/` de cada uno, limpios según `## Public repository`, y listarlos en `## Archivos de configuración y scripts`.
   - Antes de traer el primero, correr gitleaks sobre todo el historial del depósito y considerar dejarlo en CI, como respaldo de la revisión de `## Public repository` de [AGENTS.md](AGENTS.md).
 - [ ] Agregar monitoreo ligero y alertas
-  - Solo `dux-de-venecia` corre phpSysInfo. Uptime Kuma (en `barba-azul` o `la-esperanza`) o pings desde Home Assistant avisarían de un host caído, un disco lleno en el NAS o un certificado por vencer en `balalaika` antes del siguiente mantenimiento.
+  - Solo `savoy` y `dux-de-venecia` corren phpSysInfo. Uptime Kuma (en `barba-azul` o `la-esperanza`) o pings desde Home Assistant avisarían de un host caído, un disco lleno en el NAS o un certificado por vencer en `balalaika` antes del siguiente mantenimiento.
 - [ ] Escribir notas de recuperación por host
   - Un "cómo reconstruir" corto por host, o las configuraciones en el depósito más un script de arranque, para que una SD o una placa muerta se restaure rápido, sobre todo en `savoy`, `dux-de-venecia` y `salon-corona`.
 - [ ] Evaluar migrar `el-respiro` de QTS a TrueNAS Community Edition

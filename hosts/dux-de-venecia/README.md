@@ -13,9 +13,8 @@
 ## Servicios
 
 - SBC (single board computer) de colección.
-- Servidor web NGINX con una portada que enlaza a phpSysInfo y a la estación TinyGS.
+- Servidor web NGINX.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
-- Proxy de solo lectura en `/tinygs` hacia el dashboard de la estación TinyGS; responde `502`, y en lugar de corregirlo se va a migrar a [savoy](../savoy/) (ver [Pendientes](#pendientes)).
 
 ## Referencias
 
@@ -23,7 +22,6 @@
 - [Debian 12.x (Bookworm) - Monthly Snapshot - 2023-10-07](https://forum.beagleboard.org/t/debian-12-x-bookworm-monthly-snapshot-2023-10-07/36175)
 - [NGINX](https://nginx.org)
 - [phpSysInfo](https://phpsysinfo.github.io/phpsysinfo/)
-- [TinyGS](https://tinygs.com)
 
 ## Archivos de configuración y scripts
 
@@ -32,29 +30,32 @@
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
 - `/etc/resolvconf.conf`: DNS por openresolv, con [salon-corona](../salon-corona/) como único servidor y `homelab` como dominio de búsqueda.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
-- `/etc/nginx/snippets/tinygs.conf`: proxy de `/tinygs` hacia el dashboard de la estación TinyGS; solo acepta `GET`, rechaza el parámetro `c1` y agrega la autenticación de la estación, por eso tiene permisos `600`.
-- `~/www/`: portada (`index.html` y `style.css`) y phpSysInfo en `~/www/phpsysinfo/`.
-- `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo.
+- `~/www/`: raíz del sitio, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
+- `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
+- `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo, la misma que en [savoy](../savoy/).
 
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 - [ ] Verificar estado de PHP-FPM: `systemctl status php8.2-fpm`
+- [ ] Tareas de phpSysInfo: [MAINTENANCE.md](../../MAINTENANCE.md#phpsysinfo)
 
 ## Pendientes
 
-- [ ] Migrar el proxy de TinyGS a [savoy](../savoy/)
-  - Al terminar, quitar `/etc/nginx/snippets/tinygs.conf`, su `include` en el sitio y el enlace de la portada.
 - [ ] *Web Shell Museo de SBCs*
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH y desinstalación de Tailscale
+### 2026-12-25 Endurecimiento de SSH, limpieza y phpSysInfo 3.4.7
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
 Se desinstaló Tailscale (`apt purge tailscale tailscale-archive-keyring`) y se quitó `/etc/apt/sources.list.d/tailscale.list`.
+
+Se quitó el proxy de TinyGS: `/etc/nginx/snippets/tinygs.conf` y su `include` en el sitio. La configuración se copió a [savoy](../savoy/) para migrarla.
+
+phpSysInfo pasó de 3.4.4 a 3.4.7, con la configuración unificada con [savoy](../savoy/), y NGINX dejó de servir `phpsysinfo.ini` y los archivos ocultos.
 
 ### 2026-12-19 Mantenimiento y DNS solo local
 
