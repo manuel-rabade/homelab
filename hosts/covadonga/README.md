@@ -54,6 +54,19 @@
 ## Pendientes
 
 - [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
+- [ ] Configurar los avisos por correo: `Datacenter → Notifications`
+  - Hoy no llegan: Proxmox los manda directo por el puerto 25, que no tiene salida, y se quedan en la cola de `mailq`. Usar un servidor SMTP autenticado o Gotify.
+- [ ] Respaldar las instancias en [el-respiro](../el-respiro/)
+  - Hoy el único destino es `local`, en el mismo NVMe, así que no protege si falla el disco.
+  - [ ] Activar NFS en [el-respiro](../el-respiro/) y crear una carpeta compartida solo para esto
+    - NFS da acceso por IP y no por usuario: permitir solo a `192.168.1.5`.
+  - [ ] Agregarla como almacenamiento de respaldos: `Datacenter → Storage → Add → NFS`
+  - [ ] Programar un trabajo nocturno que guarde 7 diarios, 4 semanales y 3 mensuales: `Datacenter → Backup → Add`
+  - [ ] Dejar los modelos de los LLMs en un volumen aparte y sin respaldo
+    - Pesan mucho y se pueden volver a descargar.
+  - [ ] Probar la restauración de una instancia
+- [ ] Respaldar la configuración del host en [el-respiro](../el-respiro/)
+  - Los trabajos de Proxmox solo cubren las instancias. Programar una copia de `/etc`, que incluye `/etc/pve`.
 - [ ] Crear los contenedores LXC con el stack de inferencia para correr LLMs locales
 
 ## Bitácora
