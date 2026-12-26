@@ -35,6 +35,7 @@
 - `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `tinygs` y `meshtastic` en `IOT` tienen IP reservada.
 - `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `guest` y `media` con WPA2/WPA3 (`sae-mixed`), y en `guest` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
 - `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
+- `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS. El certificado autofirmado y su llave están en `/etc/uhttpd.crt` y `/etc/uhttpd.key`.
 
 ## Mantenimiento
 
@@ -49,6 +50,9 @@
 - [ ] Buscar actualizaciones mayores: `owut versions`
 - [ ] Revisar canales y congestión Wi-Fi: `Network → Wireless`
 - [ ] Revisar reglas de firewall y redirecciones de puertos: `Network → Firewall`
+- [ ] Revisar la vigencia del certificado de LuCI: `openssl s_client -connect salon-corona:443 </dev/null 2>/dev/null | openssl x509 -noout -enddate`
+  - Se corre desde otra computadora de la `LAN`, porque el router no tiene `openssl`.
+  - No se renueva solo. Si le quedan menos de 90 días, borrar `/etc/uhttpd.crt` y `/etc/uhttpd.key` y reiniciar con `/etc/init.d/uhttpd restart`, que genera otro.
 
 ## Pendientes
 
@@ -77,7 +81,7 @@
 
 ## Bitácora
 
-### 2026-12-25 Rutas, Wi-Fi y SSH
+### 2026-12-25 Rutas, Wi-Fi, SSH y HTTPS
 
 - Se agregaron las rutas estáticas a `VMS` por [covadonga](../covadonga/) y a `VPS` por [la-faena](../la-faena/).
 - Se normalizó la configuración de seguridad del Wi-Fi.
@@ -85,3 +89,4 @@
   - 2.4 GHz pasó del canal 1 al 11. El 1 pasaba ocupado el 80% del tiempo, casi todo por redes ajenas, y en el escaneo de 78 redes el 11 tenía encima 11 redes fuertes, contra 20 del 1 y 19 del 6.
   - 5 GHz dejó el modo automático y quedó fijo en el 161, donde ya estaba, con 19% de ocupación y fuera de los canales DFS.
 - Se apagaron `PasswordAuth` y `RootPasswordAuth` en dropbear, así que SSH solo acepta llave pública.
+- Se activó `Redirect to HTTPS` en LuCI y se renovó su certificado autofirmado. El nuevo vence el 2028-01-27.

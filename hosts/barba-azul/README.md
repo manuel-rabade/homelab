@@ -28,7 +28,7 @@
 
 ## Archivos de configuración y scripts
 
-Nada por ahora.
+- `/ssl/barba-azul.crt` y `/ssl/barba-azul.key`: certificado autofirmado de la interfaz web y su llave, configurados en `Settings → System → Network → HTTP server`. [el-respiro](../el-respiro/) tiene una copia del certificado para [backup-usb](../el-respiro/backup-usb).
 
 ## Mantenimiento
 
@@ -48,15 +48,37 @@ Nada por ahora.
 - [ ] Revisar entidades no disponibles: `Settings → Devices & services → Entities` con `Filters → Status → Unavailable`
 - [ ] Revisar sesiones y tokens: `Profile → Security`
   - `Refresh tokens` solo debe tener sesiones conocidas, y `Long-lived access tokens` solo el de [el-respiro](../el-respiro/), usado por última vez en el respaldo del jueves.
+- [ ] Revisar la vigencia del certificado: `openssl x509 -in /ssl/barba-azul.crt -noout -enddate`
+  - Se corre en `Terminal`, después de instalar `openssl` con `apk add openssl`.
+  - No se renueva solo. Si le quedan menos de 90 días, repetir los comandos de la [Bitácora del 2026-12-26](#2026-12-26-interfaz-web-solo-por-https), reiniciar Home Assistant y copiar el certificado nuevo a `~/.ha-cert.pem` en [el-respiro](../el-respiro/), o `backup-usb` deja de prender el disco.
 
 ## Pendientes
 
+- [ ] Probar un mensaje de voz en las bocinas de Google
+  - Con HTTPS activo deben recibir el audio por la URL de `Home Assistant Link`.
 - [ ] Revisar a detalle las capacidades de los dispositivos en Home Assistant
 - [ ] Guardar las copias de seguridad también en [el-respiro](../el-respiro/)
   - Hoy se guardan en la microSD y en `Off-site backups` de `Home Assistant Link`, que conserva solo la más reciente.
   - Home Assistant puede montar una carpeta SMB del NAS con `Settings → System → Storage → Add network storage`, con uso `Backup`, y agregarla como ubicación en `Settings → System → Backups → Configure backup settings`.
 
 ## Bitácora
+
+### 2026-12-26 Interfaz web solo por HTTPS
+
+Se creó un certificado autofirmado en `Terminal`:
+
+```bash
+apk add openssl
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+  -days 825 -subj "/CN=barba-azul" \
+  -addext "subjectAltName=DNS:barba-azul,DNS:barba-azul.homelab,DNS:localhost,IP:192.168.1.4" \
+  -keyout /ssl/barba-azul.key -out /ssl/barba-azul.crt
+chmod 600 /ssl/barba-azul.key
+```
+
+- Se configuró en `Settings → System → Network → HTTP server`, y el `8123` dejó de responder por HTTP. Vence el 2029-03-30.
+- En `Home Assistant URL`, la URL de `Local network` pasó de `Automatic` a `https://barba-azul:8123`, porque el modo automático no funciona con un certificado propio.
+- [backup-usb](../el-respiro/backup-usb) de [el-respiro](../el-respiro/) ahora llama a la API por HTTPS.
 
 ### 2026-12-19 Mantenimiento y actualización a 2026.12
 

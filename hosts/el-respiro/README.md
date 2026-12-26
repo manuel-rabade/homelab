@@ -35,6 +35,7 @@
 - [backup-usb](backup-usb): prende y apaga el disco externo por medio de Home Assistant, y vigila los trabajos de HBS que respaldan en él.
 - `/etc/config/crontab`: programación de [backup-usb](backup-usb).
 - `~/.ha-token`: token de acceso a Home Assistant.
+- `~/.ha-cert.pem`: copia del certificado autofirmado de [barba-azul](../barba-azul/), el único en el que confía [backup-usb](backup-usb).
 - `~/backup-usb.log`: bitácora que deja el script de respaldo.
 - `/share/containers/jellyfin/config`: configuración y base de datos de Jellyfin, montada en `/config`.
 - `/share/containers/qbittorrent/config`: configuración de qBittorrent, montada en `/config`.
@@ -112,6 +113,11 @@
 - [ ] Sacar el tráfico de qBittorrent por ProtonVPN con `gluetun`
 
 ## Bitácora
+
+### 2026-12-26 Interfaz web solo por HTTPS
+
+- Se activó `Force redirect HTTP connection to HTTPS` en `Control Panel → System → General Settings → System Administration`, así que el `8080` solo redirige al `443`, con el certificado autofirmado que trae QTS.
+- [backup-usb](backup-usb) ahora llama a Home Assistant por HTTPS y valida el certificado de [barba-azul](../barba-azul/) con `~/.ha-cert.pem`.
 
 ### 2026-12-20 cliente de torrents qBittorrent
 

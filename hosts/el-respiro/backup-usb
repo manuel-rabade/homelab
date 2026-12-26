@@ -18,6 +18,7 @@ HA_HOST="barba-azul"             # Home Assistant host
 HA_PORT="8123"
 HA_SWITCH="switch.hdd_backup"    # Plug the disk hangs off
 HA_TOKEN="$USER_HOME/.ha-token"  # File with the long-lived access token
+HA_CERT="$USER_HOME/.ha-cert.pem"  # Self-signed certificate of Home Assistant
 
 DISK_MOUNT="/share/Backup"       # USB disk mount point, a symlink to the mount
 
@@ -55,13 +56,15 @@ duration() {
 }
 
 # Calls a switch service ($1 is turn_on or turn_off) on the plug and echoes the
-# HTTP status code, 200 when Home Assistant accepted the call.
+# HTTP status code, 200 when Home Assistant accepted the call. The certificate
+# is self-signed, so curl trusts only the copy in $HA_CERT: a missing, expired
+# or different one gives 000 and the token is never sent.
 ha_switch() {
-  curl -s -o /dev/null -w "%{http_code}" -X POST \
+  curl -s -o /dev/null -w "%{http_code}" -X POST --cacert "$HA_CERT" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
     -d "{\"entity_id\": \"$HA_SWITCH\"}" \
-    "http://$HA_HOST:$HA_PORT/api/services/switch/$1"
+    "https://$HA_HOST:$HA_PORT/api/services/switch/$1"
 }
 
 # True when the USB disk is really mounted. $DISK_MOUNT is a symlink and the
