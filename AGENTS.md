@@ -215,6 +215,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
   - Technical vocabulary stays in English inside Spanish prose when that's the norm (router, hostname, RAID 1, NAS). Literal labels stay as written (`Propósito:`, `Redes:`, `## Bitácora`, ...).
   - GUI labels are quoted exactly as the interface shows them. Every web interface in the homelab is kept in English, so its menus, buttons and fields are documented in English inside the Spanish prose: QTS on [el-respiro](hosts/el-respiro/), LuCI on [salon-corona](hosts/salon-corona/) and Home Assistant on [barba-azul](hosts/barba-azul/), where the language is a per-user setting, so only the admin profile is switched and the other users keep theirs. If an interface ever shows up in another language, switch it back to English before a maintenance pass instead of documenting the translated labels.
   - When writing Spanish prose, translate «repository» as «depósito», not «repositorio».
+  - The containers and virtual machines of a Proxmox host, its «guests», are «instancias» in Spanish prose, never «huéspedes» nor «invitados». The verb «hospedar» is fine.
   - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet personal», «de la tailnet», «a la tailnet», never «el tailnet».
 - **Dashes**: use a regular hyphen (`-`); never em dashes (`—`) or en dashes (`–`).
 - **Lines**: let prose flow, one line per paragraph; don't hard-wrap by hand.

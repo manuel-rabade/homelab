@@ -35,8 +35,8 @@ Aplica a [covadonga](hosts/covadonga/) y [la-faena](hosts/la-faena/). Es la ruti
 - [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
 - [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
 - [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
-- [ ] Revisar los huéspedes antes de reiniciar: `qm list` y `pct list`
-  - Al reiniciar, Proxmox apaga los huéspedes en orden, pero al arrancar solo levanta los que tienen `onboot: 1`; anotar los que estén corriendo sin esa opción para arrancarlos a mano después.
+- [ ] Revisar las instancias antes de reiniciar: `qm list` y `pct list`
+  - Al reiniciar, Proxmox apaga las instancias en orden, pero al arrancar solo levanta las que tienen `onboot: 1`; anotar las que estén corriendo sin esa opción para arrancarlas a mano después.
 - [ ] Reiniciar: `reboot`
 - [ ] Revisar que el arranque esté limpio: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p warning`
 - [ ] Verificar que el DNS local resuelva nombres cortos: `getent hosts salon-corona`

@@ -18,7 +18,7 @@
 ## Servicios
 
 - Hipervisor para contenedores LXC y máquinas virtuales dentro de la `LAN`, pensado sobre todo para cargas de IA y LLMs locales.
-- Gateway de `VMS`, la red interna de los huéspedes.
+- Gateway de `VMS`, la red interna de las instancias.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 - Subnet router de la tailnet hacia `VMS` (`192.168.5.0/24`), con SNAT.
 
@@ -131,7 +131,7 @@ Con `--accept-dns=false`, Tailscale no reescribe `/etc/resolv.conf`, que los con
 
 ### 2026-10-03 Migración a Proxmox VE
 
-Se reemplazó Ubuntu Server por Proxmox VE 9.2 para que el equipo hospede contenedores LXC y máquinas virtuales en vez de correr todo sobre el sistema base. El disco quedó en ext4 sobre LVM con LVM-thin para los huéspedes, en lugar de ZFS: con un solo NVMe no hay redundancia que aprovechar y la RAM se reserva para los modelos.
+Se reemplazó Ubuntu Server por Proxmox VE 9.2 para que el equipo hospede contenedores LXC y máquinas virtuales en vez de correr todo sobre el sistema base. El disco quedó en ext4 sobre LVM con LVM-thin para las instancias, en lugar de ZFS: con un solo NVMe no hay redundancia que aprovechar y la RAM se reserva para los modelos.
 
 ### 2026-08-22 Instalación de covadonga
 
