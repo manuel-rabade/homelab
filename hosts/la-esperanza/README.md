@@ -17,8 +17,8 @@
 - Host para pruebas, scripts, automatizaciones y servicios dentro de la `LAN`.
 - Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
-- Subnet router de la tailnet hacia `GUEST` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
-  - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, la política de acceso solo deja usar las rutas a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../cloud/balalaika/).
+- Subnet router de la tailnet hacia `DMZ` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
+  - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `DMZ`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, la política de acceso solo deja usar las rutas a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../cloud/balalaika/).
 
 ## Referencias
 
@@ -31,7 +31,7 @@
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
-- `/etc/netplan/20-lan.yaml`: IP estática de `LAN` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
+- `/etc/netplan/20-lan.yaml`: IP estática de la `LAN` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/sysctl.d/99-tailscale.conf`: activa el reenvío de IPv4 para el subnet router de Tailscale.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
@@ -67,11 +67,11 @@
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
-Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `GUEST`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia [salon-corona](../salon-corona/) (`192.168.2.1`) y como dominio de búsqueda.
+Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `DMZ`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia [salon-corona](../salon-corona/) (`192.168.2.1`) y como dominio de búsqueda.
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot
 
-Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de `LAN` a [salon-corona](../salon-corona/) y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
+Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de la `LAN` a [salon-corona](../salon-corona/) y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
 
 ```yaml
       nameservers:

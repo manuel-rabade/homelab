@@ -12,7 +12,7 @@
 - OS: [OpenWrt](https://openwrt.org) 24
 - Redes:
   - `LAN` 192.168.1.1
-  - `GUEST` 192.168.2.1
+  - `DMZ` 192.168.2.1
   - `IOT` 192.168.3.1
   - `MEDIA` 192.168.4.1
 
@@ -20,7 +20,7 @@
 
 - Router principal y punto de acceso inalámbrico.
 - Aplica segmentación, enrutamiento y políticas de firewall entre las zonas de red.
-- Servidor DHCP de las redes `LAN`, `GUEST`, `IOT` y `MEDIA`.
+- Servidor DHCP de las redes `LAN`, `DMZ`, `IOT` y `MEDIA`.
 - Servidor DNS de todas las redes con los hosts locales bajo el dominio `homelab`, también para la tailnet personal: en la consola de Tailscale, `DNS → Nameservers` le manda `homelab` por split DNS a `192.168.2.1`, alcanzable por el subnet router de [la-esperanza](../la-esperanza/), y `DNS → Search domains` agrega `homelab` para los nombres cortos.
 
 ## Referencias
@@ -30,10 +30,10 @@
 
 ## Archivos de configuración y scripts
 
-- `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-guest`, `br-iot` y `br-media` no tienen puertos y solo reciben sus redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
-- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `guest`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, y `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`).
+- `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-dmz`, `br-iot` y `br-media` no tienen puertos y solo reciben redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
+- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, y `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`).
 - `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `tinygs` y `meshtastic` en `IOT` tienen IP reservada.
-- `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `guest` y `media` con WPA2/WPA3 (`sae-mixed`), y en `guest` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
+- `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
 - `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
 - `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS. El certificado autofirmado y su llave están en `/etc/uhttpd.crt` y `/etc/uhttpd.key`.
 
@@ -64,24 +64,28 @@
     - OpenWrt 25 reemplaza `opkg` por `apk`.
 - [ ] Abrir el paso de [savoy](../savoy/) a la estación TinyGS en `IOT`
   - Lo necesita el proxy de TinyGS que se va a migrar a [savoy](../savoy/).
-- [ ] Limitar la salida a internet de `GUEST`
-  - Hoy la zona `guest` reenvía sin restricciones a `wan`. La idea es limitar a los equipos de `GUEST`, sobre todo en ancho de banda.
-- [ ] Controlar por dispositivo la salida a internet de `IOT`
-  - Hoy la zona `iot` reenvía sin restricciones a `wan`. Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
+- [ ] Cambiar el SSID de la red Wi-Fi de la `DMZ`
+  - El SSID actual se recicla para `GUEST`.
+- [ ] Crear la zona `GUEST` para visitas
+  - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, su DHCP y una zona de firewall que rechace lo que va hacia otra zona, solo salga a `wan` y abra en el router solo ping, DHCP y DNS.
+  - Usar el SSID actual de la `DMZ` con los clientes aislados entre sí.
+- [ ] Limitar la salida a internet de la `DMZ`
+  - Hoy la zona `dmz` reenvía sin restricciones a `wan`. La idea es limitar a los equipos de la `DMZ`, sobre todo en ancho de banda.
 - [ ] Limitar la salida a internet de `SBC`
-  - Hoy su tráfico llega por [savoy](../savoy/) a la zona `guest` y sale sin restricciones a `wan`.
+  - Hoy su tráfico llega por [savoy](../savoy/) a la zona `dmz` y sale sin restricciones a `wan`.
 - [ ] Limitar la salida a internet de `VPS`
-  - Hoy su tráfico llega por [la-faena](../la-faena/) a la zona `guest` y sale sin restricciones a `wan`.
+  - Hoy su tráfico llega por [la-faena](../la-faena/) a la zona `dmz` y sale sin restricciones a `wan`.
+- [ ] Controlar por dispositivo la salida a internet de `IOT` y `MEDIA`
+  - Hoy las zonas `iot` y `media` reenvían sin restricciones a `wan`. Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
 - [ ] Aislar entre sí los dispositivos de `IOT`
-  - Hoy solo la Wi-Fi de `guest` tiene `isolate`. [barba-azul](../barba-azul/) entra a `IOT` por la misma Wi-Fi y habla directo con los dispositivos, así que el aislamiento también lo cortaría a él.
+  - [barba-azul](../barba-azul/) entra a `IOT` por la misma Wi-Fi y habla directo con los dispositivos, así que el aislamiento también lo cortaría a él.
 - [ ] Aislar entre sí los dispositivos de `MEDIA`
-  - Hoy solo la Wi-Fi de `guest` tiene `isolate`.
 - [ ] Quitar el gateway sobrante de `lan`: `Network → Interfaces → lan → General Settings`
   - `network.lan.gateway` apunta a `192.168.100.1`, que no está en `br-lan`, así que el kernel no instala esa ruta y la ruta por omisión real sale por `wan`.
 
 ## Bitácora
 
-### 2026-12-25 Rutas, Wi-Fi, SSH y HTTPS
+### 2026-12-25 Rutas, Wi-Fi, SSH, HTTPS y zona DMZ
 
 - Se agregaron las rutas estáticas a `VMS` por [covadonga](../covadonga/) y a `VPS` por [la-faena](../la-faena/).
 - Se normalizó la configuración de seguridad del Wi-Fi.
@@ -90,3 +94,5 @@
   - 5 GHz dejó el modo automático y quedó fijo en el 161, donde ya estaba, con 19% de ocupación y fuera de los canales DFS.
 - Se apagaron `PasswordAuth` y `RootPasswordAuth` en dropbear, así que SSH solo acepta llave pública.
 - Se activó `Redirect to HTTPS` en LuCI y se renovó su certificado autofirmado. El nuevo vence el 2028-01-27.
+- La zona `guest` pasó a `dmz` en `network`, `dhcp`, `firewall` y `wireless`: la interfaz, el bridge `br-dmz`, la zona del firewall con sus reglas `Allow-Ping-DMZ`, `Allow-DHCP-DMZ` y `Allow-DNS-DMZ`, y la red Wi-Fi. El SSID, la clave y las IPs quedaron igual.
+  - [savoy](../savoy/) no se reconectó al Wi-Fi tras el cambio: siguió creyéndose conectado al AP que se había reiniciado. Volvió al reiniciar la radio de 5 GHz con `wifi down radio1` y `wifi up radio1`.

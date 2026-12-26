@@ -9,7 +9,7 @@
   - Wi-Fi 802.11ac
 - OS: [Armbian](https://armbian.com) 26 (trixie)
 - Redes:
-  - `GUEST` 192.168.2.2
+  - `DMZ` 192.168.2.2
   - `SBC` 192.168.6.1
   - `RHED` tailnet
 
@@ -17,7 +17,7 @@
 
 - Nodo de la *hipermegaRHED*.
 - Router de la red `SBC`.
-  - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia `GUEST` e internet.
+  - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia la `DMZ` e internet.
 - Servidor web NGINX con la página de `savoy` para la *hipermegaRHED*.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
 
@@ -36,7 +36,7 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
-- `/etc/netplan/30-wifi-static.yaml`: IP estática de `GUEST` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
+- `/etc/netplan/30-wifi-static.yaml`: IP estática de la `DMZ` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
 - `~/www/`: página de `savoy`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
@@ -57,7 +57,7 @@
 
 - [ ] Proxy TinyGS
   - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/): apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
-  - Ni `SBC` ni `GUEST` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
+  - Ni `SBC` ni `DMZ` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
 - [ ] Endurecer el firewall de la red `SBC`
   - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
 - [ ] *Museo de SBCs*

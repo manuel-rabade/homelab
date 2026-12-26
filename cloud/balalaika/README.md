@@ -63,11 +63,11 @@ Se instaló Tailscale desde su depósito oficial y `balalaika` entró a la tailn
 sudo tailscale up --advertise-tags=tag:public --accept-dns=false
 ```
 
-Desde `balalaika` no responden los nodos de la tailnet ni `GUEST`, `VMS` y `SBC`, que sí responden desde la laptop. `VPS` no se pudo probar porque [la-faena](../../hosts/la-faena/) no respondía. Los remotes de git pasaron de `rabade.net` a `balalaika`.
+Desde `balalaika` no responden los nodos de la tailnet ni `DMZ`, `VMS` y `SBC`, que sí responden desde la laptop. Los remotes de git pasaron de `rabade.net` a `balalaika`.
 
 #### Política de acceso de la tailnet
 
-Antes del alta se cambió la política en la consola de Tailscale (`Access controls → JSON editor`). La regla de por defecto dejaba abrir conexiones a cualquier equipo (`"src": ["*"]`); ahora solo a los equipos de los usuarios (`autogroup:member`), así que un nodo con tag no alcanza nada. `tagOwners` declara `tag:public` y solo un administrador lo asigna. `tests` son pruebas que la consola corre al guardar: desde `tag:public` no se llega a [el-respiro](../../hosts/el-respiro/) por la tailnet, a Home Assistant en [barba-azul](../../hosts/barba-azul/) ni a `GUEST`, `VMS`, `SBC` o `VPS`. La sección `ssh` quedó como estaba:
+Antes del alta se cambió la política en la consola de Tailscale (`Access controls → JSON editor`). La regla de por defecto dejaba abrir conexiones a cualquier equipo (`"src": ["*"]`); ahora solo a los equipos de los usuarios (`autogroup:member`), así que un nodo con tag no alcanza nada. `tagOwners` declara `tag:public` y solo un administrador lo asigna. `tests` son pruebas que la consola corre al guardar: desde `tag:public` no se llega a [el-respiro](../../hosts/el-respiro/) por la tailnet, a Home Assistant en [barba-azul](../../hosts/barba-azul/) ni a `DMZ`, `VMS`, `SBC` o `VPS`. La sección `ssh` quedó como estaba:
 
 ```jsonc
 {
