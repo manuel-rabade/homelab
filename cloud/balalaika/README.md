@@ -15,11 +15,16 @@
   - Fotoetnografías de la pandemia: [fotoetnografiasdelapandemia.com](https://fotoetnografiasdelapandemia.com)
 - Servidor de [oPodSync](https://ops.rabade.net) para sincronizar mi historial de podcasts escuchados en AntennaPod.
 - Aloja depósitos Git personales.
+- Nodo de Tailscale en la tailnet personal (`VPN`), con `tag:public`.
+  - Solo los equipos de los usuarios de la tailnet le abren conexiones, `balalaika` no alcanza ningún equipo ni subred del homelab.
+  - SSH, y con él git, solo entra por la tailnet: el firewall de Google Cloud deja el puerto 22 abierto únicamente a IAP (`35.235.240.0/20`), como entrada de emergencia desde la consola.
 
 ## Referencias
 
-- [oPodSync](https://github.com/kd2org/opodsync)
-- [AntennaPod](https://antennapod.org)
+- [oPodSync](https://github.com/kd2org/opodsync): servidor de sincronización de podcasts compatible con gPodder.
+- [AntennaPod](https://antennapod.org): app de podcasts para Android que sincroniza con oPodSync.
+- [Tailscale tags](https://tailscale.com/kb/1068/tags): cómo un nodo con tag queda fuera de las reglas de los usuarios.
+- [IAP TCP forwarding](https://cloud.google.com/iap/docs/using-tcp-forwarding): la entrada SSH de emergencia desde la consola de Google Cloud.
 
 ## Archivos de configuración y scripts
 
@@ -40,16 +45,71 @@
 - [ ] Verificar que AntennaPod sincronice con oPodSync: `sqlite3 -readonly /home/manuel/www/opodsync/server/data/data.sqlite "SELECT datetime(max(changed), 'unixepoch', 'localtime') FROM episodes_actions"`
   - Antes, reproducir unos segundos de un episodio en AntennaPod y forzar la sincronización desde la app. La fecha que devuelve la consulta debe ser la de esa reproducción.
   - Si no aparece, buscar la petición en el log con `grep -i antennapod /var/log/nginx/opodsync.access.log`: un `POST /api/2/episodes` con `200` que no llegó a la base apunta a oPodSync, y si no hay petición, a la app.
+- [ ] Verificar estado de Tailscale: `tailscale status`
+  - La línea de `balalaika` debe mostrar `tagged-devices` como dueño, no un usuario.
 
 ## Pendientes
 
-- [ ] Conectar a tailnet `VPN`
-  - Es un servidor expuesto a internet: conectarlo con ACLs de Tailscale que limiten a qué nodos del homelab puede llegar.
-  - Al conectarlo, cerrar el puerto 22 a internet en el firewall de Google Cloud, para que SSH y git queden solo por la tailnet.
 - [ ] Rotar los logs de oPodSync
   - `~/www/opodsync/server/data/debug.log` crece sin límite y ya pesa más de 10 MB; no tiene regla en `/etc/logrotate.d/`.
 
 ## Bitácora
+
+### 2026-12-26 Conexión a la tailnet personal
+
+Se instaló Tailscale desde su depósito oficial y `balalaika` entró a la tailnet con `tag:public`, sin su DNS:
+
+```bash
+sudo tailscale up --advertise-tags=tag:public --accept-dns=false
+```
+
+Desde `balalaika` no responden los nodos de la tailnet ni `GUEST`, `VMS` y `SBC`, que sí responden desde la laptop. `VPS` no se pudo probar porque [la-faena](../../hosts/la-faena/) no respondía. Los remotes de git pasaron de `rabade.net` a `balalaika`.
+
+#### Política de acceso de la tailnet
+
+Antes del alta se cambió la política en la consola de Tailscale (`Access controls → JSON editor`). La regla de por defecto dejaba abrir conexiones a cualquier equipo (`"src": ["*"]`); ahora solo a los equipos de los usuarios (`autogroup:member`), así que un nodo con tag no alcanza nada. `tagOwners` declara `tag:public` y solo un administrador lo asigna. `tests` son pruebas que la consola corre al guardar: desde `tag:public` no se llega a [el-respiro](../../hosts/el-respiro/) por la tailnet, a Home Assistant en [barba-azul](../../hosts/barba-azul/) ni a `GUEST`, `VMS`, `SBC` o `VPS`. La sección `ssh` quedó como estaba:
+
+```jsonc
+{
+	"tagOwners": {
+		"tag:public": ["autogroup:admin"],
+	},
+
+	"grants": [
+		{
+			"src": ["autogroup:member"],
+			"dst": ["*"],
+			"ip":  ["*"],
+		},
+	],
+
+	"hosts": {
+		"el-respiro": "<ip-tailnet>",
+	},
+
+	"tests": [
+		{
+			"src":  "tag:public",
+			"deny": [
+				"el-respiro:445", "192.168.1.4:8123",
+				"192.168.2.1:53", "192.168.5.1:8006", "192.168.6.1:22", "192.168.7.1:8006",
+			],
+		},
+	],
+}
+```
+
+#### Firewall de Google Cloud
+
+Se creó `default-allow-ssh-iap`, que abre el puerto 22 solo al rango de IAP para entrar desde la consola si falla Tailscale, y se borró `default-allow-ssh`, que lo abría a todo internet:
+
+```bash
+gcloud compute firewall-rules create default-allow-ssh-iap \
+  --network=default --direction=INGRESS --priority=1000 \
+  --source-ranges=35.235.240.0/20 --allow=tcp:22 \
+  --description="SSH only through IAP (Google Cloud console)"
+gcloud compute firewall-rules delete default-allow-ssh --quiet
+```
 
 ### 2026-12-19 Mantenimiento y ajustes de seguridad
 

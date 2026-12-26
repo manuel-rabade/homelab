@@ -103,7 +103,7 @@ Dispositivos de propósito específico, a diferencia de las computadoras de prop
 
 ## Servicios Cloud
 
-VMs rentadas fuera de la red casera para servicios que necesitan exponerse a internet. Por ahora solo `balalaika`, una `e2-micro` con Debian en Google Cloud que hospeda mis sitios web (rabade.net, rabade.dev, entre otros), un servidor oPodSync para sincronizar mi historial de podcasts escuchados en AntennaPod y depósitos Git personales.
+VMs rentadas fuera de la red casera para servicios que necesitan exponerse a internet. Por ahora solo `balalaika`, una `e2-micro` con Debian en Google Cloud que hospeda mis sitios web (rabade.net, rabade.dev, entre otros), un servidor oPodSync para sincronizar mi historial de podcasts escuchados en AntennaPod y depósitos Git personales. Está en la tailnet `VPN` solo para administrarla: SSH y git entran por ahí, y desde ella no alcanza nada de la casa.
 
 | Hostname                      | Propósito        | Proveedor | Instancia | OS | IP |
 | ----------------------------- | ---------------- | --------- | --------- | -- | -- |
@@ -115,6 +115,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [Dic&nbsp;26,&nbsp;2026](cloud/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](cloud/balalaika/) | Entró a la tailnet personal con `tag:public`, y la política de acceso solo deja abrir conexiones a los equipos de los usuarios, así que no alcanza nada de la casa. El puerto 22 se cerró a internet y SSH y git quedan por la tailnet |
 | [Dic&nbsp;25,&nbsp;2026](hosts/salon-corona/README.md#2026-12-25-rutas-wi-fi-y-ssh) | [salon-corona](hosts/salon-corona/) | Rutas a `VMS` y `VPS`, seguridad del Wi-Fi normalizada y canales fijos, 11 en 2.4 GHz y 161 en 5 GHz. SSH solo acepta llave pública, también para `root` |
 | [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-mantenimiento-accesos-red-interna-y-actualización-a-93) | [covadonga](hosts/covadonga/) | Actualización a Proxmox VE 9.3 con los depósitos gratuitos, SSH solo con llave pública y cuenta propia para la interfaz web. La IP pasó a `nic0` y `vmbr0` quedó como bridge interno de `VMS`, anunciada a la tailnet con Tailscale |
 | [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-mantenimiento-accesos-y-actualización-a-93) | [la-faena](hosts/la-faena/) | Actualización a Proxmox VE 9.3, con los depósitos gratuitos en lugar de los enterprise. SSH solo acepta llave pública y la interfaz web tiene una cuenta propia |

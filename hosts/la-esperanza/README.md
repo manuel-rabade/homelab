@@ -18,7 +18,7 @@
 - Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 - Subnet router de la tailnet hacia `GUEST` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
-  - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, las rutas las puede usar cualquier equipo que permita la política de acceso.
+  - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `GUEST`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, la política de acceso solo deja usar las rutas a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../cloud/balalaika/).
 
 ## Referencias
 
