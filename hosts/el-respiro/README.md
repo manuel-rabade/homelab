@@ -19,7 +19,7 @@
 
 - Servidor de archivos SMB para la red local.
 - Servidor multimedia Jellyfin, puerto `8096`.
-- Cliente de torrents qBittorrent, puerto `8090`.
+- Cliente de torrents qBittorrent, puerto `8080`.
 - Respaldo automático de datos al disco externo.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 
@@ -86,7 +86,7 @@
   - [ ] Verificar el contenedor de Jellyfin: `Container Station → Containers`
     - `jellyfin` debe estar en `Running`, y la pestaña `Logs` del panel inferior debe terminar sin errores después de `Startup complete`.
   - [ ] Verificar el contenedor de qBittorrent: `Container Station → Containers`
-    - `qbittorrent` debe estar en `Running`, y su interfaz web debe abrir en `http://el-respiro:8090`.
+    - `qbittorrent` debe estar en `Running`, y su interfaz web debe abrir en `http://el-respiro:8080`.
   - [ ] Abrir una carpeta compartida por SMB
     - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde [la-esperanza](../la-esperanza/), que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
   - [ ] Verificar Tailscale desde una computadora de la tailnet: `tailscale ping el-respiro`
@@ -116,7 +116,7 @@
 
 ### 2026-12-26 Interfaz web solo por HTTPS
 
-- Se activó `Force redirect HTTP connection to HTTPS` en `Control Panel → System → General Settings → System Administration`, así que el `8080` solo redirige al `443`, con el certificado autofirmado que trae QTS.
+- En `Control Panel → System → General Settings → System Administration` se cambió `System port` del `8080` al `80` y se activó `Force redirect HTTP connection to HTTPS`, así que el `80` solo redirige al `443`, con el certificado autofirmado que trae QTS.
 - [backup-usb](backup-usb) ahora llama a Home Assistant por HTTPS y valida el certificado de [barba-azul](../barba-azul/) con `~/.ha-cert.pem`.
 
 ### 2026-12-20 Cliente de torrents qBittorrent
@@ -129,17 +129,16 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
   --restart unless-stopped \
   --stop-timeout 300 \
   -e QBT_LEGAL_NOTICE=confirm \
-  -e QBT_WEBUI_PORT=8090 \
+  -e QBT_WEBUI_PORT=8080 \
   -e PUID=1000 -e PGID=100 -e UMASK=000 \
   -e TZ=America/Mexico_City \
-  -p 8090:8090 \
+  -p 8080:8080 \
   -v /share/containers/qbittorrent/config:/config \
   -v /share/containers/qbittorrent/incomplete:/incomplete \
   -v /share/media/Descargas:/downloads \
   qbittorrentofficial/qbittorrent-nox:latest
 ```
 
-- La interfaz web va en el `8090` porque el `8080`, el de omisión, lo ocupa la interfaz de QTS.
 - El `--stop-timeout 300` le da hasta 5 minutos para guardar el estado de los torrents al detenerse.
 - Las descargas en curso se escriben en `incomplete`, en el SSD, para no llenar el RAID de escrituras dispersas, y qBittorrent las mueve a `/share/media/Descargas` al terminar. Jellyfin monta todo `/share/media`, pero su única biblioteca es `Películas`, así que lo que llega a `Descargas` no aparece hasta acomodarlo ahí.
 - No se publica el puerto de entrada de los peers, y en qBittorrent se desactivó UPnP / NAT-PMP para que no le pida uno a [salon-corona](../salon-corona/): el puerto de entrada llegará con ProtonVPN. Los límites globales quedaron en 20 MB/s de bajada y 10 MB/s de subida, de un enlace de 700 Mbps simétrico.
