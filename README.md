@@ -20,15 +20,15 @@ Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` par
 
 | Zona    | Segmento       | Propósito                     | Medio                     | Políticas         |
 |---------|----------------|-------------------------------|---------------------------|-------------------|
-| `LAN`   | 192.168.1.0/24 | Equipos confiables            | Wi-Fi 2.4/5 GHz, Ethernet | Sin restricciones |
+| `LAN`   | 192.168.1.0/24 | Equipos confiables            | Wi-Fi 2.4/5 GHz<br>Ethernet | Sin restricciones |
 | `DMZ`   | 192.168.2.0/24 | Equipos expuestos             | Wi-Fi 5 GHz               | Dispositivos aislados<br>Acceso a internet limitado |
 | `IOT`   | 192.168.3.0/24 | Dispositivos IoT              | Wi-Fi 2.4 GHz             | Dispositivos aislados<br>Acceso a internet controlado por dispositivo |
 | `MEDIA` | 192.168.4.0/24 | Dispositivos multimedia       | Wi-Fi 5 GHz               | Dispositivos aislados<br>Acceso a internet controlado por dispositivo<br>Acceso limitado a `LAN` |
-| `VMS`   | 192.168.5.0/24 | VMs y contenedores privados   | Bridge virtual            | Sin restricciones |
+| `VMS`   | 192.168.5.0/24 | VMs y contenedores privados   | Virtual                   | Sin restricciones |
 | `SBC`   | 192.168.6.0/24 | Colección SBC                 | Ethernet                  | Red aislada<br>Acceso a internet limitado |
-| `VPS`   | 192.168.7.0/24 | Servidores virtuales públicos | Bridge virtual            | Red aislada<br>Acceso a internet limitado por servidor |
+| `VPS`   | 192.168.7.0/24 | Servidores virtuales públicos | Virtual                   | Red aislada<br>Acceso a internet limitado por servidor |
 | `GUEST` | 192.168.8.0/24 | Equipos de visitas            | Wi-Fi 2.4/5 GHz           | Dispositivos aislados<br>Acceso a internet limitado |
-| `VPN`   | 100.64.0.0/10  | Acceso remoto                 | WireGuard (Tailscale)     | Acceso controlado por cliente |
+| `VPN`   | 100.64.0.0/10  | Acceso remoto                 | WireGuard                 | Acceso controlado por cliente |
 
 ### Mapa
 
@@ -74,7 +74,7 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 | [el-respiro](hosts/el-respiro/)         | NAS         | [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e) | [QTS](https://www.qnap.com/la/operating-system/qts) 5.2 | `LAN`&nbsp;192.168.1.3<br>`VPN`&nbsp;tailnet |
 | [barba-azul](hosts/barba-azul/)         | Hub IoT     | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | [Home Assistant OS](https://www.home-assistant.io) 18 | `LAN`&nbsp;192.168.1.4<br>`IOT`&nbsp;192.168.3.3 |
 | [covadonga](hosts/covadonga/)           | Hipervisor LAN | [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `LAN`&nbsp;192.168.1.5<br>`VMS`&nbsp;192.168.5.1<br>`VPN`&nbsp;tailnet |
-| [savoy](hosts/savoy/)                   | Laboratorio DMZ | [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [Armbian](https://armbian.com) 26 (trixie) | `DMZ`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1<br>`RHED`&nbsp;tailnet |
+| [savoy](hosts/savoy/)                   | Laboratorio DMZ | [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | [Armbian](https://armbian.com) 26 (trixie) | `DMZ`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1 |
 | [la-faena](hosts/la-faena/)             | Hipervisor DMZ | [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `DMZ`&nbsp;192.168.2.3<br>`VPS`&nbsp;192.168.7.1 |
 | [dux-de-venecia](hosts/dux-de-venecia/) | SBC vintage | [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original) | [Debian](https://www.debian.org) 12 (bookworm) | `SBC`&nbsp;192.168.6.2 |
 
@@ -91,7 +91,7 @@ Dispositivos de propósito específico, a diferencia de las computadoras de prop
 | Google Nest Mini                 | Bocina recámara                 | `MEDIA` | | |
 | Google TV Streamer 4K            | Reproductor multimedia          | `MEDIA` | | |
 | Lilygo TTGO LoRa 32 V1.6.1       | Estación TinyGS                 | `IOT`   | `la-pasita` | 192.168.3.2 |
-| Heltec WiFi LoRa 32 (V4)         | Nodo Meshtastic                 | `IOT`   | `cuatro-veinte` | 192.168.3.10 |
+| Heltec WiFi LoRa 32 (V4)         | Nodo Meshtastic                 | `IOT`   | `cuatro‑veinte` | 192.168.3.10 |
 | Kasa Smart Power Strip KP303     | Multicontacto                   | `IOT`   | | |
 | Magic Home WiFi LED Controller   | Tira led                        | `IOT`   | | |
 | Mi Air Purifier 3C               | Purificador de aire             | `IOT`   | | |
@@ -116,15 +116,15 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
-| [Dic&nbsp;26,&nbsp;2026](cloud/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](cloud/balalaika/) | Entró a la tailnet personal con `tag:public`, y la política de acceso solo deja abrir conexiones a los equipos de los usuarios, así que no alcanza nada de la casa. El puerto 22 se cerró a internet y SSH y git quedan por la tailnet |
+| [Dic&nbsp;26,&nbsp;2026](cloud/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](cloud/balalaika/) | Entró a la tailnet personal con `tag:public`, y la política de acceso solo deja abrir conexiones a los equipos de los usuarios, así que no alcanza nada de la casa. El puerto 22 se cerró a internet, por lo que SSH y git quedan por la tailnet |
 | [Dic&nbsp;26,&nbsp;2026](hosts/el-respiro/README.md#2026-12-26-interfaz-web-solo-por-https) | [el-respiro](hosts/el-respiro/) | La interfaz de QTS solo funciona por HTTPS: el `8080` redirige al `443`. `backup-usb` llama a Home Assistant por HTTPS y valida su certificado |
-| [Dic&nbsp;26,&nbsp;2026](hosts/barba-azul/README.md#2026-12-26-interfaz-web-solo-por-https) | [barba-azul](hosts/barba-azul/) | Home Assistant solo funciona por HTTPS, con un certificado autofirmado que vence el 2029-03-30. Al renovarlo hay que copiarlo a `el-respiro` para que `backup-usb` siga funcionando |
+| [Dic&nbsp;26,&nbsp;2026](hosts/barba-azul/README.md#2026-12-26-interfaz-web-solo-por-https) | [barba-azul](hosts/barba-azul/) | Home Assistant solo funciona por HTTPS, con un certificado autofirmado que vence el 2029-03-30 |
 | [Dic&nbsp;25,&nbsp;2026](hosts/salon-corona/README.md#2026-12-25-rutas-wi-fi-ssh-https-zona-dmz-y-nodos-lora) | [salon-corona](hosts/salon-corona/) | Rutas a `VMS` y `VPS`, seguridad del Wi-Fi normalizada, canales fijos (11 en 2.4 GHz y 161 en 5 GHz), SSH solo con llave pública y LuCI solo por HTTPS. La zona `guest` pasó a `dmz` y `savoy` solo volvió a conectarse al reiniciar la radio de 5 GHz; la estación TinyGS y el nodo Meshtastic pasaron a `la-pasita` y `cuatro-veinte`, y `Allow-TinyGS-Savoy` deja a `savoy` llegar al puerto 80 de `la-pasita` |
-| [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-mantenimiento-accesos-red-interna-y-actualización-a-93) | [covadonga](hosts/covadonga/) | Actualización a Proxmox VE 9.3 con los depósitos gratuitos, SSH solo con llave pública y cuenta propia para la interfaz web. La IP pasó a `nic0` y `vmbr0` quedó como bridge interno de `VMS`, anunciada a la tailnet con Tailscale |
-| [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-mantenimiento-accesos-y-actualización-a-93) | [la-faena](hosts/la-faena/) | Actualización a Proxmox VE 9.3, con los depósitos gratuitos en lugar de los enterprise. SSH solo acepta llave pública, la interfaz web tiene una cuenta propia y el Wi-Fi quedó sin ahorro de energía |
-| [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh-y-subnet-router-de-tailscale) | [la-esperanza](hosts/la-esperanza/) | Se agregó el drop-in `10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`. Tailscale anuncia `DMZ`, `SBC` y `VPS` como subnet router, con split DNS de `homelab` hacia `salon-corona` |
-| [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh-phpsysinfo-y-proxies) | [savoy](hosts/savoy/) | SSH solo acepta llave pública y nunca `root`, y se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto. NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, y se copió el proxy de TinyGS de `dux-de-venecia` para migrarlo |
-| [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh-limpieza-y-phpsysinfo-347) | [dux-de-venecia](hosts/dux-de-venecia/) | SSH solo acepta llave pública y nunca `root`, se desinstaló Tailscale, con lo que dejó de ser nodo de la *hipermegaRHED*, y se quitó el proxy de TinyGS. phpSysInfo pasó a 3.4.7 con la configuración unificada con `savoy` y NGINX dejó de servir `phpsysinfo.ini` |
+| [Dic&nbsp;25,&nbsp;2026](hosts/covadonga/README.md#2026-12-25-mantenimiento-accesos-red-interna-y-actualización-a-93) | [covadonga](hosts/covadonga/) | Actualización a Proxmox VE 9.3, SSH solo con llave pública y cuenta propia para la interfaz web. La IP pasó a `nic0` y `vmbr0` quedó como bridge interno de `VMS`, anunciada a la tailnet con Tailscale |
+| [Dic&nbsp;25,&nbsp;2026](hosts/la-faena/README.md#2026-12-25-mantenimiento-accesos-y-actualización-a-93) | [la-faena](hosts/la-faena/) | Actualización a Proxmox VE 9.3. SSH solo acepta llave pública, la interfaz web tiene una cuenta propia y el Wi-Fi quedó sin ahorro de energía |
+| [Dic&nbsp;25,&nbsp;2026](hosts/la-esperanza/README.md#2026-12-25-endurecimiento-de-ssh-y-subnet-router-de-tailscale) | [la-esperanza](hosts/la-esperanza/) | SSH solo acepta llave pública y nunca `root`. Tailscale anuncia `DMZ`, `SBC` y `VPS` como subnet router, con split DNS de `homelab` hacia `salon-corona` |
+| [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh-phpsysinfo-y-proxies) | [savoy](hosts/savoy/) | SSH solo acepta llave pública y nunca `root`, y se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7. NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, y se copió el proxy de TinyGS de `dux-de-venecia` para migrarlo |
+| [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh-limpieza-y-phpsysinfo-347) | [dux-de-venecia](hosts/dux-de-venecia/) | SSH solo acepta llave pública y nunca `root`, se desinstaló Tailscale y se quitó el proxy de TinyGS. phpSysInfo pasó a 3.4.7 con la configuración unificada con `savoy` |
 | [Dic&nbsp;20,&nbsp;2026](hosts/el-respiro/README.md#2026-12-20-cliente-de-torrents-qbittorrent) | [el-respiro](hosts/el-respiro/) | qBittorrent corre en un contenedor con la imagen oficial, con la interfaz web en el `8090` porque QTS ocupa el `8080`. Descarga en el SSD y deja lo terminado en `media/Descargas`; el tráfico por ProtonVPN queda pendiente |
 | [Dic&nbsp;19,&nbsp;2026](cloud/balalaika/README.md#2026-12-19-mantenimiento-y-ajustes-de-seguridad) | [balalaika](cloud/balalaika/) | Primer mantenimiento completo: el reinicio pasó del kernel 6.1.0-50, que corría desde julio, al 6.1.0-59, y se purgaron 39 kernels viejos. La IP dejó de mostrar la página por omisión de NGINX y ahora sirve `rabade.com`, se apagó LLMNR y oPodSync dejó de mostrar sus errores a los visitantes |
 | [Dic&nbsp;19,&nbsp;2026](hosts/barba-azul/README.md#2026-12-19-mantenimiento-y-actualización-a-202612) | [barba-azul](hosts/barba-azul/) | Home Assistant pasó de 2026.7.1 a 2026.12.3 y el OS a 18.5, lo que resolvió la vulnerabilidad de `orjson` por la que Nabu Casa había cortado el acceso remoto. HACS se migró a `Marketplace` y se activó la autenticación de dos factores |
