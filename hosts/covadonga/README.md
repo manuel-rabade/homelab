@@ -21,7 +21,7 @@
 - Gateway de `VMS`, la red interna de las instancias.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 - Subnet router de la tailnet hacia `VMS` (`192.168.5.0/24`), con SNAT.
-  - La política de acceso de la tailnet solo deja usar la ruta a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../cloud/balalaika/).
+  - La política de acceso de la tailnet solo deja usar la ruta a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../instances/balalaika/).
 
 ## Referencias
 

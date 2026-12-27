@@ -16,13 +16,13 @@ This repository is the source of truth for my home infrastructure.
 - [MAINTENANCE.md](MAINTENANCE.md): recurring-maintenance tasks shared by several hosts.
 - [TODO.md](TODO.md): backlog of improvements for the homelab.
 - [hosts/](hosts/): one folder per computer (e.g. [hosts/la-esperanza/](hosts/la-esperanza/)): scripts, config files and a `README.md`.
-- [cloud/](cloud/): one folder per cloud host (e.g. [cloud/balalaika/](cloud/balalaika/)): same page structure as a host, for rented VMs off the home network.
+- [instances/](instances/): one folder per virtual machine or LXC container, at home or rented (e.g. [instances/balalaika/](instances/balalaika/)): same page structure as a host.
 
-Each host's `hosts/hostname/README.md` (and each cloud host's `cloud/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Servicios Cloud` and `## Bitácora` tables in [README.md](README.md) are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
+Each host's `hosts/hostname/README.md` (and each instance's `instances/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Instancias` and `## Bitácora` tables in [README.md](README.md) are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
 
 ## Resúmenes de sección
 
-Every `##` section in [README.md](README.md) opens with a short summary paragraph, placed between the heading and the section's content. Spanish prose, usually one or two sentences, giving the gist: what the section holds and its notable specifics (roles, groupings, what sits on which network). The paragraph is authored directly, even in the sections whose table is a derived view ([Computadoras y Equipos](#computadoras-y-equipos), [Servicios Cloud](#servicios-cloud), [Bitácora](#bitácora)): the table below is regenerated from the host pages, the summary above is written by hand.
+Every `##` section in [README.md](README.md) opens with a short summary paragraph, placed between the heading and the section's content. Spanish prose, usually one or two sentences, giving the gist: what the section holds and its notable specifics (roles, groupings, what sits on which network). The paragraph is authored directly, even in the sections whose table is a derived view ([Computadoras y Equipos](#computadoras-y-equipos), [Instancias](#instancias), [Bitácora](#bitácora)): the table below is regenerated from the host pages, the summary above is written by hand.
 
 Keep the summary in sync with the data it describes: whenever the table or the host pages behind it change (a host or device added, retired, moved between networks, or repurposed), update the paragraph in the same edit so it never contradicts the content below it.
 
@@ -46,7 +46,7 @@ The inventory table in [README.md](README.md) is **derived** from the host pages
 - **OS** ← `OS:` bullet verbatim, link included, sub-bullets dropped, the space between the name and its version written as `&nbsp;` (`[Armbian](https://armbian.com)&nbsp;26 (trixie)`).
 - **Redes** ← `Redes:` sub-bullets joined with `<br>`, the space inside each pair written as `&nbsp;` so a zone never gets split from its address (`` `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet ``). An external zone (`RHED`) is left out, as in [Redes](#redes): it stays only on the host page.
 
-Strip the trailing period from every cell. `Redes` is plural because a host can sit on several networks. When you add or retire a host, update this table.
+Strip the trailing period from every cell. `Redes` is plural because a host can sit on several networks. Rows go by the host's main network, in the order `LAN`, `DMZ`, `SBC`, then by IP. When you add or retire a host, update this table.
 
 The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) groups the computers by kind of machine, not by network or host by host: the dedicated appliances (`salon-corona`, `el-respiro`, `barba-azul`), each with its own system and a single role (router, NAS, IoT hub); the Linux hosts (the labs `la-esperanza` and `savoy`, and `dux-de-venecia` behind `savoy`), with `savoy` also named as a *hipermegaRHED* node and the router of `SBC`; and the hypervisors (`covadonga`, `la-faena`). Networks appear only to tell each pair apart, one on the `LAN` and the other on the `DMZ`, so the router, which sits on several zones, isn't pinned to one. What each host runs stays out of the summary, since it lives on the host page. When a host is added, retired or repurposed, place it in its group.
 
@@ -125,28 +125,36 @@ Nada por ahora.
 Resumen del trabajo realizado.
 ```
 
-## Dispositivos IoT y Multimedia
+## Instancias
 
-Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Red | Hostname | IP`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). Leave `Hostname` and `IP` blank for devices without a reserved address.
+The `## Instancias` table in [README.md](README.md) is **derived** from the instance pages, the same source-of-truth model as [Computadoras y Equipos](#computadoras-y-equipos). An instance is a virtual machine or an LXC container, whether it runs on a hypervisor of the homelab or is rented from a provider: [Computadoras y Equipos](#computadoras-y-equipos) holds the physical machines, this section the virtual ones. Columns `Hostname | Propósito | Hipervisor | Tipo | Recursos | OS | Redes`, each cell taken from the matching instance page:
 
-## Servicios Cloud
-
-The `## Servicios Cloud` table in [README.md](README.md) is **derived** from the cloud host pages, the same source-of-truth model as [Computadoras y Equipos](#computadoras-y-equipos). A cloud host is a rented VM, not a machine on the home network, so it lives in its own `cloud/hostname/` folder and its identity bullets differ: no physical `Hardware`, no zone-based `Redes`. Columns `Hostname | Propósito | Proveedor | Instancia | OS | IP`, each cell taken from the matching cloud host page:
-
-- **Hostname** ← folder name, linked to `cloud/hostname/`.
+- **Hostname** ← folder name, linked to `instances/hostname/`.
 - **Propósito** ← `Propósito:` bullet.
-- **Proveedor** ← `Proveedor:` bullet verbatim, link included.
-- **Instancia** ← `Instancia:` bullet verbatim.
+- **Hipervisor** ← `Hipervisor:` bullet, link included; a link to a host is rewritten from `../../hosts/hostname/` to `hosts/hostname/`.
+- **Tipo** ← `Tipo:` bullet, the parentheses dropped.
+- **Recursos** ← `Recursos:` sub-bullets joined with `<br>`, the parentheses dropped and the spaces written as `&nbsp;` (``8&nbsp;núcleos<br>16&nbsp;GB&nbsp;RAM<br>32&nbsp;GB&nbsp;en&nbsp;`/` ``).
 - **OS** ← `OS:` bullet verbatim, link included, with the same `&nbsp;` before the version as in [Computadoras y Equipos](#computadoras-y-equipos).
-- **IP** ← `IP:` bullet.
+- **Redes** ← `Redes:` sub-bullets, under the same rules as in [Computadoras y Equipos](#computadoras-y-equipos).
 
-Strip the trailing period from every cell. When you add or retire a cloud host, update this table.
+Strip the trailing period from every cell. Rows go rented instances first, then the ones at home by network and IP. When you add or retire an instance, update this table.
 
-The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here (rented VMs for what has to be exposed to the internet), points at [cloud/](cloud/) as the source of truth, and names each cloud host with its role and how it relates to the home network (administered over the `VPN`, reaching nothing at home). What each host runs, its provider, instance and OS stay out of the summary, since they live on the host page and in the table.
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here, points at [instances/](instances/) as the source of truth, and names the instances with their role. It says which ones are rented and exposed to the internet, and how those relate to the home network (administered over the `VPN`, reaching nothing at home). Their resources and OS stay out of the summary, since they live on the instance page and in the table.
 
-### Cloud host page
+### Instance page
 
-Each cloud host has a folder `cloud/hostname/` whose `README.md` is its source of truth. It follows the same section order and rules as a [host page](#host-page), and its `## Mantenimiento` links the shared tasks in [MAINTENANCE.md](MAINTENANCE.md) the same way. Only the identity bullets differ: `Proveedor`, `Instancia` and a plain `IP:` bullet replace the physical `Hardware` and the zone-based `Redes`.
+Each instance has a folder `instances/hostname/` whose `README.md` is its source of truth, next to the config files it runs from (its `compose.yaml`). It follows the same section order and rules as a [host page](#host-page), and its `## Mantenimiento` links the shared tasks in [MAINTENANCE.md](MAINTENANCE.md) the same way. Only the identity bullets differ: `Hipervisor`, `Tipo` and `Recursos` replace the physical `Hardware`.
+
+- `- Hipervisor:` where it runs: the host, linked to its folder, or the provider for a rented instance, linked to its site.
+- `- Tipo:` `VM` or `LXC`, followed for a rented instance by the provider's instance type, in backticks and parentheses, which stays on the page and out of the table (`` VM (`e2-micro`) ``).
+- `- Recursos:` one 2-space sub-bullet per resource, in the same order as the components of `Hardware`. Anything beyond the bare resource goes in parentheses, which stay on the page and out of the table:
+  - Processor: `8 núcleos` for an instance at home, `2 vCPU` for a rented one.
+  - Graphics: only when the instance has access to a GPU (`AMD Radeon 780M (compartida con el host)`).
+  - RAM: `<capacity> RAM` (`16 GB RAM`).
+  - Storage: one sub-bullet per volume, `/` first, reading `` <capacity> en `<mount point>` ``, with what it holds and whether it is backed up in parentheses when it matters (`` 200 GB en `/srv` (modelos, sin respaldo) ``). A rented instance gives the kind of disk and the provider's name for it there (`` 30 GB en `/` (HDD, `pd-standard`) ``).
+- `- Redes:` as on a host page, plus `` `WAN` IP `` for the public IP of a rented instance. `WAN` is only that label, not a zone of the homelab, so it stays out of [Redes](#redes).
+
+The hypervisor's page links its instances from `## Servicios` without repeating their details.
 
 Template:
 
@@ -154,14 +162,21 @@ Template:
 # hostname
 
 - Propósito: Rol breve
-- Proveedor: [Proveedor](url)
-- Instancia: `tipo`
+- Hipervisor: [hostname](../../hosts/hostname/)
+- Tipo: LXC
+- Recursos:
+  - 4 núcleos
+  - 8 GB RAM
+  - 32 GB en `/`
+  - 50 GB en `/srv` (qué guarda, si se respalda)
 - OS: [Nombre](url) versión
-- IP: 203.0.113.1
+- Redes:
+  - `ZONA` 192.168.x.y
+  - `VPN` tailnet
 
 ## Servicios
 
-- Qué hospeda.
+- Qué corre la instancia.
 
 ## Referencias
 
@@ -169,6 +184,7 @@ Template:
 
 ## Archivos de configuración y scripts
 
+- [compose.yaml](compose.yaml): qué servicios levanta.
 - `/etc/ejemplo.conf`: qué configura.
 
 ## Mantenimiento
@@ -186,12 +202,16 @@ Nada por ahora.
 Resumen del trabajo realizado.
 ```
 
+## Dispositivos IoT y Multimedia
+
+Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Red | Hostname | IP`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). Leave `Hostname` and `IP` blank for devices without a reserved address.
+
 ## Bitácora
 
-The `## Bitácora` table in [README.md](README.md) is a **derived** view of the `## Bitácora` entries of every host and cloud page: one row per entry, all hosts merged into a single timeline, newest first. It sits at the bottom of [README.md](README.md), after [Servicios Cloud](#servicios-cloud), because it grows without bound and the inventory is what the page is for. Columns `Fecha | Host | Descripción`:
+The `## Bitácora` table in [README.md](README.md) is a **derived** view of the `## Bitácora` entries of every host and instance page: one row per entry, all hosts merged into a single timeline, newest first. It sits at the bottom of [README.md](README.md), after [Dispositivos IoT y Multimedia](#dispositivos-iot-y-multimedia), because it grows without bound and the inventory is what the page is for. Columns `Fecha | Host | Descripción`:
 
 - **Fecha** ← the date of the entry heading, written `Mmm D, YYYY` with the Spanish month abbreviated (`Ene`, `Feb`, `Mar`, `Abr`, `May`, `Jun`, `Jul`, `Ago`, `Sep`, `Oct`, `Nov`, `Dic`) and the day without a leading zero, both spaces written as `&nbsp;` so the date never wraps (`Ago&nbsp;22,&nbsp;2026`). The entry heading itself keeps the `YYYY-MM-DD` form, so the link target is the ISO date: `[Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
-- **Host** ← folder name, linked to `hosts/hostname/` or `cloud/hostname/`, the same link text as the inventory tables, except that `la-esperanza` and `salon-corona` take non-breaking hyphens (U+2011) in the link text, never in the URL (`[la‑esperanza](hosts/la-esperanza/)`). The other hosts keep the regular hyphen: `dux-de-venecia` is too long to hold on one line.
+- **Host** ← folder name, linked to `hosts/hostname/` or `instances/hostname/`, the same link text as the inventory tables, except that `la-esperanza` and `salon-corona` take non-breaking hyphens (U+2011) in the link text, never in the URL (`[la‑esperanza](hosts/la-esperanza/)`). The other hosts keep the regular hyphen: `dux-de-venecia` is too long to hold on one line.
 - **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering. Keep the prose conventions of the entry itself, backticks for technical terms and italics for *hipermegaRHED*.
 
 Rows carry no trailing period. Rows sort by the entry date, newest first, regardless of how the date reads once formatted; two entries on the same host and date sort by the order they appear on the host page. When an entry is added, edited or removed, update this table in the same edit.
@@ -222,24 +242,24 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
   - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet personal», «de la tailnet», «a la tailnet», never «el tailnet».
 - **Dashes**: use a regular hyphen (`-`); never em dashes (`—`) or en dashes (`–`).
 - **Lines**: let prose flow, one line per paragraph; don't hard-wrap by hand.
-- **Heading hierarchy**: host and cloud pages go `# hostname` then `## section`. Root `README.md` goes `## category` for its sections, with one exception: the `### Mapa` subsection under `## Redes`. Other `### name` subsections appear only inside host and cloud pages (`## Bitácora` entries). A `## Bitácora` entry long enough to need parts breaks into `#### name` subsections; bold text is never used as a heading.
+- **Heading hierarchy**: host and instance pages go `# hostname` then `## section`. Root `README.md` goes `## category` for its sections, with one exception: the `### Mapa` subsection under `## Redes`. Other `### name` subsections appear only inside host and instance pages (`## Bitácora` entries). A `## Bitácora` entry long enough to need parts breaks into `#### name` subsections; bold text is never used as a heading.
 - **No frontmatter**: files start straight with the content.
 - **Banner**: the four top-level docs open with an ASCII-art title (figlet) instead of an `#` heading, each in its own font: `larry3d` for `README.md`, `doom` for `MAINTENANCE.md`, `small` for `TODO.md`, `terminus` for `AGENTS.md`. Host pages use a plain `# hostname`.
 - **Backticks** for technical terms: network zones (`LAN`, `DMZ`, `IOT`, `MEDIA`, `SBC`), CIDR segments and IPs, hostnames (unless linked, see **Hostnames**), file paths, inline commands, and GUI app names and menu navigation paths (`App Center`, `Control Panel → System → System Status`). Exception: IPs and segments stay bare in tables and in a host page's identity bullets, as the templates show (`` `LAN` 192.168.1.2 ``).
 - **Italics** (`*…*`): only for proper names, never for general emphasis. Two cases: (a) *hipermegaRHED*, the proper name of the `RHED` overlay network - used in narrative prose (Bitácora, and the Servicios/Pendientes items tied to it); in structured fields use the backticked zone code `` `RHED` `` instead (`Redes` bullets and `Mantenimiento` tasks), the two being synonyms. (b) The codename of a planned experiment or project, e.g. `*Museo de SBCs*`, `*Disco duro hipermegaRHED*`; when the codename embeds the network name the whole phrase stays italic.
 - **Links**: use the bare filename or path as link text, without backticks (`[README.md](README.md)`). Internal references by anchor; external links to official documentation or repositories under `## Referencias`. A page may still link its own hosted sites or services inline in `## Servicios`.
 - **Hostnames**: a link or backticks, depending on where the name appears:
-  - On a host or cloud page, another host is linked to its folder (`[savoy](../savoy/)`, or `[balalaika](../../cloud/balalaika/)` across `hosts/` and `cloud/`) in every section, `## Bitácora` included. Every mention is linked, even when a paragraph repeats the name.
+  - On a host or instance page, another host is linked to its folder (`[savoy](../savoy/)`, or `[balalaika](../../instances/balalaika/)` across `hosts/` and `instances/`) in every section, `## Bitácora` included. Every mention is linked, even when a paragraph repeats the name.
   - The page's own host takes backticks, and so does a host without a page, such as a retired one: when a host's folder is removed, its links turn into backticks.
   - In [README.md](README.md), [MAINTENANCE.md](MAINTENANCE.md) and [TODO.md](TODO.md) hostnames take backticks, with three exceptions that are linked: the `Hostname` and `Host` columns of the tables, the hosts named in the summary of `## Redes` as the ones in front of each subnet, and the host list that opens each group in [MAINTENANCE.md](MAINTENANCE.md).
   - A hostname used as a literal value (in a command, path, URL, domain name or command output, or as a name being resolved) always takes backticks.
   - In headings the hostname is plain text.
 - **Sub-bullets** nest 2 spaces.
-- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Medio` cells of [Redes](#redes), the `OS` and `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `OS` cells of [Servicios Cloud](#servicios-cloud), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally. The non-breaking hyphen character (U+2011), typed directly, keeps a hostname on one line in two places only: `cuatro‑veinte` in the devices table, and `la-esperanza` and `salon-corona` in the `Host` column of [Bitácora](#bitácora). It looks like a regular hyphen but a search for the hostname won't match it, so don't use it anywhere else.
+- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Medio` cells of [Redes](#redes), the `OS` and `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Recursos`, `OS` and `Redes` cells of [Instancias](#instancias), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally. The non-breaking hyphen character (U+2011), typed directly, keeps a hostname on one line in two places only: `cuatro‑veinte` in the devices table, and `la-esperanza` and `salon-corona` in the `Host` column of [Bitácora](#bitácora). It looks like a regular hyphen but a search for the hostname won't match it, so don't use it anywhere else.
 - **Lists** with `-`; checkboxes `- [ ]` for maintenance and pending tasks.
 - **Trailing periods** in a list go by the kind of line, never by its section or how deeply it is nested:
   - A task (a checkbox line, `- [ ]`) is a short title with no period, wherever it sits: `## Mantenimiento`, `## Pendientes`, [MAINTENANCE.md](MAINTENANCE.md) or [TODO.md](TODO.md). The title names a single action, and a command or GUI path it names is part of it (`` - [ ] Revisar uso de disco: `df -h` ``). The how, the why and the expected result go in a plain sub-bullet beneath it.
-  - A plain bullet that is a sentence ends with a period: the items of `## Servicios`, the notes beneath a task, the bullets and numbered steps of a Bitácora entry. A `name: description` line counts as a sentence when the part after the colon says what the thing is or does: the entries of `## Archivos de configuración y scripts`, the described links of `## Referencias`, the file list in [README.md](README.md). A sentence keeps its period even when a list hangs from it (`Hospeda sitios web.` on [cloud/balalaika/README.md](cloud/balalaika/README.md)).
+  - A plain bullet that is a sentence ends with a period: the items of `## Servicios`, the notes beneath a task, the bullets and numbered steps of a Bitácora entry. A `name: description` line counts as a sentence when the part after the colon says what the thing is or does: the entries of `## Archivos de configuración y scripts`, the described links of `## Referencias`, the file list in [README.md](README.md). A sentence keeps its period even when a list hangs from it (`Hospeda sitios web.` on [instances/balalaika/README.md](instances/balalaika/README.md)).
   - A plain bullet that is a fragment, a name, link, value or attribute, takes no period, even with a short qualifier (`` `22 Unknown_Attribute` en el WD ``): the identity bullets and their sub-bullets, a bare link in `## Referencias`, a `label: value` pair (`Sitio de experimentos: [rabade.dev](https://rabade.dev)`). A line that only introduces the list below it and doesn't stand on its own ends with a colon instead (`` En el NVMe, por `Raw Value`: ``).
 - **Fenced code blocks** for multi-line commands, scripts or configuration; inline backticks for a single command. Warn when an opening fence has no language tag (`bash` for shell, `yaml`, `markdown`, ...); the only blocks that stay language-less are the figlet banners of the four top-level docs and the imported ASCII network diagram in `README.md`.
 - **Tone**: concise and technical; no filler. OS versions and hardware models always specific and linked.
@@ -249,7 +269,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
 English, like everything outside the documentation prose. A commit reads:
 
 - **Subject**: one line in the imperative mood, capitalized, no trailing period, kept short (around 50-70 characters). It names the change as a whole (`Add per-section summaries to README and document the convention`).
-- **Body**: separated from the subject by a blank line, present whenever the change needs explaining. Unlike the documentation prose, commit bodies **are** hard-wrapped by hand, at around 72 columns. Open with a sentence on the what and why, then continue as prose paragraphs or a `-` bullet list. When several files or areas change, lead each bullet with the one it touches (`README.md:`, `AGENTS.md:`, `cloud/balalaika/README.md:`). Backtick technical terms as in the docs (`### Mapa`, `IOT`, `git -C ~ pull`).
+- **Body**: separated from the subject by a blank line, present whenever the change needs explaining. Unlike the documentation prose, commit bodies **are** hard-wrapped by hand, at around 72 columns. Open with a sentence on the what and why, then continue as prose paragraphs or a `-` bullet list. When several files or areas change, lead each bullet with the one it touches (`README.md:`, `AGENTS.md:`, `instances/balalaika/README.md:`). Backtick technical terms as in the docs (`### Mapa`, `IOT`, `git -C ~ pull`).
 - **No trailers**: the message ends with the body. Never credit an assistant (no `Co-Authored-By:` line) and never link back to an assistant session (no `Claude-Session:` line or similar).
 - **Nothing staged ahead of time**: I decide what goes in and when. Changes stay in the working tree, without `git add`, until the commit is approved.
 - **Every commit confirmed on its own**: before committing, propose the message and the changes that go in (and what stays out), then wait for an explicit yes to that exact version. A reply with an adjustment is not approval: apply it and ask again. Approving one commit doesn't cover the next, and rewording a commit message needs the same confirmation.
@@ -272,7 +292,7 @@ Before proposing a commit, check what it touches:
 
 ## Remote hosts
 
-Whenever a task involves a remote machine (a host or cloud host reached over SSH, a web UI, an API, or any other channel), confirm with me before making any change there: state the exact commands or actions and the host they target, then wait for my explicit go-ahead. Read-only inspection (checking status, reading config files and logs) needs no confirmation. An approval covers only the changes it names: anything new, or a retry after a failure, needs its own confirmation.
+Whenever a task involves a remote machine (a host or instance reached over SSH, a web UI, an API, or any other channel), confirm with me before making any change there: state the exact commands or actions and the host they target, then wait for my explicit go-ahead. Read-only inspection (checking status, reading config files and logs) needs no confirmation. An approval covers only the changes it names: anything new, or a retry after a failure, needs its own confirmation.
 
 ### Maintenance passes
 
@@ -286,7 +306,7 @@ When I ask for maintenance on a host, run its checklist with me step by step:
 
 This repository is public on GitHub. Before writing anything into it, and again before every commit, check that the change exposes nothing private or that could weaken the security of the infrastructure. When in doubt, leave it out and ask me.
 
-- **Never**: secrets of any kind (passwords, API keys, tokens, auth keys, private keys, Wi-Fi passphrases, recovery codes), even in an example or a command; public IPs of the home connection; the tailnet name (`*.ts.net`), device tailnet IPs and node keys; MAC addresses and serial numbers; account emails and usernames on external services; personal data of other people.
+- **Never**: secrets of any kind (passwords, API keys, tokens, auth keys, private keys, Wi-Fi passphrases, recovery codes), even in an example or a command; public IPs of the home connection (a rented instance's `WAN` IP is fine); the tailnet name (`*.ts.net`), device tailnet IPs and node keys; MAC addresses and serial numbers; account emails and usernames on external services; personal data of other people.
 - **Use placeholders** when a command or config needs one of the above (`<tailnet>.ts.net`, `<token>`), and point at the on-host path where the real value lives instead of copying it.
 - **Already accepted**: private LAN addresses and segments (`192.168.x.y`), hostnames, the local domain `homelab`, hardware models and OS versions. These are the inventory this repository exists for.
 - **Config files pulled from a host** are read in full and scrubbed before they are added: strip or replace every value covered above.

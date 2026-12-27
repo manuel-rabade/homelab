@@ -1,10 +1,16 @@
 # balalaika
 
 - Propósito: Servidor público
-- Proveedor: [Google Cloud](https://cloud.google.com)
-- Instancia: `e2-micro`
+- Hipervisor: [Google Cloud](https://cloud.google.com)
+- Tipo: VM (`e2-micro`)
+- Recursos:
+  - 2 vCPU (compartidos)
+  - 1 GB RAM
+  - 30 GB en `/` (HDD, `pd-standard`)
 - OS: [Debian](https://www.debian.org) 12 (bookworm)
-- IP: 34.67.134.108
+- Redes:
+  - `WAN` 34.67.134.108
+  - `VPN` tailnet
 
 ## Servicios
 
@@ -71,31 +77,16 @@ Antes del alta se cambió la política en la consola de Tailscale (`Access contr
 
 ```jsonc
 {
-	"tagOwners": {
-		"tag:public": ["autogroup:admin"],
-	},
-
-	"grants": [
-		{
-			"src": ["autogroup:member"],
-			"dst": ["*"],
-			"ip":  ["*"],
-		},
-	],
-
-	"hosts": {
-		"el-respiro": "<ip-tailnet>",
-	},
-
-	"tests": [
-		{
-			"src":  "tag:public",
-			"deny": [
-				"el-respiro:445", "192.168.1.4:8123",
-				"192.168.2.1:53", "192.168.5.1:8006", "192.168.6.1:22", "192.168.7.1:8006",
-			],
-		},
-	],
+	"tagOwners": {"tag:public": ["autogroup:admin"]},
+	"grants": [{"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]}],
+	"hosts": {"el-respiro": "<ip-tailnet>"},
+	"tests": [{
+		"src": "tag:public",
+		"deny": [
+			"el-respiro:445", "192.168.1.4:8123", "192.168.2.1:53",
+			"192.168.5.1:8006", "192.168.6.1:22", "192.168.7.1:8006",
+		],
+	}],
 }
 ```
 

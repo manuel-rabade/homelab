@@ -8,7 +8,7 @@
     \/_/\/_/\/___/  \/_/\/_/\/_/\/____/\/____/\/__/\/_/ \/___/
 ```
 
-Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [dispositivos](#dispositivos-iot-y-multimedia) y [servicios cloud](#servicios-cloud), más la [bitácora](#bitácora) del trabajo hecho en cada host.
+Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [instancias](#instancias) y [dispositivos](#dispositivos-iot-y-multimedia), más la [bitácora](#bitácora) del trabajo hecho en cada host.
 
 - [MAINTENANCE.md](MAINTENANCE.md): tareas de mantenimiento comunes a varios hosts.
 - [TODO.md](TODO.md): pendientes de mejora del homelab.
@@ -78,6 +78,14 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 | [la-faena](hosts/la-faena/)             | Hipervisor DMZ | [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc) | [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)&nbsp;9.3 (trixie) | `DMZ`&nbsp;192.168.2.3<br>`VPS`&nbsp;192.168.7.1 |
 | [dux-de-venecia](hosts/dux-de-venecia/) | SBC vintage | [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original) | [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `SBC`&nbsp;192.168.6.2 |
 
+## Instancias
+
+Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. Por ahora solo está `balalaika`, servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa.
+
+| Hostname | Propósito | Hipervisor | Tipo | Recursos | OS | Redes |
+| -------- | --------- | ---------- | ---- | -------- | -- | ----- |
+| [balalaika](instances/balalaika/) | Servidor público | [Google Cloud](https://cloud.google.com) | VM | 2&nbsp;vCPU<br>1&nbsp;GB&nbsp;RAM<br>30&nbsp;GB&nbsp;en&nbsp;`/` | [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
+
 ## Dispositivos IoT y Multimedia
 
 Dispositivos de propósito específico, a diferencia de las computadoras de propósito general, repartidos entre las redes `IOT` y `MEDIA`. En `IOT` predominan enchufes inteligentes (Wemo, Kasa, Wyze), iluminación (Magic Home, Wiz), nodos LoRa para TinyGS y Meshtastic y una estación EcoFlow que respalda el homelab como UPS; en `MEDIA` están las bocinas, pantallas y el reproductor de Google.
@@ -102,21 +110,13 @@ Dispositivos de propósito específico, a diferencia de las computadoras de prop
 | Wiz DIM/5W G25 Amber             | Foco atenuable                  | `IOT`   | | |
 | Wyze Smart Plug                  | Switch para lámpara             | `IOT`   | | |
 
-## Servicios Cloud
-
-VMs rentadas fuera de la red casera para lo que necesita exponerse a internet, cada una con su página en [cloud/](cloud/) como fuente de verdad. Por ahora solo está `balalaika`, servidor público que se administra por la `VPN` y no alcanza nada de la casa.
-
-| Hostname                      | Propósito        | Proveedor | Instancia | OS | IP |
-| ----------------------------- | ---------------- | --------- | --------- | -- | -- |
-| [balalaika](cloud/balalaika/) | Servidor público | [Google Cloud](https://cloud.google.com) | `e2-micro` | [Debian](https://www.debian.org)&nbsp;12 (bookworm) | 34.67.134.108 |
-
 ## Bitácora
 
 Vista agregada del trabajo registrado en cada host, de lo más reciente a lo más viejo.
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
-| [Dic&nbsp;26,&nbsp;2026](cloud/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](cloud/balalaika/) | Entró a la tailnet personal con `tag:public`, y la política de acceso solo deja abrir conexiones a los equipos de los usuarios, así que no alcanza nada de la casa. El puerto 22 se cerró a internet, por lo que SSH y git quedan por la tailnet |
+| [Dic&nbsp;26,&nbsp;2026](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, y la política de acceso solo deja abrir conexiones a los equipos de los usuarios, así que no alcanza nada de la casa. El puerto 22 se cerró a internet, por lo que SSH y git quedan por la tailnet |
 | [Dic&nbsp;26,&nbsp;2026](hosts/el-respiro/README.md#2026-12-26-interfaz-web-solo-por-https) | [el-respiro](hosts/el-respiro/) | La interfaz de QTS solo funciona por HTTPS: el `8080` redirige al `443`. `backup-usb` llama a Home Assistant por HTTPS y valida su certificado |
 | [Dic&nbsp;26,&nbsp;2026](hosts/barba-azul/README.md#2026-12-26-interfaz-web-solo-por-https) | [barba-azul](hosts/barba-azul/) | Home Assistant solo funciona por HTTPS, con un certificado autofirmado que vence el 2029-03-30 |
 | [Dic&nbsp;25,&nbsp;2026](hosts/salon-corona/README.md#2026-12-25-rutas-wi-fi-ssh-https-zona-dmz-y-nodos-lora) | [salon‑corona](hosts/salon-corona/) | Rutas a `VMS` y `VPS`, seguridad del Wi-Fi normalizada, canales fijos (11 en 2.4 GHz y 161 en 5 GHz), SSH solo con llave pública y LuCI solo por HTTPS. La zona `guest` pasó a `dmz` y `savoy` solo volvió a conectarse al reiniciar la radio de 5 GHz; la estación TinyGS y el nodo Meshtastic pasaron a `la-pasita` y `cuatro-veinte`, y `Allow-TinyGS-Savoy` deja a `savoy` llegar al puerto 80 de `la-pasita` |
@@ -126,7 +126,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | [Dic&nbsp;25,&nbsp;2026](hosts/savoy/README.md#2026-12-25-endurecimiento-de-ssh-phpsysinfo-y-proxies) | [savoy](hosts/savoy/) | SSH solo acepta llave pública y nunca `root`, y se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7. NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, y se copió el proxy de TinyGS de `dux-de-venecia` para migrarlo |
 | [Dic&nbsp;25,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-25-endurecimiento-de-ssh-limpieza-y-phpsysinfo-347) | [dux-de-venecia](hosts/dux-de-venecia/) | SSH solo acepta llave pública y nunca `root`, se desinstaló Tailscale y se quitó el proxy de TinyGS. phpSysInfo pasó a 3.4.7 con la configuración unificada con `savoy` |
 | [Dic&nbsp;20,&nbsp;2026](hosts/el-respiro/README.md#2026-12-20-cliente-de-torrents-qbittorrent) | [el-respiro](hosts/el-respiro/) | qBittorrent corre en un contenedor con la imagen oficial, con la interfaz web en el `8090` porque QTS ocupa el `8080`. Descarga en el SSD y deja lo terminado en `media/Descargas`; el tráfico por ProtonVPN queda pendiente |
-| [Dic&nbsp;19,&nbsp;2026](cloud/balalaika/README.md#2026-12-19-mantenimiento-y-ajustes-de-seguridad) | [balalaika](cloud/balalaika/) | Primer mantenimiento completo: el reinicio pasó del kernel 6.1.0-50, que corría desde julio, al 6.1.0-59, y se purgaron 39 kernels viejos. La IP dejó de mostrar la página por omisión de NGINX y ahora sirve `rabade.com`, se apagó LLMNR y oPodSync dejó de mostrar sus errores a los visitantes |
+| [Dic&nbsp;19,&nbsp;2026](instances/balalaika/README.md#2026-12-19-mantenimiento-y-ajustes-de-seguridad) | [balalaika](instances/balalaika/) | Primer mantenimiento completo: el reinicio pasó del kernel 6.1.0-50, que corría desde julio, al 6.1.0-59, y se purgaron 39 kernels viejos. La IP dejó de mostrar la página por omisión de NGINX y ahora sirve `rabade.com`, se apagó LLMNR y oPodSync dejó de mostrar sus errores a los visitantes |
 | [Dic&nbsp;19,&nbsp;2026](hosts/barba-azul/README.md#2026-12-19-mantenimiento-y-actualización-a-202612) | [barba-azul](hosts/barba-azul/) | Home Assistant pasó de 2026.7.1 a 2026.12.3 y el OS a 18.5, lo que resolvió la vulnerabilidad de `orjson` por la que Nabu Casa había cortado el acceso remoto. HACS se migró a `Marketplace` y se activó la autenticación de dos factores |
 | [Dic&nbsp;19,&nbsp;2026](hosts/dux-de-venecia/README.md#2026-12-19-mantenimiento-y-dns-solo-local) | [dux-de-venecia](hosts/dux-de-venecia/) | Primer mantenimiento completo, con 100 paquetes actualizados. El DNS quedó solo por `salon-corona`, con Tailscale corriendo con `--accept-dns=false` para no reemplazarlo |
 | [Dic&nbsp;19,&nbsp;2026](hosts/el-respiro/README.md#2026-12-19-tailscale-y-mantenimiento-a-fondo) | [el-respiro](hosts/el-respiro/) | Tailscale conecta la NAS a la tailnet personal (`VPN`) y QTS pasó a 5.2.11. Se reparó el `Security Checkup`, que no corría desde junio por una autorización caducada, y la carpeta `backups` se sumó a la copia al disco externo |

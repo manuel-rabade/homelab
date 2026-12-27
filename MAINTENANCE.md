@@ -11,7 +11,7 @@ Tareas de mantenimiento comunes a varios hosts. Las tareas propias de cada host 
 
 ## Linux
 
-Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/) y [balalaika](cloud/balalaika/). Las excepciones se anotan en la página de cada host.
+Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/) y [balalaika](instances/balalaika/). Las excepciones se anotan en la página de cada host.
 
 - [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
 - [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
