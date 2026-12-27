@@ -31,7 +31,7 @@ Keep the summary in sync with the data it describes: whenever the table or the h
 Authored directly in [README.md](README.md). Defines the network zones.
 
 - The section summary (see [Resúmenes de sección](#resúmenes-de-sección)), which for this section also names the personal tailnet, `VPN`. It only names it: what the tailnet reaches through a host (subnet routes, split DNS) is documented on that host's page. An external zone, one run by someone else that a host joins as a client, like the [RHED](https://rhed.xyz) tailnet (`RHED`), stays out of the summary and the table, and is documented on that host's page.
-- A table `Zona | Segmento | Propósito | Medio | Políticas`, one row per zone, the personal tailnet `VPN` included. `Medio` holds one medium per line, stacked with `<br>` (`Wi-Fi 2.4/5 GHz<br>Ethernet`). `Políticas` holds one policy per line, stacked with `<br>`, each capitalized and without a trailing period (`Dispositivos aislados<br>Acceso a internet limitado`).
+- A table `Zona | Segmento | Propósito | Medio | Políticas`, one row per zone, the personal tailnet `VPN` included. `Medio` holds one medium per line, stacked with `<br>`, the spaces inside a Wi-Fi value written as `&nbsp;` (`Wi-Fi&nbsp;2.4/5&nbsp;GHz<br>Ethernet`). `Políticas` holds one policy per line, stacked with `<br>`, each capitalized and without a trailing period (`Dispositivos aislados<br>Acceso a internet limitado`).
 - A `### Mapa` subsection holding an ASCII diagram of how the zones connect (only the hosts that route between networks, not every host). It comes from outside this repo: maintained in [textik.com](https://textik.com) and imported as-is, so never edit or regenerate it. Its lines stay within 93 columns, the widest a code block renders on the GitHub repo page without a horizontal scrollbar: check the widest line whenever the diagram changes and warn when it goes over, rather than fixing it here.
 
 Keep zone codes in backticks. Update the table when a zone is added or removed.
@@ -43,7 +43,7 @@ The inventory table in [README.md](README.md) is **derived** from the host pages
 - **Hostname** ← folder name, linked to `hosts/hostname/`.
 - **Propósito** ← `Propósito:` bullet.
 - **Hardware** ← `Hardware:` bullet verbatim, link included, sub-bullets dropped.
-- **OS** ← `OS:` bullet verbatim, link included, sub-bullets dropped.
+- **OS** ← `OS:` bullet verbatim, link included, sub-bullets dropped, the space between the name and its version written as `&nbsp;` (`[Armbian](https://armbian.com)&nbsp;26 (trixie)`).
 - **Redes** ← `Redes:` sub-bullets joined with `<br>`, the space inside each pair written as `&nbsp;` so a zone never gets split from its address (`` `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet ``). An external zone (`RHED`) is left out, as in [Redes](#redes): it stays only on the host page.
 
 Strip the trailing period from every cell. `Redes` is plural because a host can sit on several networks. When you add or retire a host, update this table.
@@ -137,7 +137,7 @@ The `## Servicios Cloud` table in [README.md](README.md) is **derived** from the
 - **Propósito** ← `Propósito:` bullet.
 - **Proveedor** ← `Proveedor:` bullet verbatim, link included.
 - **Instancia** ← `Instancia:` bullet verbatim.
-- **OS** ← `OS:` bullet verbatim, link included.
+- **OS** ← `OS:` bullet verbatim, link included, with the same `&nbsp;` before the version as in [Computadoras y Equipos](#computadoras-y-equipos).
 - **IP** ← `IP:` bullet.
 
 Strip the trailing period from every cell. When you add or retire a cloud host, update this table.
@@ -191,7 +191,7 @@ Resumen del trabajo realizado.
 The `## Bitácora` table in [README.md](README.md) is a **derived** view of the `## Bitácora` entries of every host and cloud page: one row per entry, all hosts merged into a single timeline, newest first. It sits at the bottom of [README.md](README.md), after [Servicios Cloud](#servicios-cloud), because it grows without bound and the inventory is what the page is for. Columns `Fecha | Host | Descripción`:
 
 - **Fecha** ← the date of the entry heading, written `Mmm D, YYYY` with the Spanish month abbreviated (`Ene`, `Feb`, `Mar`, `Abr`, `May`, `Jun`, `Jul`, `Ago`, `Sep`, `Oct`, `Nov`, `Dic`) and the day without a leading zero, both spaces written as `&nbsp;` so the date never wraps (`Ago&nbsp;22,&nbsp;2026`). The entry heading itself keeps the `YYYY-MM-DD` form, so the link target is the ISO date: `[Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
-- **Host** ← folder name, linked to `hosts/hostname/` or `cloud/hostname/`, the same link text as the inventory tables.
+- **Host** ← folder name, linked to `hosts/hostname/` or `cloud/hostname/`, the same link text as the inventory tables, except that `la-esperanza` and `salon-corona` take non-breaking hyphens (U+2011) in the link text, never in the URL (`[la‑esperanza](hosts/la-esperanza/)`). The other hosts keep the regular hyphen: `dux-de-venecia` is too long to hold on one line.
 - **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering. Keep the prose conventions of the entry itself, backticks for technical terms and italics for *hipermegaRHED*.
 
 Rows carry no trailing period. Rows sort by the entry date, newest first, regardless of how the date reads once formatted; two entries on the same host and date sort by the order they appear on the host page. When an entry is added, edited or removed, update this table in the same edit.
@@ -235,7 +235,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
   - A hostname used as a literal value (in a command, path, URL, domain name or command output, or as a name being resolved) always takes backticks.
   - In headings the hostname is plain text.
 - **Sub-bullets** nest 2 spaces.
-- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally. A hostname that would wrap at its hyphen in a table cell takes the non-breaking hyphen character (U+2011) typed directly inside the backticks (`cuatro‑veinte`). It looks like a regular hyphen but a search for the hostname won't match it, so use it only there.
+- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Medio` cells of [Redes](#redes), the `OS` and `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `OS` cells of [Servicios Cloud](#servicios-cloud), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally. The non-breaking hyphen character (U+2011), typed directly, keeps a hostname on one line in two places only: `cuatro‑veinte` in the devices table, and `la-esperanza` and `salon-corona` in the `Host` column of [Bitácora](#bitácora). It looks like a regular hyphen but a search for the hostname won't match it, so don't use it anywhere else.
 - **Lists** with `-`; checkboxes `- [ ]` for maintenance and pending tasks.
 - **Trailing periods** in a list go by the kind of line, never by its section or how deeply it is nested:
   - A task (a checkbox line, `- [ ]`) is a short title with no period, wherever it sits: `## Mantenimiento`, `## Pendientes`, [MAINTENANCE.md](MAINTENANCE.md) or [TODO.md](TODO.md). The title names a single action, and a command or GUI path it names is part of it (`` - [ ] Revisar uso de disco: `df -h` ``). The how, the why and the expected result go in a plain sub-bullet beneath it.
