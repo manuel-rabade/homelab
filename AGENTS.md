@@ -142,6 +142,8 @@ The `## Servicios Cloud` table in [README.md](README.md) is **derived** from the
 
 Strip the trailing period from every cell. When you add or retire a cloud host, update this table.
 
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here (rented VMs for what has to be exposed to the internet), points at [cloud/](cloud/) as the source of truth, and names each cloud host with its role and how it relates to the home network (administered over the `VPN`, reaching nothing at home). What each host runs, its provider, instance and OS stay out of the summary, since they live on the host page and in the table.
+
 ### Cloud host page
 
 Each cloud host has a folder `cloud/hostname/` whose `README.md` is its source of truth. It follows the same section order and rules as a [host page](#host-page), and its `## Mantenimiento` links the shared tasks in [MAINTENANCE.md](MAINTENANCE.md) the same way. Only the identity bullets differ: `Proveedor`, `Instancia` and a plain `IP:` bullet replace the physical `Hardware` and the zone-based `Redes`.

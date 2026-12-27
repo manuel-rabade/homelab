@@ -16,7 +16,7 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` aislada para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). Encima corre `VPN`, la tailnet personal en [Tailscale](https://tailscale.com).
+Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` aislada para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). `VPN` es la tailnet personal en [Tailscale](https://tailscale.com).
 
 | Zona    | Segmento       | Propósito                     | Medio                     | Políticas         |
 |---------|----------------|-------------------------------|---------------------------|-------------------|
@@ -104,7 +104,7 @@ Dispositivos de propósito específico, a diferencia de las computadoras de prop
 
 ## Servicios Cloud
 
-VMs rentadas fuera de la red casera para servicios que necesitan exponerse a internet. Por ahora solo `balalaika`, una `e2-micro` con Debian en Google Cloud que hospeda mis sitios web (rabade.net, rabade.dev, entre otros), un servidor oPodSync para sincronizar mi historial de podcasts escuchados en AntennaPod y depósitos Git personales. Está en la tailnet `VPN` solo para administrarla: SSH y git entran por ahí, y desde ella no alcanza nada de la casa.
+VMs rentadas fuera de la red casera para lo que necesita exponerse a internet, cada una con su página en [cloud/](cloud/) como fuente de verdad. Por ahora solo está `balalaika`, servidor público que se administra por la `VPN` y no alcanza nada de la casa.
 
 | Hostname                      | Propósito        | Proveedor | Instancia | OS | IP |
 | ----------------------------- | ---------------- | --------- | --------- | -- | -- |
