@@ -92,7 +92,7 @@
   - [ ] Verificar Tailscale desde una computadora de la tailnet: `tailscale ping el-respiro`
     - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de QuFirewall.
   - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
-    - Es una línea agregada a mano en un archivo que QTS administra y puede reescribir; para reponerla, ver la [Bitácora del 2026-08-16](#programación-periódica).
+    - Es una línea agregada a mano en un archivo que QTS administra y puede reescribir; para reponerla, ver la [Bitácora del 2026-08-16](#2026-08-16-respaldo-automático-al-disco-externo).
 - [ ] Revisar de nuevo las alertas en la campana de la barra superior
   - El reinicio y las actualizaciones generan alertas nuevas que la primera revisión no alcanzó a ver.
 
@@ -119,7 +119,7 @@
 - Se activó `Force redirect HTTP connection to HTTPS` en `Control Panel → System → General Settings → System Administration`, así que el `8080` solo redirige al `443`, con el certificado autofirmado que trae QTS.
 - [backup-usb](backup-usb) ahora llama a Home Assistant por HTTPS y valida el certificado de [barba-azul](../barba-azul/) con `~/.ha-cert.pem`.
 
-### 2026-12-20 cliente de torrents qBittorrent
+### 2026-12-20 Cliente de torrents qBittorrent
 
 Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentofficial/qbittorrent-nox`. El contenedor se creó por SSH con `docker run`, en lugar del formulario de `Container Station`, para poder fijar `--stop-timeout` y tener el comando exacto para recrearlo. `docker` no está en el `PATH` de SSH:
 
@@ -144,8 +144,6 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 - Las descargas en curso se escriben en `incomplete`, en el SSD, para no llenar el RAID de escrituras dispersas, y qBittorrent las mueve a `/share/media/Descargas` al terminar. Jellyfin monta todo `/share/media`, pero su única biblioteca es `Películas`, así que lo que llega a `Descargas` no aparece hasta acomodarlo ahí.
 - No se publica el puerto de entrada de los peers, y en qBittorrent se desactivó UPnP / NAT-PMP para que no le pida uno a [salon-corona](../salon-corona/): el puerto de entrada llegará con ProtonVPN. Los límites globales quedaron en 20 MB/s de bajada y 10 MB/s de subida, de un enlace de 700 Mbps simétrico.
 
-#### Respaldos
-
 `Backup SSD` respalda todo `containers`, así que `incomplete` se excluyó en `Rules`: son archivos a medias que cambian todo el tiempo y se pueden volver a bajar. `Descargas` sí entra en `Backup RAID`, y como ese trabajo borra en el destino lo que ya no está en el origen, mover algo de `Descargas` a `Películas` no deja duplicados en el disco externo.
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
@@ -162,47 +160,20 @@ De paso se hizo un mantenimiento a fondo:
 
 ### 2026-08-16 Respaldo automático al disco externo
 
-El disco externo está alimentado por un enchufe inteligente y permanece apagado entre respaldos. Quien copia los datos es HBS, con sus propios trabajos y su propia programación; [backup-usb](backup-usb) solo se encarga de la corriente y de mirar: prende el enchufe, espera el montaje, sigue en el registro de eventos cuándo arranca y cuándo termina cada trabajo, reporta lo que vio y, si todo salió bien, desmonta y apaga el disco. El proceso completo es:
+El disco externo está alimentado por un enchufe inteligente y permanece apagado entre respaldos. Quien copia los datos es HBS, con sus propios trabajos y su propia programación, los jueves a las 2:05; [backup-usb](backup-usb) arranca por cron a las 2:00 y solo se encarga de la corriente y de mirar: prende el enchufe por la API de Home Assistant, espera el montaje, sigue en el registro de eventos cuándo arranca y cuándo termina cada trabajo y, si todos salieron bien, desmonta y apaga el disco. Cada paso se reporta por `Notification Center` y queda en `~/backup-usb.log`.
 
-1. Cron ejecuta `backup-usb` los jueves a las 2:00.
-2. El script lee el token de Home Assistant, rota la bitácora de la corrida anterior y marca la hora de corte.
-3. Llama al servicio `switch.turn_on` de la API de Home Assistant sobre el enchufe del disco.
-4. Espera hasta 5 minutos a que el disco monte. Si no monta, avisa y sigue de todos modos.
-5. A las 2:05 HBS arranca `Backup SSD` y `Backup RAID` por su propia programación.
-6. El script lee el registro de eventos cada minuto y anota cada arranque y cada final conforme aparecen, con un límite de 4 horas para el lote completo.
-7. Reporta tres cuentas: cuántos trabajos arrancaron, cuántos terminaron bien y cuántos terminaron con errores.
-8. Si todos terminaron bien desmonta el disco y llama a `switch.turn_off`. Cualquier otro desenlace lo deja montado y encendido para revisarlo a mano.
+El script no lanza los trabajos: la API de HBS exige el SID de un login de admin, así que un script desatendido tendría que guardar esa contraseña.
 
-Las llamadas a Home Assistant van autenticadas con un token de acceso de larga duración que el script lee de `~/.ha-token`. Antes de leerlo verifica que el archivo tenga permisos `600` y cancela si están más abiertos. Cada paso manda una notificación con `notify`, la utilería de `Notification Center`, y todo queda además registrado en `~/backup-usb.log`.
-
-#### ¿Por qué el script no lanza los trabajos?
-
-La API de HBS vive en `/cc3/v1/` y exige un encabezado `X-QNAP-SID` que solo entrega `authLogin.cgi` después de un login real, así que un script desatendido tendría que guardar la contraseña de una cuenta de admin para pedir un SID que además caduca. Me pareció más sencillo programar `backup-usb` unos minutos antes que los trabajos de HBS y vigilar el registro de eventos para saber cuándo apagar el disco.
-
-La otra alternativa sin autenticación es `hbs3-rr3c`, el motor de copia de HBS derivado de rclone: `hbssync origen destino` no pide credenciales y devuelve código de salida en vez de exigir sondeo, pero no usa las definiciones de trabajos ni deja registro en sus informes, que es justo lo que se revisa en el mantenimiento.
-
-#### Programación periódica
-
-La entrada de cron quedó puesta con:
+Cron lo ejecuta con una línea agregada a mano en `/etc/config/crontab`:
 
 ```bash
 echo "0 2 * * 4 /share/homes/manuel/backup-usb" >> /etc/config/crontab
 crontab /etc/config/crontab && /etc/init.d/crond.sh restart
 ```
 
-La entrada está agregada a mano en un archivo que QTS administra y puede reescribir, así que se revisa con `grep backup-usb /etc/config/crontab` en cada mantenimiento. El entorno de cron se prueba con `env -i PATH=/usr/bin:/bin /bin/bash`, más pobre que el real: si el `PATH` y el `USER_HOME` que fija el script bastan ahí, bastan en cron.
+QTS administra ese archivo y puede reescribirlo, así que la línea se revisa en cada mantenimiento.
 
-#### Notas de QTS
-
-Todo esto es sobre la parte de `notify` de `backup-usb`, o sea la función `notify_send` y las variables `NOTIFY_*` que la alimentan. Es lo que costó trabajo averiguar y no se ve leyendo el script:
-
-- `NOTIFY_KEY` pasado por `-M` no es un identificador del mensaje, es una llave que `notify` busca en el catálogo de la app que se pasa en `-A`. Si la encuentra imprime la plantilla de QNAP y tira el texto del script, así que la llave tiene que no existir: `backup-usb` sirve porque las llaves de `A200` son todas numéricas o `Vnnn`.
-- `-A` tiene que ser una app registrada: un ID inventado devuelve código 12 y no manda nada. `-C` no se valida y una categoría inventada devuelve 0, pero el evento sale sin categoría. Se usa `A200` (Hybrid Backup Sync) con `C006` (System).
-- Los avisos no salen por correo solos. Hay que crear una regla en `Notification Center` que empate con el `NOTIFY_PREFIX` en los tres niveles (`info`, `warning` y `error`), porque la regla general de la NAS arranca en `warning` y tira todo el `info`.
-- `notify` siempre termina en 0, aunque el evento no empate con ninguna regla y nunca salga de la NAS. El veredicto está en `/var/log/nc.log` (`1 policies matched` contra `not match any policy`) y el resultado del envío en `/mnt/ext/opt/NotificationCenter/qanalytics/analytic.log`.
-- QTS guarda los registros en dos lugares: `notify` escribe en la base MariaDB de `QuLog Center` (`qulogdb`) y `log_tool` en el SQLite `/mnt/HDA_ROOT/.logs/event.log`. `QuLog Center` muestra los dos, así que buscar en el archivo equivocado hace creer que la herramienta no sirve.
-
-### 2026-04-01 servidor multimedia Jellyfin
+### 2026-04-01 Servidor multimedia Jellyfin
 
 Jellyfin corre en un contenedor creado desde el formulario de `Container Station` con la imagen oficial `jellyfin/jellyfin:latest`, que entonces era la 10.11.7. Corre como root, con la política de reinicio `unless-stopped`, y monta todo `/share/media`, aunque su única biblioteca es `Películas`. El formulario no deja el comando; este es el equivalente, reconstruido con `docker inspect`, para recrearlo:
 

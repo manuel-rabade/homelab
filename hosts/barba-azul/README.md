@@ -84,21 +84,16 @@ chmod 600 /ssl/barba-azul.key
 
 Primer pase de mantenimiento completo, ya con la interfaz en inglés. Home Assistant venía de 2026.7.1 y tenía un aviso en `Repairs` por una vulnerabilidad de `orjson`, por la que Nabu Casa había cortado `Remote access` seis días antes.
 
-#### Actualizaciones
-
 1. EcoFlowCloud quedó en 1.8.1. Una caída de internet cortó la primera descarga y al reintentar HACS bajó la versión más reciente. Desde 1.8.0 el nivel de batería se lee de `soc` en lugar de `cmsBattSoc`; la DELTA 3 siguió reportando bien.
 2. Core pasó de 2026.7.1 a 2026.12.3, que reemplaza `orjson` por `meteorjson` y resolvió el aviso. Con el salto llegaron dos cambios de 2026.11 y 2026.12: HACS se migró solo a `Marketplace`, dentro de `Settings`, y Home Assistant Cloud pasó a llamarse `Home Assistant Link`. `Remote access` volvió a `On` sin intervención.
 3. `Terminal & SSH` pasó a 10.6.0.
 4. OS pasó de 18.1 a 18.5 en dos pasos. El canal estable obliga a pasar por 18.3 (`hassos-upgrade` en `stable.json`), y cada instalación necesitó el `Reboot` manual de la tarjeta de la actualización. El segundo paso terminó el 2026-12-20.
 
-#### Seguridad
-
-- Se activó la autenticación de dos factores con `Authenticator app`.
-- Después del reinicio, el token de [el-respiro](../el-respiro/) respondió `API running.` y `switch.hdd_backup` siguió disponible.
+Se activó la autenticación de dos factores con `Authenticator app`. Después del reinicio, el token de [el-respiro](../el-respiro/) respondió `API running.` y `switch.hdd_backup` siguió disponible.
 
 ### 2026-07-20 Monitoreo de la estación EcoFlow
 
-Para monitorear y controlar la DELTA 3 Classic desde Home Assistant instalé HACS y la integración EcoFlow Cloud.
+Para monitorear y controlar la DELTA 3 Classic desde Home Assistant se instalaron HACS y la integración EcoFlow Cloud.
 
-1. Instalé HACS por medio de la aplicación `Get HACS` del listado oficial de Home Assistant y seguí la configuración básica.
-2. Para la integración EcoFlow Cloud, instalé `hassio-ecoflow-cloud` por medio de HACS y agregué un dispositivo EcoFlow usando el modo `private_api` que por el momento es el único que soporta la DELTA 3.
+1. HACS se instaló con la aplicación `Get HACS` del listado oficial de Home Assistant, con la configuración básica.
+2. `hassio-ecoflow-cloud` se instaló por medio de HACS y se agregó un dispositivo EcoFlow en el modo `private_api`, que por el momento es el único que soporta la DELTA 3.

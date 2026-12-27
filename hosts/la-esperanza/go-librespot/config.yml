@@ -1,7 +1,10 @@
 device_name: "Librespot"
 device_type: speaker
 bitrate: 320
+# The card name instead of its index, so it survives the cards being renumbered
 audio_device: "plughw:realtekrt5616co,0"
+# Software volume (no external_volume): it gives a better low range than the
+# rt5616 DAC, which is inaudible below ~30%
 volume_steps: 100
 initial_volume: 25
 ignore_last_volume: true

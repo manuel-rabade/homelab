@@ -112,7 +112,7 @@ Primer pase completo de [MAINTENANCE.md](../../MAINTENANCE.md#linux). `balalaika
 
 #### Sitio por omisión de NGINX
 
-El sitio `default` de Debian respondía en la IP con `Welcome to nginx!`, y por HTTPS la IP caía en el primer sitio que cargaba NGINX. Al día siguiente se deshabilitó `default` y `rabade.com` quedó como `default_server` en los puertos 80 y 443, así que una visita por IP llega a ese sitio:
+El sitio `default` de Debian respondía en la IP con `Welcome to nginx!`, y por HTTPS la IP caía en el primer sitio que cargaba NGINX. Se deshabilitó `default` y `rabade.com` quedó como `default_server` en los puertos 80 y 443, así que una visita por IP llega a ese sitio:
 
 ```bash
 sudo rm /etc/nginx/sites-enabled/default

@@ -1,10 +1,14 @@
 [Unit]
 Description=go-librespot (Spotify Connect)
+# A user unit cannot wait for a system target, so network-online.target has no
+# effect here: Restart= below covers a start before the network is up
 After=network-online.target sound.target
 Wants=network-online.target
 
 [Service]
 ExecStart=%h/bin/go-librespot
+# The first start at boot can fail before DNS is up (failed fetching apresolve
+# URL); this restarts it after 5 seconds until it connects
 Restart=always
 RestartSec=5
 

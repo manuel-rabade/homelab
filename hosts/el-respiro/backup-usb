@@ -11,16 +11,28 @@
 # event log and reports what it saw. A run where a job ended badly or never
 # came back leaves the disk exactly as it is, mounted and powered on.
 
+# Why the jobs are not launched from here: the HBS API lives under /cc3/v1/ and
+# wants an X-QNAP-SID header that only authLogin.cgi hands out after a real
+# login, so an unattended script would have to store an admin password to ask
+# for a SID that expires anyway. The unauthenticated way around it is
+# hbs3-rr3c, the HBS copy engine derived from rclone: "hbssync source dest"
+# needs no credentials and returns an exit code instead of having to be polled,
+# but it ignores the job definitions and leaves nothing in the HBS reports,
+# which are exactly what the maintenance pass checks.
+
+# Cron runs with a poorer environment than a login shell. Test it with
+# "env -i PATH=/usr/bin:/bin /bin/bash": if the PATH and USER_HOME set here are
+# enough in there, they are enough under cron.
 PATH="/sbin:/usr/sbin:/bin:/usr/bin:/usr/local/sbin:/usr/local/bin"
 USER_HOME="/share/homes/manuel"
 
-HA_HOST="barba-azul"             # Home Assistant host
+HA_HOST="barba-azul"               # Home Assistant host
 HA_PORT="8123"
-HA_SWITCH="switch.hdd_backup"    # Plug the disk hangs off
-HA_TOKEN="$USER_HOME/.ha-token"  # File with the long-lived access token
+HA_SWITCH="switch.hdd_backup"      # Plug the disk hangs off
+HA_TOKEN="$USER_HOME/.ha-token"    # File with the long-lived access token
 HA_CERT="$USER_HOME/.ha-cert.pem"  # Self-signed certificate of Home Assistant
 
-DISK_MOUNT="/share/Backup"       # USB disk mount point, a symlink to the mount
+DISK_MOUNT="/share/Backup"         # USB disk mount point, a symlink to the mount
 
 HBS_JOBS=("Backup SSD" "Backup RAID")  # Job names as the event log spells them
 
@@ -28,9 +40,28 @@ MOUNT_TIMEOUT=300                # Mount detection timeout in seconds (5 min)
 POLL_INTERVAL=60                 # Seconds between event log reads
 MAX_WAIT=14400                   # Budget for the whole batch (4 hours)
 
+# QTS keeps its logs in two places: log_tool works on the SQLite
+# database /mnt/HDA_ROOT/.logs/event.log, while notify writes to the MariaDB
+# database of QuLog Center (qulogdb). QuLog Center shows both, so searching the
+# wrong one makes either tool look broken.
 LOG_TOOL="/sbin/log_tool"        # QTS event log CLI
 LOG_ROWS=200                     # Entries to read per poll, newest first
 
+# What notify does with these values, none of which shows in its help:
+# - NOTIFY_KEY, passed as -M, is not a message id but a key looked up in the
+#   message catalog of the -A app. If it exists, notify prints the QNAP
+#   template and drops the script's text, so the key must not exist:
+#   "backup-usb" works because every key of A200 is numeric or Vnnn.
+# - -A must be a registered app: a made-up id returns 12 and sends nothing.
+#   -C is not validated: a made-up category returns 0, but the event comes out
+#   without a category.
+# - Nothing goes out by email by itself. It takes a rule in Notification Center
+#   matching NOTIFY_PREFIX at all three levels (info, warning and error): the
+#   NAS-wide rule starts at warning and drops every info.
+# - notify always exits 0, even when the event matches no rule and never leaves
+#   the NAS. The verdict is in /var/log/nc.log ("1 policies matched" against
+#   "not match any policy") and the delivery result in
+#   /mnt/ext/opt/NotificationCenter/qanalytics/analytic.log.
 NOTIFY="/usr/local/sbin/notify"  # QTS notifications CLI
 NOTIFY_APP="A200"                # Hybrid Backup Sync
 NOTIFY_CATEGORY="C006"           # System

@@ -71,13 +71,13 @@
 
 ### 2026-12-25 Endurecimiento de SSH, phpSysInfo y proxies
 
-Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
+- Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
-Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
+- Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
 
-NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, así que el sitio de [dux-de-venecia](../dux-de-venecia/) queda publicado en `savoy` y su phpSysInfo en `/dux-de-venecia/phpsysinfo/`.
+- NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, así que el sitio de [dux-de-venecia](../dux-de-venecia/) queda publicado en `savoy` y su phpSysInfo en `/dux-de-venecia/phpsysinfo/`.
 
-Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
+- Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
 
 ### 2026-12-19 Mantenimiento y cambio de cable
 
@@ -112,17 +112,15 @@ De paso:
 
 La *hipermegaRHED* es la red de la Red Hispana de Entusiastas Digitales, una red privada para conectar equipos, servicios y experimentos. Técnicamente, es una red mesh basada en WireGuard que usa los clientes de Tailscale y un servidor Headscale hospedado por el KPR para coordinar los nodos.
 
-Agregar la llave de firma y el depósito de Tailscale:
+Se agregaron la llave de firma y el depósito de Tailscale:
 
 ```bash
 curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg | tee /usr/share/keyrings/tailscale-archive-keyring.gpg >/dev/null
 curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list | tee /etc/apt/sources.list.d/tailscale.list
 ```
 
-Instalar Tailscale: `apt update && apt install tailscale`.
+Se instaló Tailscale con `apt update && apt install tailscale`.
 
-Dar de alta el nodo apuntando al servidor Headscale de la *hipermegaRHED*: `tailscale up --login-server https://hipermega.rhed.xyz`.
+Se dio de alta el nodo apuntando al servidor Headscale de la *hipermegaRHED* con `tailscale up --login-server https://hipermega.rhed.xyz`. El comando imprime una URL de registro, y la solicitud se pasó a un administrador de la *hipermegaRHED* para que autorizara el nodo en el servidor Headscale.
 
-El comando imprime una URL de registro, visitarla y pasar la solicitud a un administrador de la *hipermegaRHED* para que autorice el nodo en el servidor Headscale.
-
-Verificar el estado de la conexión: `tailscale status`.
+La conexión se verificó con `tailscale status`.

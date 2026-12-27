@@ -68,65 +68,39 @@
 
 ### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
 
-Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
+- Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 
-Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
+- Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
 
-```bash
-pveum user add <usuario>@pve
-pveum acl modify / --users <usuario>@pve --roles Administrator
-pveum passwd <usuario>@pve
-```
+  ```bash
+  pveum user add <usuario>@pve
+  pveum acl modify / --users <usuario>@pve --roles Administrator
+  pveum passwd <usuario>@pve
+  ```
 
-Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
+- Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
 
-Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
+- Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
 
-Se apagó el ahorro de energía del Wi-Fi con una línea en el bloque de `nic1` de `/etc/network/interfaces`:
+- Se apagó el ahorro de energía del Wi-Fi con una línea en el bloque de `nic1` de `/etc/network/interfaces`:
 
-```text
-    post-up /usr/sbin/iw dev nic1 set power_save off
-```
+  ```text
+      post-up /usr/sbin/iw dev nic1 set power_save off
+  ```
 
-El ping promedio desde [la-esperanza](../la-esperanza/) bajó de 54 a 1.1 ms.
+  El ping promedio desde [la-esperanza](../la-esperanza/) bajó de 54 a 1.1 ms.
 
 ### 2026-10-04 Instalación de la-faena
 
 Segundo hipervisor Proxmox VE, este en la `DMZ` y conectado solo por Wi-Fi. Una interfaz Wi-Fi en modo cliente no puede ser puerto de un bridge, así que el `vmbr0` del instalador no sirve: el equipo sale por la tarjeta Wi-Fi con IP fija `192.168.2.3` y las instancias viven en una red interna ruteada, `192.168.7.0/24`, con direcciones fijas. Falta la ruta hacia esa red, así que por ahora las instancias no tienen salida.
 
-#### Red temporal por Ethernet
+Durante la configuración el equipo tuvo internet por el puerto Ethernet con DHCP: se comentó el bloque de `vmbr0` en `/etc/network/interfaces`, se agregó `iface nic0 inet dhcp` y se aplicó con `ifreload -a`. Así se instalaron las herramientas de Wi-Fi con `apt install wpasupplicant iw`, y `iw dev wlp1s0 scan` comprobó que la tarjeta veía la red. La tarjeta Wi-Fi seguía llamándose `wlp1s0` porque `/usr/local/lib/systemd/network/50-pmx-nic1.link`, el archivo con el que Proxmox fija los nombres de las interfaces, la busca como `Type=ether`; se cambió a `Type=wlan` y tras un `reboot` quedó como `nic1`.
 
-Tras instalar Proxmox VE se comentó el bloque de `vmbr0` en `/etc/network/interfaces` y se agregó el puerto Ethernet por DHCP, solo para tener internet durante la configuración:
-
-```text
-auto nic0
-iface nic0 inet dhcp
-```
-
-```bash
-ifreload -a
-```
-
-#### Wi-Fi
-
-Con internet se instalaron las herramientas de Wi-Fi y se comprobó que la tarjeta ve la red:
-
-```bash
-apt install wpasupplicant iw
-iw dev wlp1s0 scan
-```
-
-La tarjeta seguía llamándose `wlp1s0` porque `/usr/local/lib/systemd/network/50-pmx-nic1.link`, el archivo con el que Proxmox fija los nombres de las interfaces, la busca como `Type=ether`. Se cambió a `Type=wlan` y tras un `reboot` quedó como `nic1`. Ya con ese nombre se configuró en `/etc/network/interfaces` con IP fija y las credenciales de la red.
-
-#### Red interna de las instancias
-
-`vmbr0` se volvió a declarar, ahora sin puertos físicos y como gateway de `192.168.7.0/24`, y se activó el reenvío de paquetes, que se aplica en el siguiente arranque:
+`vmbr0` se volvió a declarar sin puertos físicos, como gateway de `192.168.7.0/24`, y se activó el reenvío de paquetes:
 
 ```bash
 echo "net.ipv4.ip_forward=1" > /etc/sysctl.d/10-forward.conf
 ```
-
-#### Resultado
 
 `/etc/network/interfaces` quedó así, con el Ethernet sin dirección y su bloque DHCP comentado por si hace falta de rescate:
 
