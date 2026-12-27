@@ -19,6 +19,7 @@
 - Router de la red `SBC`.
   - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia la `DMZ` e internet.
 - Servidor web NGINX con la página de `savoy` para la *hipermegaRHED*.
+  - [dux-de-venecia](../dux-de-venecia/): publica su sitio en `/dux-de-venecia/`.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
 
 ## Referencias
@@ -39,6 +40,7 @@
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de la `DMZ` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
+  - Hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`.
 - `~/www/`: página de `savoy`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
 - `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
 - `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo.
@@ -55,9 +57,10 @@
 
 ## Pendientes
 
-- [ ] Proxy TinyGS
-  - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/): apunta a `192.168.100.100`, una IP vieja, y la estación ahora es `tinygs.homelab` en `IOT`.
-  - Ni `SBC` ni `DMZ` llegan a `IOT`: el paso de `savoy` a la estación está en los Pendientes de [salon-corona](../salon-corona/).
+- [ ] Proxy de TinyGS en `/la-pasita/`
+  - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/). La estación ahora es `la-pasita.homelab` en `IOT`, y la regla `Allow-TinyGS-Savoy` de [salon-corona](../salon-corona/) ya deja pasar a `savoy`.
+  - La estación contesta `/` como portal cautivo si el `Host` no es su IP, así que el proxy tiene que mandar `Host: 192.168.3.2`.
+  - Su firmware manda `Content-Length` dos veces en `/` y `/dashboard`, y NGINX lo rechaza con `502` desde la 1.23.0, sin opción para evitarlo.
 - [ ] Endurecer el firewall de la red `SBC`
   - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
 - [ ] *Museo de SBCs*
@@ -66,11 +69,13 @@
 
 ## Bitácora
 
-### 2026-12-25 Endurecimiento de SSH, phpSysInfo y copia del proxy de TinyGS
+### 2026-12-25 Endurecimiento de SSH, phpSysInfo y proxies
 
 Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 
 Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
+
+NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, así que el sitio de [dux-de-venecia](../dux-de-venecia/) queda publicado en `savoy` y su phpSysInfo en `/dux-de-venecia/phpsysinfo/`.
 
 Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
 
