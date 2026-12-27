@@ -31,19 +31,18 @@ Keep the summary in sync with the data it describes: whenever the table or the h
 Authored directly in [README.md](README.md). Defines the network zones.
 
 - The section summary (see [Resúmenes de sección](#resúmenes-de-sección)), which for this section also names the personal tailnet, `VPN`. It only names it: what the tailnet reaches through a host (subnet routes, split DNS) is documented on that host's page. An external zone, one run by someone else that a host joins as a client, like the [RHED](https://rhed.xyz) tailnet (`RHED`), stays out of the summary and the table, and is documented on that host's page.
-- A table `Zona | Segmento | Propósito | Medio | Políticas`, one row per zone, the personal tailnet `VPN` included. `Medio` holds one medium per line, stacked with `<br>`, the spaces inside a Wi-Fi value written as `&nbsp;` (`Wi-Fi&nbsp;2.4/5&nbsp;GHz<br>Ethernet`). `Políticas` holds one policy per line, stacked with `<br>`, each capitalized and without a trailing period (`Dispositivos aislados<br>Acceso a internet limitado`).
+- A table `Zona | Propósito | Políticas`, one row per zone, the personal tailnet `VPN` included. `Zona` holds the zone code and its segment, joined by `&nbsp;` so they never split, and below them, after a `<br>`, its media as `<kbd>` tags separated by a space, one per medium (`` `LAN`&nbsp;192.168.1.0/24<br><kbd>2.4 GHz</kbd> <kbd>5 GHz</kbd> <kbd>Ethernet</kbd> ``). A Wi-Fi band goes as the band alone, one tag per band, never as `Wi-Fi 5`, which reads as the 802.11ac standard. `Políticas` holds one policy per line, stacked with `<br>`, each capitalized and without a trailing period (`Dispositivos aislados<br>Acceso a internet limitado`).
 - A `### Mapa` subsection holding an ASCII diagram of how the zones connect (only the hosts that route between networks, not every host). It comes from outside this repo: maintained in [textik.com](https://textik.com) and imported as-is, so never edit or regenerate it. Its lines stay within 93 columns, the widest a code block renders on the GitHub repo page without a horizontal scrollbar: check the widest line whenever the diagram changes and warn when it goes over, rather than fixing it here.
 
 Keep zone codes in backticks. Update the table when a zone is added or removed.
 
 ## Computadoras y Equipos
 
-The inventory table in [README.md](README.md) is **derived** from the host pages, which are the source of truth. Columns `Hostname | Propósito | Hardware | OS | Redes`, each cell taken from the matching host page:
+The inventory table in [README.md](README.md) is **derived** from the host pages, which are the source of truth. Columns `Hostname | Propósito | Hardware y SO | Redes`, each cell taken from the matching host page:
 
 - **Hostname** ← folder name, linked to `hosts/hostname/`.
 - **Propósito** ← `Propósito:` bullet.
-- **Hardware** ← `Hardware:` bullet verbatim, link included, sub-bullets dropped.
-- **OS** ← `OS:` bullet verbatim, link included, sub-bullets dropped, the space between the name and its version written as `&nbsp;` (`[Armbian](https://armbian.com)&nbsp;26 (trixie)`).
+- **Hardware y SO** ← `Hardware:` bullet verbatim, link included, sub-bullets dropped, then a `<br>` and the `OS:` bullet verbatim, link included, sub-bullets dropped.
 - **Redes** ← `Redes:` sub-bullets joined with `<br>`, the space inside each pair written as `&nbsp;` so a zone never gets split from its address (`` `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet ``). An external zone (`RHED`) is left out, as in [Redes](#redes): it stays only on the host page.
 
 Strip the trailing period from every cell. `Redes` is plural because a host can sit on several networks. Rows go by the host's main network, in the order `LAN`, `DMZ`, `SBC`, then by IP. When you add or retire a host, update this table.
@@ -132,14 +131,11 @@ Resumen del trabajo realizado.
 
 ## Instancias
 
-The `## Instancias` table in [README.md](README.md) is **derived** from the instance pages, the same source-of-truth model as [Computadoras y Equipos](#computadoras-y-equipos). An instance is a virtual machine or an LXC container, whether it runs on a hypervisor of the homelab or is rented from a provider: [Computadoras y Equipos](#computadoras-y-equipos) holds the physical machines, this section the virtual ones. Columns `Hostname | Propósito | Hipervisor | Tipo | Recursos | OS | Redes`, each cell taken from the matching instance page:
+The `## Instancias` table in [README.md](README.md) is **derived** from the instance pages, the same source-of-truth model as [Computadoras y Equipos](#computadoras-y-equipos). An instance is a virtual machine or an LXC container, whether it runs on a hypervisor of the homelab or is rented from a provider: [Computadoras y Equipos](#computadoras-y-equipos) holds the physical machines, this section the virtual ones. Columns `Hostname | Propósito | Hardware y SO | Redes`, each cell taken from the matching instance page:
 
 - **Hostname** ← folder name, linked to `instances/hostname/`.
 - **Propósito** ← `Propósito:` bullet.
-- **Hipervisor** ← `Hipervisor:` bullet, link included; a link to a host is rewritten from `../../hosts/hostname/` to `hosts/hostname/`.
-- **Tipo** ← `Tipo:` bullet, the parentheses dropped.
-- **Recursos** ← `Recursos:` sub-bullets joined with `<br>`, the parentheses dropped and the spaces written as `&nbsp;` (``8&nbsp;núcleos<br>16&nbsp;GB&nbsp;RAM<br>32&nbsp;GB&nbsp;en&nbsp;`/` ``).
-- **OS** ← `OS:` bullet verbatim, link included, with the same `&nbsp;` before the version as in [Computadoras y Equipos](#computadoras-y-equipos).
+- **Hardware y SO** ← three lines joined with `<br>`: the `Tipo:` bullet without its parentheses, then `en` and the `Hipervisor:` bullet, link included, a link to a host rewritten from `../../hosts/hostname/` to `hosts/hostname/` (`VM en [Google Cloud](https://cloud.google.com)`); the `Recursos:` sub-bullets joined with commas, their parentheses dropped (`` 2 vCPU, 1 GB RAM, 30 GB en `/` ``); and the `OS:` bullet verbatim, link included.
 - **Redes** ← `Redes:` sub-bullets, under the same rules as in [Computadoras y Equipos](#computadoras-y-equipos).
 
 Strip the trailing period from every cell. Rows go rented instances first, then the ones at home by network and IP. When you add or retire an instance, update this table.
@@ -209,17 +205,17 @@ Resumen del trabajo realizado.
 
 ## Dispositivos IoT y Multimedia
 
-Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Red | Hostname | IP`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). Leave `Hostname` and `IP` blank for devices without a reserved address.
+Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Hostname | Red`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). `Red` holds the zone and, for a device with a reserved address, its IP joined to it by `&nbsp;` (`` `IOT`&nbsp;192.168.3.2 ``). Leave `Hostname` blank for devices without a reserved address.
 
 ## Bitácora
 
 The `## Bitácora` table in [README.md](README.md) is a **derived** view of the `## Bitácora` entries of every host and instance page: one row per entry, all hosts merged into a single timeline, newest first. It sits at the bottom of [README.md](README.md), after [Dispositivos IoT y Multimedia](#dispositivos-iot-y-multimedia), because it grows without bound and the inventory is what the page is for. Columns `Fecha | Host | Descripción`:
 
-- **Fecha** ← the date of the entry heading, written `Mmm D, YYYY` with the Spanish month abbreviated (`Ene`, `Feb`, `Mar`, `Abr`, `May`, `Jun`, `Jul`, `Ago`, `Sep`, `Oct`, `Nov`, `Dic`) and the day without a leading zero, both spaces written as `&nbsp;` so the date never wraps (`Ago&nbsp;22,&nbsp;2026`). The entry heading itself keeps the `YYYY-MM-DD` form, so the link target is the ISO date: `[Ago&nbsp;22,&nbsp;2026](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
+- **Fecha** ← the date of the entry heading as it reads there, `YYYY-MM-DD`, linked to the entry: `[2026-08-22](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. It needs no `&nbsp;`: a line never breaks at a hyphen between two digits. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
 - **Host** ← folder name, linked to `hosts/hostname/` or `instances/hostname/`, the same link text as the inventory tables, except that `la-esperanza` and `salon-corona` take non-breaking hyphens (U+2011) in the link text, never in the URL (`[la‑esperanza](hosts/la-esperanza/)`). The other hosts keep the regular hyphen: `dux-de-venecia` is too long to hold on one line.
 - **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering, in around 180 characters. Versions in between, counts, and temporary or pending steps stay in the entry. Keep the prose conventions of the entry itself, backticks for technical terms and italics for *hipermegaRHED*.
 
-Rows carry no trailing period. Rows sort by the entry date, newest first, regardless of how the date reads once formatted; two entries on the same host and date sort by the order they appear on the host page. When an entry is added, edited or removed, update this table in the same edit.
+Rows carry no trailing period. Rows sort by the entry date, newest first; two entries on the same host and date sort by the order they appear on the host page. When an entry is added, edited or removed, update this table in the same edit.
 
 ## Maintenance checklist
 
@@ -260,7 +256,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
   - A hostname used as a literal value (in a command, path, URL, domain name or command output, or as a name being resolved) always takes backticks.
   - In headings the hostname is plain text.
 - **Sub-bullets** nest 2 spaces.
-- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Medio` cells of [Redes](#redes), the `OS` and `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Recursos`, `OS` and `Redes` cells of [Instancias](#instancias), the `Fecha` cells of [Bitácora](#bitácora)). A `&nbsp;` only works outside backticks: a code span renders it literally. The non-breaking hyphen character (U+2011), typed directly, keeps a hostname on one line in two places only: `cuatro‑veinte` in the devices table, and `la-esperanza` and `salon-corona` in the `Host` column of [Bitácora](#bitácora). It looks like a regular hyphen but a search for the hostname won't match it, so don't use it anywhere else.
+- **Tables** (markdown pipes) for inventories; `<br>` to stack multiple values in one cell, and `&nbsp;` in place of a space that must not become a line break (the `Zona` cells of [Redes](#redes), the `Redes` cells of [Computadoras y Equipos](#computadoras-y-equipos), the `Redes` cells of [Instancias](#instancias) and the `Red` cells of [Dispositivos IoT y Multimedia](#dispositivos-iot-y-multimedia)). A `&nbsp;` only works outside backticks: a code span renders it literally. The `<kbd>` tag shows a value as a tag, and is used in one place only: the media in the `Zona` cells of [Redes](#redes). The non-breaking hyphen character (U+2011), typed directly, keeps a hostname on one line in two places only: `cuatro‑veinte` in the devices table, and `la-esperanza` and `salon-corona` in the `Host` column of [Bitácora](#bitácora). It looks like a regular hyphen but a search for the hostname won't match it, so don't use it anywhere else.
 - **Lists** with `-`; checkboxes `- [ ]` for maintenance and pending tasks.
 - **Trailing periods** in a list go by the kind of line, never by its section or how deeply it is nested:
   - A task (a checkbox line, `- [ ]`) is a short title with no period, wherever it sits: `## Mantenimiento`, `## Pendientes`, [MAINTENANCE.md](MAINTENANCE.md) or [TODO.md](TODO.md). The title names a single action, and a command or GUI path it names is part of it (`` - [ ] Revisar uso de disco: `df -h` ``). The how, the why and the expected result go in a plain sub-bullet beneath it.
