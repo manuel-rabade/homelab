@@ -31,11 +31,12 @@
 ## Archivos de configuración y scripts
 
 - `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-dmz`, `br-iot` y `br-media` no tienen puertos y solo reciben redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
-- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`) y `Allow-TinyGS-Savoy` deja a [savoy](../savoy/) (`192.168.2.2`) llegar solo a la interfaz web de `la-pasita` en `IOT` (`192.168.3.2:80`).
-- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada.
+- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`) y `Allow-TinyGS-Savoy` deja a [savoy](../savoy/) (`192.168.2.2`) llegar solo a la interfaz web de `la-pasita` en `IOT` (`192.168.3.2:80`). Las reglas `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN` sacan del seguimiento de conexiones el tráfico entre la `LAN` y `VMS`, como respaldo para los equipos de la `LAN` sin la ruta directa a `VMS`: sin ella la ruta es asimétrica y `drop_invalid` tira lo que el router ve a medias.
+- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host e instancia tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada. En la `LAN`, la opción 121 entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión, porque quien acepta la 121 ignora el gateway normal.
 - `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
 - `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
 - `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS. El certificado autofirmado y su llave están en `/etc/uhttpd.crt` y `/etc/uhttpd.key`.
+- [dhcp-probe.py](dhcp-probe.py): manda un `DHCPDISCOVER` que pide la opción 121 y muestra la oferta del router, sin tomar una IP. Se corre con `sudo` desde un host de la `LAN` con IP fija, como [la-esperanza](../la-esperanza/).
 
 ## Mantenimiento
 
@@ -82,6 +83,49 @@
   - `network.lan.gateway` apunta a `192.168.100.1`, que no está en `br-lan`, así que el kernel no instala esa ruta y la ruta por omisión real sale por `wan`.
 
 ## Bitácora
+
+### 2026-12-27 Tráfico entre la LAN y VMS y DNS de sus instancias
+
+Desde la `LAN`, las conexiones hacia [el-regio](../../instances/el-regio/), la primera instancia de `VMS`, abrían pero no pasaban datos, y [el-regio](../../instances/el-regio/) no alcanzaba a los equipos de la `LAN`. Por la tailnet sí funcionaba. La ruta era asimétrica: los equipos de la `LAN` mandaban al router el tráfico hacia `VMS` y el router lo reenviaba a [covadonga](../covadonga/), pero las instancias responden directo por [covadonga](../covadonga/). El router veía solo la mitad de cada conexión, y `drop_invalid` la tiraba. La solución es que los equipos de la `LAN` vayan directo a `VMS` por [covadonga](../covadonga/), con una ruta estática los de IP fija y por DHCP los demás. Para los que no tengan la ruta, el router deja pasar ese tráfico sin seguimiento de conexiones, como respaldo.
+
+- Se agregó a `/etc/config/dhcp` la opción 121 en la `LAN`, que entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión por el router. [dhcp-probe.py](dhcp-probe.py), corrido desde [la-esperanza](../la-esperanza/), confirmó que la oferta la trae.
+
+  ```bash
+  uci add_list dhcp.lan.dhcp_option='121,192.168.5.0/24,192.168.1.5,0.0.0.0/0,192.168.1.1' && uci commit dhcp && service dnsmasq reload
+  ```
+
+- Como respaldo, se agregaron a `/etc/config/firewall` las reglas `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN`, una por sentido entre `192.168.1.0/24` y `192.168.5.0/24`. `drop_invalid` sigue activo para todo lo demás.
+
+  ```text
+  config rule 'notrack_lan_vms'
+  	option name 'NoTrack-LAN-VMS'
+  	option src 'lan'
+  	option family 'ipv4'
+  	option proto 'all'
+  	option src_ip '192.168.1.0/24'
+  	option dest_ip '192.168.5.0/24'
+  	option target 'NOTRACK'
+
+  config rule 'notrack_vms_lan'
+  	option name 'NoTrack-VMS-LAN'
+  	option src 'lan'
+  	option family 'ipv4'
+  	option proto 'all'
+  	option src_ip '192.168.5.0/24'
+  	option dest_ip '192.168.1.0/24'
+  	option target 'NOTRACK'
+  ```
+
+  ```bash
+  uci commit firewall && service firewall reload
+  ```
+
+- `NoTrack-VMS-LAN` no ve tráfico: lo que va de `VMS` a la `LAN` sale directo por [covadonga](../covadonga/), sin pasar por el router.
+- Se agregaron al DNS las instancias de `VMS`: [el-regio](../../instances/el-regio/) en `192.168.5.2` y [la-barata](../../instances/la-barata/) en `192.168.5.3`.
+
+  ```bash
+  uci add dhcp domain && uci set dhcp.@domain[-1].name='el-regio' && uci set dhcp.@domain[-1].ip='192.168.5.2' && uci add dhcp domain && uci set dhcp.@domain[-1].name='la-barata' && uci set dhcp.@domain[-1].ip='192.168.5.3' && uci commit dhcp && service dnsmasq reload
+  ```
 
 ### 2026-12-25 Rutas, Wi-Fi, SSH, HTTPS, zona DMZ y nodos LoRa
 

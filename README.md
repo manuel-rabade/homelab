@@ -116,6 +116,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑27](hosts/salon-corona/README.md#2026-12-27-tráfico-entre-la-lan-y-vms-y-dns-de-sus-instancias) | [salon‑corona](hosts/salon-corona/) | La ruta de la `LAN` a `VMS` era asimétrica y `drop_invalid` tiraba sus conexiones. La solución es la ruta directa por `covadonga`, estática o por la opción 121 del DHCP, con NOTRACK en el router como respaldo |
 | [2026‑12‑26](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, sin acceso a nada de la casa. El puerto 22 se cerró a internet, así que SSH y git van por la tailnet |
 | [2026‑12‑26](hosts/el-respiro/README.md#2026-12-26-interfaz-web-solo-por-https) | [el-respiro](hosts/el-respiro/) | La interfaz de QTS solo funciona por HTTPS: el puerto HTTP pasó del `8080` al `80` y solo redirige al `443`. `backup-usb` llama a Home Assistant por HTTPS y valida su certificado |
 | [2026‑12‑26](hosts/barba-azul/README.md#2026-12-26-interfaz-web-solo-por-https) | [barba-azul](hosts/barba-azul/) | Home Assistant solo funciona por HTTPS, con un certificado autofirmado que vence el 2029-03-30 |
