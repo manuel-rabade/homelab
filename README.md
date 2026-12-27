@@ -67,24 +67,24 @@ Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` par
 
 Las computadoras administradas del hogar, sin contar las personales, cada una con su página en [hosts/](hosts/) como fuente de verdad. Los equipos dedicados son el router `salon-corona`, el NAS `el-respiro` y el hub IoT `barba-azul`. Los hosts Linux son los laboratorios `la-esperanza` en la `LAN` y `savoy` en la `DMZ`, nodo de la *hipermegaRHED* y router de la red `SBC`, donde vive `dux-de-venecia`. Los hipervisores son `covadonga` en la `LAN` y `la-faena` en la `DMZ`.
 
-| Hostname | Propósito | Plataforma | Redes |
-| -------- | --------- | ---------- | ----- |
-| [salon-corona](hosts/salon-corona/) | Router y AP | HW: [GL.iNet GL-MT6000](https://www.gl-inet.com/products/gl-mt6000/)<br>OS: [OpenWrt](https://openwrt.org) 24 | `LAN`&nbsp;192.168.1.1<br>`DMZ`&nbsp;192.168.2.1<br>`IOT`&nbsp;192.168.3.1<br>`MEDIA`&nbsp;192.168.4.1 |
-| [la-esperanza](hosts/la-esperanza/) | Laboratorio LAN | HW: [NanoPC T6 LTS](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=292)<br>OS: [Armbian](https://armbian.com) 26 (trixie) | `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet |
-| [el-respiro](hosts/el-respiro/) | NAS | HW: [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e)<br>OS: [QTS](https://www.qnap.com/la/operating-system/qts) 5.2 | `LAN`&nbsp;192.168.1.3<br>`VPN`&nbsp;tailnet |
-| [barba-azul](hosts/barba-azul/) | Hub IoT | HW: [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/)<br>OS: [Home Assistant OS](https://www.home-assistant.io) 18 | `LAN`&nbsp;192.168.1.4<br>`IOT`&nbsp;192.168.3.3 |
-| [covadonga](hosts/covadonga/) | Hipervisor LAN | HW: [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro)<br>OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `LAN`&nbsp;192.168.1.5<br>`VMS`&nbsp;192.168.5.1<br>`VPN`&nbsp;tailnet |
-| [savoy](hosts/savoy/) | Laboratorio DMZ | HW: [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)<br>OS: [Armbian](https://armbian.com) 26 (trixie) | `DMZ`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1 |
-| [la-faena](hosts/la-faena/) | Hipervisor DMZ | HW: [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc)<br>OS: [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) 9.3 (trixie) | `DMZ`&nbsp;192.168.2.3<br>`VPS`&nbsp;192.168.7.1 |
-| [dux-de-venecia](hosts/dux-de-venecia/) | SBC vintage | HW: [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original)<br>OS: [Debian](https://www.debian.org) 12 (bookworm) | `SBC`&nbsp;192.168.6.2 |
+| Hostname | Propósito | Hardware y OS | Redes |
+| -------- | --------- | ------------- | ----- |
+| [salon-corona](hosts/salon-corona/) | Router&nbsp;y&nbsp;AP | [GL.iNet GL-MT6000](https://www.gl-inet.com/products/gl-mt6000/) con [OpenWrt](https://openwrt.org)&nbsp;24 | `LAN`&nbsp;192.168.1.1<br>`DMZ`&nbsp;192.168.2.1<br>`IOT`&nbsp;192.168.3.1<br>`MEDIA`&nbsp;192.168.4.1 |
+| [la-esperanza](hosts/la-esperanza/) | Laboratorio&nbsp;LAN | [NanoPC T6 LTS](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=292) con [Armbian](https://armbian.com)&nbsp;26 (trixie) | `LAN`&nbsp;192.168.1.2<br>`VPN`&nbsp;tailnet |
+| [el-respiro](hosts/el-respiro/) | NAS | [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e) con [QTS](https://www.qnap.com/la/operating-system/qts)&nbsp;5.2 | `LAN`&nbsp;192.168.1.3<br>`VPN`&nbsp;tailnet |
+| [barba-azul](hosts/barba-azul/) | Hub&nbsp;IoT | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) con [Home Assistant OS](https://www.home-assistant.io)&nbsp;18 | `LAN`&nbsp;192.168.1.4<br>`IOT`&nbsp;192.168.3.3 |
+| [covadonga](hosts/covadonga/) | Hipervisor&nbsp;LAN | [Minisforum UM890 Pro](https://www.minisforum.com/products/minisforum-um890-pro) con [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)&nbsp;9.3 (trixie) | `LAN`&nbsp;192.168.1.5<br>`VMS`&nbsp;192.168.5.1<br>`VPN`&nbsp;tailnet |
+| [savoy](hosts/savoy/) | Laboratorio&nbsp;DMZ | [Raspberry Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) con [Armbian](https://armbian.com)&nbsp;26 (trixie) | `DMZ`&nbsp;192.168.2.2<br>`SBC`&nbsp;192.168.6.1 |
+| [la-faena](hosts/la-faena/) | Hipervisor&nbsp;DMZ | [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc) con [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview)&nbsp;9.3 (trixie) | `DMZ`&nbsp;192.168.2.3<br>`VPS`&nbsp;192.168.7.1 |
+| [dux-de-venecia](hosts/dux-de-venecia/) | SBC&nbsp;vintage | [BeagleBone](https://www.beagleboard.org/boards/beaglebone-original) con [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `SBC`&nbsp;192.168.6.2 |
 
 ## Instancias
 
 Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. Por ahora solo está `balalaika`, servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa.
 
-| Hostname | Propósito | Tipo | Plataforma | Redes |
-| -------- | --------- | ---- | ---------- | ----- |
-| [balalaika](instances/balalaika/) | Servidor público | VM [GCP](https://cloud.google.com) | HW: 2 vCPU, 1 GB RAM, 30 GB en `/`<br>OS: [Debian](https://www.debian.org) 12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
+| Hostname | Propósito | Tipo | Hardware y OS | Redes |
+| -------- | --------- | ---- | ------------- | ----- |
+| [balalaika](instances/balalaika/) | Servidor&nbsp;público | VM [GCP](https://cloud.google.com) | 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
 
 ## Dispositivos IoT y Multimedia
 
