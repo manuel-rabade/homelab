@@ -31,8 +31,8 @@
 ## Archivos de configuración y scripts
 
 - `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-dmz`, `br-iot` y `br-media` no tienen puertos y solo reciben redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
-- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, y `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`).
-- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `tinygs` y `meshtastic` en `IOT` tienen IP reservada.
+- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`) y `Allow-TinyGS-Savoy` deja a [savoy](../savoy/) (`192.168.2.2`) llegar solo a la interfaz web de `la-pasita` en `IOT` (`192.168.3.2:80`).
+- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada.
 - `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
 - `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
 - `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS. El certificado autofirmado y su llave están en `/etc/uhttpd.crt` y `/etc/uhttpd.key`.
@@ -62,8 +62,6 @@
   - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
   - [ ] Cambiar la lista de paquetes de `## Mantenimiento` de `opkg list-installed` a `apk`
     - OpenWrt 25 reemplaza `opkg` por `apk`.
-- [ ] Abrir el paso de [savoy](../savoy/) a la estación TinyGS en `IOT`
-  - Lo necesita el proxy de TinyGS que se va a migrar a [savoy](../savoy/).
 - [ ] Cambiar el SSID de la red Wi-Fi de la `DMZ`
   - El SSID actual se recicla para `GUEST`.
 - [ ] Crear la zona `GUEST` para visitas
@@ -85,7 +83,7 @@
 
 ## Bitácora
 
-### 2026-12-25 Rutas, Wi-Fi, SSH, HTTPS y zona DMZ
+### 2026-12-25 Rutas, Wi-Fi, SSH, HTTPS, zona DMZ y nodos LoRa
 
 - Se agregaron las rutas estáticas a `VMS` por [covadonga](../covadonga/) y a `VPS` por [la-faena](../la-faena/).
 - Se normalizó la configuración de seguridad del Wi-Fi.
@@ -96,3 +94,5 @@
 - Se activó `Redirect to HTTPS` en LuCI y se renovó su certificado autofirmado. El nuevo vence el 2028-01-27.
 - La zona `guest` pasó a `dmz` en `network`, `dhcp`, `firewall` y `wireless`: la interfaz, el bridge `br-dmz`, la zona del firewall con sus reglas `Allow-Ping-DMZ`, `Allow-DHCP-DMZ` y `Allow-DNS-DMZ`, y la red Wi-Fi. El SSID, la clave y las IPs quedaron igual.
   - [savoy](../savoy/) no se reconectó al Wi-Fi tras el cambio: siguió creyéndose conectado al AP que se había reiniciado. Volvió al reiniciar la radio de 5 GHz con `wifi down radio1` y `wifi up radio1`.
+- Las reservas DHCP de `IOT` cambiaron de nombre con las mismas IPs: la estación TinyGS pasó de `tinygs` a `la-pasita` y el nodo Meshtastic de `meshtastic` a `cuatro-veinte`.
+- La regla `Allow-TinyGS-Savoy` abre el paso de [savoy](../savoy/) al puerto 80 de `la-pasita`, para el proxy de TinyGS que se va a migrar ahí.
