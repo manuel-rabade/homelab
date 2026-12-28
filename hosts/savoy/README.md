@@ -74,9 +74,7 @@
 ### 2026-12-27 Página nueva, phpSysInfo y récords de uptime
 
 - Se publicó la página nueva, con el *Museo de SBCs* en `/museo-sbcs/`, desde el depósito `rhed-www`.
-
-- phpSysInfo usa el tema `dark` y muestra los récords de uptime, sin inodos ni opciones de montaje.
-
+- Se configuró phpSysInfo con el tema `dark` y los récords de uptime, sin inodos ni opciones de montaje.
 - Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque la Raspberry Pi 4 no tiene reloj propio. Los timers con horario también la esperan.
 
   ```bash

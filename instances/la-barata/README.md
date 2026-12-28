@@ -73,7 +73,7 @@ pct create 103 local:vztmpl/ubuntu-26.04-standard_26.04-1_amd64.tar.zst \
 pct start 103
 ```
 
-Dentro del contenedor se actualizó el sistema, se generaron los locales y se instaló Docker, como en [el-regio](../el-regio/README.md#2026-12-27-instalación-de-el-regio), más `curl`.
+Dentro del contenedor se actualizó el sistema, se generaron los locales y se instaló Docker, como en [el-regio](../el-regio/README.md#2026-12-27-instalación-de-el-regio), más `curl`. Al terminar se reinició con `pct reboot 103`.
 
 Se levantó Open WebUI 0.14.3 con [compose.yaml](compose.yaml), conectado a Ollama por la IP de [el-regio](../el-regio/):
 

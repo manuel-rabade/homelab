@@ -75,11 +75,12 @@ pct create 102 local:vztmpl/ubuntu-26.04-standard_26.04-1_amd64.tar.zst \
 pct start 102
 ```
 
-Se le dio acceso a la GPU y la zona horaria del host. `991` es el grupo `render` dentro del contenedor, distinto del `993` del host:
+Se le dio acceso a la GPU y la zona horaria del host, y se reinició. `991` es el grupo `render` dentro del contenedor, distinto del `993` del host:
 
 ```bash
 pct set 102 --dev0 /dev/dri/renderD128,gid=991
 pct set 102 --timezone host
+pct reboot 102
 ```
 
 Ya dentro del contenedor se actualizó el sistema, se generaron los locales `en_US.UTF-8` y `es_MX.UTF-8`, y se instaló Docker desde los depósitos de Ubuntu:
@@ -90,21 +91,28 @@ sed -i -E 's/^# *((en_US|es_MX)\.UTF-8 UTF-8)/\1/' /etc/locale.gen && locale-gen
 apt-get install -y docker.io docker-compose-v2
 ```
 
-Se levantó Ollama 0.40.26 con [compose.yaml](compose.yaml). Con Vulkan descarta las GPU integradas, salvo que se active `OLLAMA_IGPU_ENABLE`. La imagen oficial ya trae el controlador de AMD, así que no hizo falta ROCm:
+Se levantó Ollama 0.40.26 con [compose.yaml](compose.yaml). La imagen oficial ya trae el controlador de AMD, así que no hizo falta ROCm:
 
 ```bash
 docker compose -f /opt/ollama/compose.yaml up -d
 ```
 
-Antes de bajar modelos se tomó un snapshot en [covadonga](../../hosts/covadonga/):
+Antes de descargar modelos se tomó un snapshot en [covadonga](../../hosts/covadonga/):
 
 ```bash
 pct snapshot 102 ollama-base --description "Docker and Ollama 0.40.26 with Vulkan, no models"
 ```
 
-Dos modelos corrieron al 100% en la GPU, con 32K de contexto y una pregunta corta:
+Se descargaron dos modelos:
+
+```bash
+docker exec ollama ollama pull qwen3:8b
+docker exec ollama ollama pull gpt-oss:20b
+```
+
+Los dos corrieron al 100% en la GPU, con 32K de contexto y una pregunta corta:
 
 - `qwen3:8b` dio 15.5 tokens por segundo y ocupó 10 GB.
 - `gpt-oss:20b` dio 19.6 tokens por segundo y ocupó 12 GB.
 
-Los dos caben cargados a la vez. Su memoria no cuenta en el límite del contenedor, cuyos procesos usaron menos de 1 GB de RAM.
+Caben cargados a la vez. Su memoria no cuenta en el límite del contenedor, cuyos procesos usaron menos de 1 GB de RAM.
