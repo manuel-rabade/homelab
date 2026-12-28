@@ -44,7 +44,6 @@
 
 ## Pendientes
 
-- [ ] Activar TOTP en la cuenta web: `Datacenter → Permissions → Two Factor → Add → TOTP`
 - [ ] Configurar los avisos por correo: `Datacenter → Notifications`
   - Hoy no llegan: Proxmox los manda directo por el puerto 25, que no tiene salida, y se quedan en la cola de `mailq`. Usar un servidor SMTP autenticado o Gotify.
 - [ ] Respaldar las instancias en [el-respiro](../el-respiro/)
