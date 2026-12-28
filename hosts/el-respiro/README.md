@@ -114,7 +114,7 @@
 
 ## Bitácora
 
-### 2026-12-27 Ruta directa a VMS
+### 2026-12-27 Ruta directa a VMS y Jellyfin por la tailnet
 
 - Se agregó la ruta estática a `VMS` por [covadonga](../covadonga/) en `Network & Virtual Switch → Network → Route`, que solo aparece en `Advanced mode`. QTS la instala en tablas de enrutamiento propias, así que no se ve en `ip route` ni en `Main Routing Table`.
 - Tailscale tenía activado `accept-routes`, así que su tabla `52` llevaba `DMZ`, `SBC`, `VPS` y `VMS` por la tailnet y le ganaba a la ruta de QTS. Se desactivó, y esas zonas van ahora por la `LAN`. No hizo falta root, porque el socket de `tailscaled` acepta a `manuel`, pero sí la ruta completa, porque la app no deja `tailscale` en el `PATH`.
@@ -122,6 +122,8 @@
   ```bash
   /share/CACHEDEV1_DATA/.qpkg/Tailscale/tailscale set --accept-routes=false
   ```
+
+- Tras reiniciar, Jellyfin rechazaba las conexiones desde la tailnet (`RejectDueToRemoteAccessDisabled`): con `LAN networks` vacío solo trata como locales los rangos privados. Se agregaron `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` y `100.64.0.0/10` en `Dashboard → Networking → LAN networks`, sin activar el acceso remoto.
 
 ### 2026-12-26 Interfaz web solo por HTTPS
 
