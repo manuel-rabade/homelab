@@ -58,7 +58,7 @@
 ## Pendientes
 
 - [ ] Proxy de TinyGS en `/la-pasita/`
-  - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/). La estación ahora es `la-pasita.homelab` en `IOT`, y la regla `Allow-TinyGS-Savoy` de [salon-corona](../salon-corona/) ya deja pasar a `savoy`.
+  - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/). La estación ahora es `la-pasita` en `IOT`, y la regla `Allow-TinyGS-Savoy` de [salon-corona](../salon-corona/) ya deja pasar a `savoy`.
   - La estación contesta `/` como portal cautivo si el `Host` no es su IP, así que el proxy tiene que mandar `Host: 192.168.3.2`.
   - Su firmware manda `Content-Length` dos veces en `/` y `/dashboard`, y NGINX lo rechaza con `502` desde la 1.23.0, sin opción para evitarlo.
 - [ ] Endurecer el firewall de la red `SBC`
