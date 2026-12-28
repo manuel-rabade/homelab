@@ -107,14 +107,11 @@
 - [ ] Monitorear la copia de seguridad programada de la configuración
   - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
   - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración
-- [ ] Confirmar que `Backup SSD` excluya `incomplete`
-  - La regla de `Rules` se puso con la ruta completa de la carpeta, y no es seguro que HBS filtre por ruta y no solo por nombre. Después del respaldo del 2026-12-24, el archivo testigo `hbs-filter-test` de `incomplete` debe aparecer como `Filtered` en el reporte `Filtered and Skipped files`; si no aparece, cambiar la regla al nombre `incomplete` a secas.
-  - [ ] Borrar el testigo al terminar
 - [ ] Sacar el tráfico de qBittorrent por ProtonVPN con `gluetun`
 
 ## Bitácora
 
-### 2026-12-27 Ruta directa a VMS y Jellyfin por la tailnet
+### 2026-12-27 Ruta a VMS, Jellyfin por la tailnet y filtro de respaldo
 
 - Se agregó la ruta estática a `VMS` por [covadonga](../covadonga/) en `Network & Virtual Switch → Network → Route`, que solo aparece en `Advanced mode`. QTS la instala en tablas de enrutamiento propias, así que no se ve en `ip route` ni en `Main Routing Table`.
 - Tailscale tenía activado `accept-routes`, así que su tabla `52` llevaba `DMZ`, `SBC`, `VPS` y `VMS` por la tailnet y le ganaba a la ruta de QTS. Se desactivó, y esas zonas van ahora por la `LAN`. No hizo falta root, porque el socket de `tailscaled` acepta a `manuel`, pero sí la ruta completa, porque la app no deja `tailscale` en el `PATH`.
@@ -124,6 +121,7 @@
   ```
 
 - Tras reiniciar, Jellyfin rechazaba las conexiones desde la tailnet (`RejectDueToRemoteAccessDisabled`): con `LAN networks` vacío solo trata como locales los rangos privados. Se agregaron `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` y `100.64.0.0/10` en `Dashboard → Networking → LAN networks`, sin activar el acceso remoto.
+- `Backup SSD` seguía copiando `incomplete` al disco externo, porque HBS no aplicó la exclusión de `Rules` escrita con la ruta completa. Se cambió por el nombre `incomplete` a secas, y un archivo de prueba confirmó que la carpeta ya no se copia.
 
 ### 2026-12-26 Interfaz web solo por HTTPS
 
