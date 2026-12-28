@@ -31,7 +31,7 @@
 
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
-- `/etc/netplan/20-lan.yaml`: IP estática de la `LAN` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
+- `/etc/netplan/20-lan.yaml`: IP estática de la `LAN` por netplan, con [salon-corona](../salon-corona/) como DNS, `homelab` como dominio de búsqueda, y la ruta a `VMS` por [covadonga](../covadonga/).
 - `/etc/sysctl.d/99-tailscale.conf`: activa el reenvío de IPv4 para el subnet router de Tailscale.
 - [config-audio](config-audio): restablece el códec rt5616 a un estado base limpio y ajusta el volumen maestro (salida por el jack 3.5mm trasero hacia el amplificador, captura y line-out desactivados, guarda `asound.state`).
 - [go-librespot/config.yml](go-librespot/config.yml): configuración de go-librespot, va en `~/.config/go-librespot/`.
@@ -70,6 +70,18 @@
   - Si falla, volver a 6.12 con armbian-config (`System → Kernel`) y reaplicar el `hold`, como en la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora
+
+### 2026-12-27 Ruta directa a VMS
+
+Se agregó a `/etc/netplan/20-lan.yaml` la ruta a `VMS` por [covadonga](../covadonga/), para que el tráfico hacia las instancias no pase por [salon-corona](../salon-corona/), donde la ruta asimétrica dependía del NOTRACK.
+
+```yaml
+      routes:
+      - to: default
+        via: "192.168.1.1"
+      - to: 192.168.5.0/24
+        via: "192.168.1.5"
+```
 
 ### 2026-12-25 Endurecimiento de SSH y subnet router de Tailscale
 

@@ -60,6 +60,13 @@
 - [ ] Guardar las copias de seguridad también en [el-respiro](../el-respiro/)
   - Hoy se guardan en la microSD y en `Off-site backups` de `Home Assistant Link`, que conserva solo la más reciente.
   - Home Assistant puede montar una carpeta SMB del NAS con `Settings → System → Storage → Add network storage`, con uso `Backup`, y agregarla como ubicación en `Settings → System → Backups → Configure backup settings`.
+- [ ] Resolver la ruta directa a `VMS`
+  - Home Assistant OS no tiene rutas estáticas persistentes, así que el tráfico hacia `VMS` pasa por [salon-corona](../salon-corona/) gracias al NOTRACK.
+  - Opciones posibles:
+    - `nmcli` en el host: no está soportado, y según el foro la ruta se pierde al reiniciar o al cambiar la red desde la interfaz.
+    - Un add-on que agregue la ruta al arrancar: depende de un add-on de terceros y a veces falla.
+    - DHCP con IP reservada: recibiría la ruta por la opción 121 de [salon-corona](../salon-corona/), pero la `LAN` deja de tener IP fija.
+    - Quedarse con el NOTRACK: no requiere nada más.
 
 ## Bitácora
 

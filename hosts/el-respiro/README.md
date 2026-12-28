@@ -114,6 +114,15 @@
 
 ## Bitácora
 
+### 2026-12-27 Ruta directa a VMS
+
+- Se agregó la ruta estática a `VMS` por [covadonga](../covadonga/) en `Network & Virtual Switch → Network → Route`, que solo aparece en `Advanced mode`. QTS la instala en tablas de enrutamiento propias, así que no se ve en `ip route` ni en `Main Routing Table`.
+- Tailscale tenía activado `accept-routes`, así que su tabla `52` llevaba `DMZ`, `SBC`, `VPS` y `VMS` por la tailnet y le ganaba a la ruta de QTS. Se desactivó, y esas zonas van ahora por la `LAN`. No hizo falta root, porque el socket de `tailscaled` acepta a `manuel`, pero sí la ruta completa, porque la app no deja `tailscale` en el `PATH`.
+
+  ```bash
+  /share/CACHEDEV1_DATA/.qpkg/Tailscale/tailscale set --accept-routes=false
+  ```
+
 ### 2026-12-26 Interfaz web solo por HTTPS
 
 - En `Control Panel → System → General Settings → System Administration` se cambió `System port` del `8080` al `80` y se activó `Force redirect HTTP connection to HTTPS`, así que el `80` solo redirige al `443`, con el certificado autofirmado que trae QTS.
