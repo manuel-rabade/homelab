@@ -80,11 +80,12 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 
 ## Instancias
 
-Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. Por ahora solo está `balalaika`, servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa.
+Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. `balalaika` es un servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa. En `covadonga` corre `el-regio`, para la inferencia de LLMs.
 
 | Hostname | Propósito | Tipo | Hardware y OS | Redes |
 | -------- | --------- | ---- | ------------- | ----- |
 | [balalaika](instances/balalaika/) | Servidor&nbsp;público | VM [GCP](https://cloud.google.com) | 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
+| [el-regio](instances/el-regio/) | Inferencia&nbsp;de&nbsp;LLMs | LXC [covadonga](hosts/covadonga/) | 8 núcleos, AMD Radeon 780M, 16 GB RAM, 40 GB en `/`, 200 GB en `/srv` con [Ubuntu](https://ubuntu.com)&nbsp;26.04 LTS | `VMS`&nbsp;192.168.5.2 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -116,6 +117,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑27](instances/el-regio/README.md#2026-12-27-instalación-de-el-regio) | [el-regio](instances/el-regio/) | Alta del contenedor LXC para correr LLMs con Ollama en Docker, sobre la GPU por Vulkan |
 | [2026‑12‑27](hosts/salon-corona/README.md#2026-12-27-tráfico-entre-la-lan-y-vms-y-dns-de-sus-instancias) | [salon‑corona](hosts/salon-corona/) | La ruta de la `LAN` a `VMS` era asimétrica y `drop_invalid` tiraba sus conexiones. La solución es la ruta directa por `covadonga`, estática o por la opción 121 del DHCP, con NOTRACK en el router como respaldo |
 | [2026‑12‑26](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, sin acceso a nada de la casa. El puerto 22 se cerró a internet, así que SSH y git van por la tailnet |
 | [2026‑12‑26](hosts/el-respiro/README.md#2026-12-26-interfaz-web-solo-por-https) | [el-respiro](hosts/el-respiro/) | La interfaz de QTS solo funciona por HTTPS: el puerto HTTP pasó del `8080` al `80` y solo redirige al `443`. `backup-usb` llama a Home Assistant por HTTPS y valida su certificado |

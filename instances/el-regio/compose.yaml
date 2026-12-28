@@ -1,0 +1,14 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.26
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - /srv/ollama:/root/.ollama
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    environment:
+      # Integrated GPUs are skipped by default with Vulkan
+      OLLAMA_IGPU_ENABLE: "1"
