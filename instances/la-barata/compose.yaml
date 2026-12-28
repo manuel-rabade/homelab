@@ -1,0 +1,24 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:v0.14.3
+    container_name: open-webui
+    restart: unless-stopped
+    volumes:
+      - /srv/open-webui:/app/backend/data
+    environment:
+      OLLAMA_BASE_URL: "http://192.168.5.2:11434"
+      # Only local models: skip the default connection to OpenAI
+      ENABLE_OPENAI_API: "false"
+      # Keep the generated key with the data, or every update logs everyone out
+      WEBUI_SECRET_KEY_FILE: /app/backend/data/.webui_secret_key
+
+  caddy:
+    image: caddy:2.11.9
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./tls:/etc/caddy/tls:ro

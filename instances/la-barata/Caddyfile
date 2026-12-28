@@ -1,0 +1,4 @@
+la-barata.homelab, la-barata {
+	tls /etc/caddy/tls/la-barata.crt /etc/caddy/tls/la-barata.key
+	reverse_proxy open-webui:8080
+}

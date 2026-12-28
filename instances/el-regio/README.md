@@ -16,6 +16,7 @@
 ## Servicios
 
 - [Ollama](https://ollama.com) en Docker, en `http://el-regio:11434`, con la GPU por Vulkan.
+  - [la-barata](../la-barata/): Open WebUI usa sus modelos para el chat.
   - No pide contraseña: lo alcanzan la `LAN` y los equipos de los usuarios de la tailnet.
   - La GPU dispone de unos 32 GB para los modelos y su contexto, entre su VRAM y la RAM de [covadonga](../../hosts/covadonga/).
 

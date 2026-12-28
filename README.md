@@ -80,12 +80,13 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 
 ## Instancias
 
-Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. `balalaika` es un servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa. En `covadonga` corre `el-regio`, para la inferencia de LLMs.
+Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. `balalaika` es un servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
 
 | Hostname | Propósito | Tipo | Hardware y OS | Redes |
 | -------- | --------- | ---- | ------------- | ----- |
 | [balalaika](instances/balalaika/) | Servidor&nbsp;público | VM [GCP](https://cloud.google.com) | 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org)&nbsp;12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
 | [el-regio](instances/el-regio/) | Inferencia&nbsp;de&nbsp;LLMs | LXC [covadonga](hosts/covadonga/) | 8 núcleos, AMD Radeon 780M, 16 GB RAM, 40 GB en `/`, 200 GB en `/srv` con [Ubuntu](https://ubuntu.com)&nbsp;26.04 LTS | `VMS`&nbsp;192.168.5.2 |
+| [la-barata](instances/la-barata/) | Aplicaciones&nbsp;de&nbsp;IA | LXC [covadonga](hosts/covadonga/) | 4 núcleos, 8 GB RAM, 40 GB en `/` con [Ubuntu](https://ubuntu.com)&nbsp;26.04 LTS | `VMS`&nbsp;192.168.5.3 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -117,6 +118,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑27](instances/la-barata/README.md#2026-12-27-instalación-de-la-barata) | [la-barata](instances/la-barata/) | Alta del contenedor LXC con Open WebUI, conectado a Ollama en `el-regio`. Caddy lo publica por HTTPS con un certificado autofirmado |
 | [2026‑12‑27](hosts/savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime) | [savoy](hosts/savoy/) | Página nueva con el *Museo de SBCs*, y phpSysInfo con tema oscuro y récords de uptime. No tiene reloj propio, así que `uptimed` espera la hora de internet para contar |
 | [2026‑12‑27](hosts/dux-de-venecia/README.md#2026-12-27-phpsysinfo-y-récords-de-uptime) | [dux-de-venecia](hosts/dux-de-venecia/) | phpSysInfo con tema oscuro y récords de uptime. Su reloj se reinicia cuando se apaga, así que `uptimed` espera la hora de internet para contar |
 | [2026‑12‑27](instances/el-regio/README.md#2026-12-27-instalación-de-el-regio) | [el-regio](instances/el-regio/) | Alta del contenedor LXC para correr LLMs con Ollama en Docker, sobre la GPU por Vulkan |

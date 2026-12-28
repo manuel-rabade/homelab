@@ -19,6 +19,7 @@
 
 - Hipervisor para contenedores LXC y máquinas virtuales dentro de la `LAN`, pensado sobre todo para cargas de IA y LLMs locales.
   - [el-regio](../../instances/el-regio/): contenedor LXC para la inferencia de LLMs, con la GPU.
+  - [la-barata](../../instances/la-barata/): contenedor LXC para las aplicaciones de IA.
 - Gateway de `VMS`, la red interna de las instancias.
 - Nodo de Tailscale en la tailnet personal (`VPN`).
 - Subnet router de la tailnet hacia `VMS` (`192.168.5.0/24`), con SNAT.
@@ -68,8 +69,6 @@
   - [ ] Probar la restauración de una instancia
 - [ ] Respaldar la configuración del host en [el-respiro](../el-respiro/)
   - Los trabajos de Proxmox solo cubren las instancias. Programar una copia de `/etc`, que incluye `/etc/pve`.
-- [ ] Crear `la-barata`, el contenedor LXC para las aplicaciones de IA
-  - Empieza con Open WebUI conectado a [el-regio](../../instances/el-regio/). Después siguen SearXNG y Kiwix, y LiteLLM es opcional.
 - [ ] Revisar en el BIOS si se puede bajar la VRAM de la Radeon 780M
   - Hoy aparta 2 GB de los 64, que Linux no puede usar como RAM. La GPU no depende de ellos, porque además toma hasta 30 GB de la RAM por GTT.
   - La opción suele llamarse `UMA Frame Buffer Size`. El equipo no tiene monitor, así que hay que conectarle uno para entrar al BIOS.
