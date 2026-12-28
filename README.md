@@ -117,6 +117,8 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑27](hosts/savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime) | [savoy](hosts/savoy/) | Página nueva con el *Museo de SBCs*, y phpSysInfo con tema oscuro y récords de uptime. No tiene reloj propio, así que `uptimed` espera la hora de internet para contar |
+| [2026‑12‑27](hosts/dux-de-venecia/README.md#2026-12-27-phpsysinfo-y-récords-de-uptime) | [dux-de-venecia](hosts/dux-de-venecia/) | phpSysInfo con tema oscuro y récords de uptime. Su reloj se reinicia cuando se apaga, así que `uptimed` espera la hora de internet para contar |
 | [2026‑12‑27](instances/el-regio/README.md#2026-12-27-instalación-de-el-regio) | [el-regio](instances/el-regio/) | Alta del contenedor LXC para correr LLMs con Ollama en Docker, sobre la GPU por Vulkan |
 | [2026‑12‑27](hosts/salon-corona/README.md#2026-12-27-tráfico-entre-la-lan-y-vms-y-dns-de-sus-instancias) | [salon‑corona](hosts/salon-corona/) | La ruta de la `LAN` a `VMS` era asimétrica y `drop_invalid` tiraba sus conexiones. La solución es la ruta directa por `covadonga`, estática o por la opción 121 del DHCP, con NOTRACK en el router como respaldo |
 | [2026‑12‑26](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, sin acceso a nada de la casa. El puerto 22 se cerró a internet, así que SSH y git van por la tailnet |

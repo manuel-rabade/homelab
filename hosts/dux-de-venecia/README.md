@@ -15,6 +15,7 @@
 - SBC (single board computer) de colección.
 - Servidor web NGINX.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
+- Récords de uptime con uptimed, que se ven en phpSysInfo.
 
 ## Referencias
 
@@ -22,6 +23,7 @@
 - [Debian 12.x (Bookworm) - Monthly Snapshot - 2023-10-07](https://forum.beagleboard.org/t/debian-12-x-bookworm-monthly-snapshot-2023-10-07/36175)
 - [NGINX](https://nginx.org)
 - [phpSysInfo](https://phpsysinfo.github.io/phpsysinfo/)
+- [uptimed](https://github.com/rpodgorny/uptimed)
 
 ## Archivos de configuración y scripts
 
@@ -33,19 +35,27 @@
 - `~/www/`: raíz del sitio, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
 - `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
 - `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo, la misma que en [savoy](../savoy/).
+- `/etc/uptimed.conf`: cada cuánto se guardan los récords de uptime y desde qué duración cuentan.
 
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 - [ ] Verificar estado de PHP-FPM: `systemctl status php8.2-fpm`
+- [ ] Verificar estado de uptimed: `systemctl status uptimed`
 - [ ] Tareas de phpSysInfo: [MAINTENANCE.md](../../MAINTENANCE.md#phpsysinfo)
 
 ## Pendientes
 
-- [ ] *Web Shell Museo de SBCs*
+- [ ] Página para el *Museo de SBCs*
 
 ## Bitácora
+
+### 2026-12-27 phpSysInfo y récords de uptime
+
+- phpSysInfo usa el tema `dark` y muestra los récords de uptime, sin inodos ni opciones de montaje, igual que en [savoy](../savoy/).
+
+- Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque el reloj de la BeagleBone vuelve al 2000-01-01 sin corriente. Los timers con horario y `exim4` también la esperan. Los comandos son los mismos que en [savoy](../savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime).
 
 ### 2026-12-25 Endurecimiento de SSH, limpieza y phpSysInfo 3.4.7
 

@@ -21,6 +21,7 @@
 - Servidor web NGINX con la página de `savoy` para la *hipermegaRHED*.
   - [dux-de-venecia](../dux-de-venecia/): publica su sitio en `/dux-de-venecia/`.
 - phpSysInfo en `/phpsysinfo`, con el estado del host.
+- Récords de uptime con uptimed, que se ven en phpSysInfo.
 
 ## Referencias
 
@@ -31,6 +32,7 @@
 - [Headscale](https://headscale.net)
 - [NGINX](https://nginx.org)
 - [phpSysInfo](https://phpsysinfo.github.io/phpsysinfo/)
+- [uptimed](https://github.com/rpodgorny/uptimed)
 
 ## Archivos de configuración y scripts
 
@@ -41,9 +43,11 @@
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
   - Hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`.
-- `~/www/`: página de `savoy`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
+- `~/www/`: página de `savoy`, que se edita y se publica desde el depósito `rhed-www`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
+- `~/www/museo-sbcs/`: página del *Museo de SBCs*, del mismo depósito.
 - `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
 - `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo.
+- `/etc/uptimed.conf`: cada cuánto se guardan los récords de uptime y desde qué duración cuentan.
 - `/root/tinygs.conf`: el proxy de TinyGS que tenía [dux-de-venecia](../dux-de-venecia/), en espera de finalizar la migración.
 
 ## Mantenimiento
@@ -53,6 +57,7 @@
 - [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
 - [ ] Verificar estado de PHP-FPM: `systemctl status php8.4-fpm`
+- [ ] Verificar estado de uptimed: `systemctl status uptimed`
 - [ ] Tareas de phpSysInfo: [MAINTENANCE.md](../../MAINTENANCE.md#phpsysinfo)
 
 ## Pendientes
@@ -63,11 +68,23 @@
   - Su firmware manda `Content-Length` dos veces en `/` y `/dashboard`, y NGINX lo rechaza con `502` desde la 1.23.0, sin opción para evitarlo.
 - [ ] Endurecer el firewall de la red `SBC`
   - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
-- [ ] *Museo de SBCs*
-- [ ] *Disco duro hipermegaRHED*
-- [ ] *MQTT hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-27 Página nueva, phpSysInfo y récords de uptime
+
+- Se publicó la página nueva, con el *Museo de SBCs* en `/museo-sbcs/`, desde el depósito `rhed-www`.
+
+- phpSysInfo usa el tema `dark` y muestra los récords de uptime, sin inodos ni opciones de montaje.
+
+- Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque la Raspberry Pi 4 no tiene reloj propio. Los timers con horario también la esperan.
+
+  ```bash
+  sudo apt install --no-install-recommends uptimed
+  sudo sed -i -e "s/^UPDATE_INTERVAL=.*/UPDATE_INTERVAL=300/" -e "s/^LOG_MINIMUM_UPTIME=.*/LOG_MINIMUM_UPTIME=300/" /etc/uptimed.conf
+  sudo systemctl restart uptimed
+  sudo systemctl enable systemd-time-wait-sync
+  ```
 
 ### 2026-12-25 Endurecimiento de SSH, phpSysInfo y proxies
 
