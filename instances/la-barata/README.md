@@ -32,9 +32,7 @@
 
 ## Mantenimiento
 
-- [ ] Revisar servicios caídos: `systemctl --failed`
-- [ ] Revisar uso de disco: `df -h /`
-- [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
+- [ ] Tareas comunes de LXC: [MAINTENANCE.md](../../MAINTENANCE.md#lxc)
 - [ ] Actualizar Open WebUI y Caddy: `docker compose -f /opt/open-webui/compose.yaml pull && docker compose -f /opt/open-webui/compose.yaml up -d`
   - Antes, leer las notas de la versión, cambiar las versiones en [compose.yaml](compose.yaml) y copiarlo a `/opt/open-webui/`.
 - [ ] Verificar que los contenedores estén arriba: `docker ps`

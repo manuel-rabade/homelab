@@ -34,10 +34,8 @@
 
 ## Mantenimiento
 
-- [ ] Revisar servicios caídos: `systemctl --failed`
-- [ ] Revisar uso de disco: `df -h / /srv`
+- [ ] Tareas comunes de LXC: [MAINTENANCE.md](../../MAINTENANCE.md#lxc)
 - [ ] Borrar los modelos que ya no se usen: `docker exec ollama ollama list` y `docker exec ollama ollama rm <modelo>`
-- [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
 - [ ] Actualizar Ollama: `docker compose -f /opt/ollama/compose.yaml pull && docker compose -f /opt/ollama/compose.yaml up -d`
   - Antes, cambiar la versión de la imagen en [compose.yaml](compose.yaml) y copiarlo a `/opt/ollama/`.
 - [ ] Verificar que Ollama detecte la GPU: `docker logs ollama 2>&1 | grep 'inference compute'`

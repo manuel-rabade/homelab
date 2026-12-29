@@ -14,7 +14,7 @@ Tareas de mantenimiento comunes a varios hosts. Las tareas propias de cada host 
 Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/) y [balalaika](instances/balalaika/). Las excepciones se anotan en la página de cada host.
 
 - [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
-- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
+- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs`
 - [ ] Actualizar dotfiles (`root` y `manuel`): `git -C ~ pull`
 - [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
 - [ ] Reiniciar: `reboot`
@@ -33,7 +33,7 @@ Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-ven
 Aplica a [covadonga](hosts/covadonga/) y [la-faena](hosts/la-faena/). Es la rutina de [Linux](#linux) sin los dotfiles, que estos hosts no tienen, ni la plantilla de `/etc/hosts`, porque Proxmox necesita que el hostname resuelva a la IP real del host. Las excepciones se anotan en la página de cada host.
 
 - [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
-- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay`
+- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs`
 - [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
 - [ ] Revisar las instancias antes de reiniciar: `qm list` y `pct list`
   - Al reiniciar, Proxmox apaga las instancias en orden, pero al arrancar solo levanta las que tienen `onboot: 1`; anotar las que estén corriendo sin esa opción para arrancarlas a mano después.
@@ -45,6 +45,14 @@ Aplica a [covadonga](hosts/covadonga/) y [la-faena](hosts/la-faena/). Es la ruti
   - Debe mostrar `Leap status: Normal` y un `System time` a menos de un segundo de la hora de NTP.
 - [ ] Verificar que SSH solo acepte llave pública: `sshd -T | grep -E '^(passwordauthentication|permitrootlogin) '`
   - Debe mostrar `passwordauthentication no` y `permitrootlogin without-password`, el nombre con el que `sshd -T` reporta `prohibit-password`.
+
+## LXC
+
+Aplica a [el-regio](instances/el-regio/) y [la-barata](instances/la-barata/). Las excepciones se anotan en la página de cada instancia.
+
+- [ ] Revisar servicios caídos: `systemctl --failed`
+- [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs`
+- [ ] Actualizar paquetes: `apt update && apt full-upgrade && apt autoremove`
 
 ## phpSysInfo
 

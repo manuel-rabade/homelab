@@ -24,7 +24,7 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
 - [ ] Evaluar migrar `el-respiro` de QTS a TrueNAS Community Edition
   - QTS queda intacto en la flash interna y TrueNAS arranca desde un disco propio (un SSD por USB o un slot M.2 libre), así que el cambio se revierte con el orden de arranque del BIOS.
   - El RAID 1 de QTS (mdadm y LVM) no sirve para ZFS: hay que borrar los dos discos de 16 TB y volver a copiar todo, con el disco externo como única copia mientras tanto, salvo que antes exista la copia fuera de casa del punto de respaldos.
-  - Lo que depende de QTS, como [backup-usb](hosts/el-respiro/backup-usb) con HBS y Notification Center, se reimplementa; las instantáneas, las pruebas SMART programadas y las alertas vienen integradas.
+  - Lo que depende de QTS, como [backup-usb](hosts/el-respiro/backup-usb) con `HBS` y `Notification Center`, se reimplementa; las instantáneas, las pruebas SMART programadas y las alertas vienen integradas.
   - [ ] Investigar si alguien ya instaló TrueNAS en un TS-253E
     - También en modelos con el mismo hardware. Interesan sobre todo los problemas con el ventilador y los LEDs del frente.
 - [ ] Evaluar conectar `barba-azul` a `IOT` por una VLAN y filtrar lo que le llega

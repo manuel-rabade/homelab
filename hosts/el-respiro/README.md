@@ -32,7 +32,7 @@
 
 ## Archivos de configuración y scripts
 
-- [backup-usb](backup-usb): prende y apaga el disco externo por medio de Home Assistant, y vigila los trabajos de HBS que respaldan en él.
+- [backup-usb](backup-usb): prende y apaga el disco externo por medio de Home Assistant, y vigila los trabajos de `HBS` que respaldan en él.
 - `/etc/config/crontab`: programación de [backup-usb](backup-usb).
 - `~/.ha-token`: token de acceso a Home Assistant.
 - `~/.ha-cert.pem`: copia del certificado autofirmado de [barba-azul](../barba-azul/), el único en el que confía [backup-usb](backup-usb).
@@ -73,7 +73,7 @@
 - [ ] Verificar respaldos automáticos del sistema: `File Station → RAID → backups → el-respiro`
   - [ ] Respaldar la configuración antes de actualizar: `Control Panel → System → Backup / Restore → Back Up Now`
 - [ ] Actualizar QTS: `Control Panel → System → Firmware Update`
-  - Si la NAS lleva mucho tiempo encendida, QTS la reinicia primero sin instalar nada; al volver hay que dar `Update` otra vez.
+  - Si el NAS lleva mucho tiempo encendido, QTS lo reinicia primero sin instalar nada; al volver hay que dar `Update` otra vez.
 - [ ] Actualizar las apps: `App Center → My Apps → Install Updates: All`
   - Actualizar `Container Station` reinicia los contenedores, y `SMB Service` corta un momento las carpetas compartidas.
   - Repetir hasta que la sección `Update` quede vacía: al actualizar unas apps pueden aparecer otras.
@@ -90,7 +90,7 @@
   - [ ] Abrir una carpeta compartida por SMB
     - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde [la-esperanza](../la-esperanza/), que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
   - [ ] Verificar Tailscale desde una computadora de la tailnet: `tailscale ping el-respiro`
-    - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de QuFirewall.
+    - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de `QuFirewall`.
   - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
     - Es una línea agregada a mano en un archivo que QTS administra y puede reescribir; para reponerla, ver la [Bitácora del 2026-08-16](#2026-08-16-respaldo-automático-al-disco-externo).
 - [ ] Revisar de nuevo las alertas en la campana de la barra superior
@@ -103,7 +103,7 @@
 - [ ] Configurar instantáneas
 - [ ] Actualizar Jellyfin
 - [ ] Activar la transcodificación por GPU en Jellyfin
-  - El contenedor no recibe `/dev/dri`, así que transcodifica por CPU aunque la NAS tiene la GPU integrada del Celeron J6412. Hay que recrearlo con `--device /dev/dri`, así que conviene hacerlo junto con la actualización, y después activar Intel QuickSync en `Dashboard → Playback → Transcoding`.
+  - El contenedor no recibe `/dev/dri`, así que transcodifica por CPU aunque el NAS tiene la GPU integrada del Celeron J6412. Hay que recrearlo con `--device /dev/dri`, así que conviene hacerlo junto con la actualización, y después activar Intel QuickSync en `Dashboard → Playback → Transcoding`.
 - [ ] Monitorear la copia de seguridad programada de la configuración
   - Entre el 2026-08-23 y el 2026-12-19 no generó archivos en `/share/backups/el-respiro`, y el 2026-12-20 sí generó uno. En teoría fue porque QTS no crea un respaldo si la configuración no cambió desde el anterior, pero el 2026-12-19 también se desmarcó y volvió a marcar la programación, lo que reescribe su entrada de cron, y pudo haberse arreglado por eso.
   - [ ] Revisar que aparezca un archivo nuevo al día siguiente de cada cambio de configuración
@@ -121,7 +121,7 @@
   ```
 
 - Tras reiniciar, Jellyfin rechazaba las conexiones desde la tailnet (`RejectDueToRemoteAccessDisabled`): con `LAN networks` vacío solo trata como locales los rangos privados. Se agregaron `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` y `100.64.0.0/10` en `Dashboard → Networking → LAN networks`, sin activar el acceso remoto.
-- `Backup SSD` seguía copiando `incomplete` al disco externo, porque HBS no aplicó la exclusión de `Rules` escrita con la ruta completa. Se cambió por el nombre `incomplete` a secas, y un archivo de prueba confirmó que la carpeta ya no se copia.
+- `Backup SSD` seguía copiando `incomplete` al disco externo, porque `HBS` no aplicó la exclusión de `Rules` escrita con la ruta completa. Se cambió por el nombre `incomplete` a secas, y un archivo de prueba confirmó que la carpeta ya no se copia.
 
 ### 2026-12-26 Interfaz web solo por HTTPS
 
@@ -156,21 +156,21 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
 
-Se instaló Tailscale desde `App Center` y la NAS quedó como nodo de la tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo desde fuera de casa.
+Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo desde fuera de casa.
 
-El perfil activo de QuFirewall, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
+El perfil activo de `QuFirewall`, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
 
 De paso se hizo un mantenimiento a fondo:
 
-- QTS pasó de 5.2.9 a 5.2.11, junto con seis apps. Como la NAS llevaba encendida desde septiembre, QTS se reinició primero sin instalar nada y hubo que volver a dar `Update` al regresar.
+- QTS pasó de 5.2.9 a 5.2.11, junto con seis apps. Como el NAS llevaba encendido desde septiembre, QTS se reinició primero sin instalar nada y hubo que volver a dar `Update` al regresar.
 - El `Security Checkup` programado no corría desde el 2026-06-30: la autorización de la cuenta `Log On As` había caducado (`Authorization Expired`) y la programación aparecía como `Unavailable`, con una alerta cada semana. Se renovó con `Apply` en el icono de calendario, la programación quedó los viernes a las 03:00 y el escaneo, ya con todo actualizado, salió `No risk detected`.
-- La carpeta `backups`, donde QTS guarda los respaldos de su configuración, no estaba en ningún trabajo de HBS y solo vivía en el RAID. Se agregó a `Backup RAID`, que la copia a `Backup/RAID/backups` en el disco externo.
+- La carpeta `backups`, donde QTS guarda los respaldos de su configuración, no estaba en ningún trabajo de `HBS` y solo vivía en el RAID. Se agregó a `Backup RAID`, que la copia a `Backup/RAID/backups` en el disco externo.
 
 ### 2026-08-16 Respaldo automático al disco externo
 
-El disco externo está alimentado por un enchufe inteligente y permanece apagado entre respaldos. Quien copia los datos es HBS, con sus propios trabajos y su propia programación, los jueves a las 2:05; [backup-usb](backup-usb) arranca por cron a las 2:00 y solo se encarga de la corriente y de mirar: prende el enchufe por la API de Home Assistant, espera el montaje, sigue en el registro de eventos cuándo arranca y cuándo termina cada trabajo y, si todos salieron bien, desmonta y apaga el disco. Cada paso se reporta por `Notification Center` y queda en `~/backup-usb.log`.
+El disco externo está alimentado por un enchufe inteligente y permanece apagado entre respaldos. `HBS` copia los datos con su propia programación, los jueves a las 2:05, y [backup-usb](backup-usb) se encarga del disco: lo prende a las 2:00 por medio de Home Assistant, vigila los trabajos y, si todos salieron bien, lo desmonta y lo apaga. Cada paso se reporta por `Notification Center`.
 
-El script no lanza los trabajos: la API de HBS exige el SID de un login de admin, así que un script desatendido tendría que guardar esa contraseña.
+El script no lanza los trabajos de `HBS`, porque tendría que guardar la contraseña de un admin.
 
 Cron lo ejecuta con una línea agregada a mano en `/etc/config/crontab`:
 
