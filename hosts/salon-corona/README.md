@@ -7,8 +7,8 @@
   - 8 GB eMMC
   - 2 Ethernet 2.5G
   - 4 Ethernet 1G
-  - Wi-Fi 802.11ac/ax/n
-  - Wi-Fi 802.11ax/b/g/n
+  - Wi-Fi 802.11ax (5 GHz)
+  - Wi-Fi 802.11ax (2.4 GHz)
 - OS: [OpenWrt](https://openwrt.org) 24
 - Redes:
   - `LAN` 192.168.1.1

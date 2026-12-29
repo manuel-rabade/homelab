@@ -4,7 +4,7 @@
 - Hardware: [KAMRUI E3B](https://store.kamrui.com/products/e3b-mini-pc)
   - AMD Ryzen 7 7730U (Zen 3 8C/16T, hasta 4.5 GHz)
   - AMD Radeon Graphics (Vega, 8 CU)
-  - 16 GB DDR4 RAM (2 × 8 GB)
+  - 16 GB LPDDR4X RAM
   - 512 GB SSD SATA M.2 Superheer
   - Ethernet 1G
   - Wi-Fi 802.11ax

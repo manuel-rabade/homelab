@@ -2,8 +2,8 @@
 
 - Propósito: NAS
 - Hardware: [QNAP TS-253E](https://www.qnap.com/en/product/ts-253e)
-  - Intel Celeron J6412 (quad-core 2.0 GHz)
-  - 16 GB DDR4 RAM
+  - Intel Celeron J6412 (Tremont quad-core, hasta 2.6 GHz)
+  - 16 GB DDR4 RAM (2 × 8 GB)
   - 1 TB SSD NVMe [Kingston NV3](https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd)
   - 2 × 16 TB SATA RAID 1
     - [Toshiba N300](https://www.toshiba-storage.com/products/toshiba-internal-hard-drives-n300/)
