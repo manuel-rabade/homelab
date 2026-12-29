@@ -125,14 +125,14 @@ docker exec ollama ollama pull inkling-2-mini
 
 Se compararon con la pregunta `cual es el significado de la vida?`, una vez cada uno, directo en Ollama y con 32K de contexto. Los seis corrieron al 100% en la GPU:
 
-| Modelo | Hecho por | Peso | Tokens (entrada / salida) | Carga | Primer token | Inicio de la respuesta | Total | Velocidad |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `gpt-oss:20b` | OpenAI | 13 GB | 76 / 997 | 9.0 s | 1.0 s | 11.8 s | 50.8 s | 19.9 tokens/s |
-| `qwen3:8b` | Alibaba | 5.2 GB | 20 / 1492 | 5.8 s | 0.7 s | 38.0 s | 1 min 35 s | 15.7 tokens/s |
-| `gemma4:26b` | Google | 18 GB | 24 / 1528 | 16.7 s | 0.7 s | 23.9 s | 1 min 5 s | 23.8 tokens/s |
-| `qwen3.6:35b` | Alibaba | 22 GB | 19 / 1407 | 22.5 s | 1.2 s | 28.1 s | 41.4 s | 35.2 tokens/s |
-| `flint-1.1` | Recursive | 24 GB | 13 / 1744 | 23.5 s | 0.8 s | 27.9 s | 49.2 s | 36.2 tokens/s |
-| `inkling-2-mini` | Thinking Machines | 19 GB | 23 / 311 | 17.5 s | 2.1 s | 10.0 s | 41.8 s | 7.7 tokens/s |
+| Modelo | Tamaño | Tokens E/S | Carga | Primer<br>token | Inicio<br>respuesta | Total | Velocidad |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `gpt-oss:20b`<br>OpenAI | 13 GB | 76 / 997 | 9.0 s | 1.0 s | 11.8 s | 50.8 s | 19.9 tokens/s |
+| `qwen3:8b`<br>Alibaba | 5.2 GB | 20 / 1492 | 5.8 s | 0.7 s | 38.0 s | 1 min 35 s | 15.7 tokens/s |
+| `gemma4:26b`<br>Google | 18 GB | 24 / 1528 | 16.7 s | 0.7 s | 23.9 s | 1 min 5 s | 23.8 tokens/s |
+| `qwen3.6:35b`<br>Alibaba | 22 GB | 19 / 1407 | 22.5 s | 1.2 s | 28.1 s | 41.4 s | 35.2 tokens/s |
+| `flint-1.1`<br>Recursive | 24 GB | 13 / 1744 | 23.5 s | 0.8 s | 27.9 s | 49.2 s | 36.2 tokens/s |
+| `inkling-2-mini`<br>Thinking Machines | 19 GB | 23 / 311 | 17.5 s | 2.1 s | 10.0 s | 41.8 s | 7.7 tokens/s |
 
 La carga es del disco a la GPU, sin nada en caché, y los demás tiempos se cuentan con el modelo ya cargado. El primer token suele ser del razonamiento, que también cuenta en los tokens de salida, y el inicio de la respuesta es lo primero que se lee. Las respuestas completas están en [model-comparison-20261227.md](model-comparison-20261227.md).
 
