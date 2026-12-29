@@ -68,17 +68,16 @@
 - [ ] Crear la zona `GUEST` para visitas
   - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, su DHCP y una zona de firewall que rechace lo que va hacia otra zona, solo salga a `wan` y abra en el router solo ping, DHCP y DNS.
   - Usar el SSID actual de la `DMZ` con los clientes aislados entre sí.
-- [ ] Limitar la salida a internet de la `DMZ`
-  - Hoy la zona `dmz` reenvía sin restricciones a `wan`. La idea es limitar a los equipos de la `DMZ`, sobre todo en ancho de banda.
-- [ ] Limitar la salida a internet de `SBC`
-  - Hoy su tráfico llega por [savoy](../savoy/) a la zona `dmz` y sale sin restricciones a `wan`.
-- [ ] Limitar la salida a internet de `VPS`
-  - Hoy su tráfico llega por [la-faena](../la-faena/) a la zona `dmz` y sale sin restricciones a `wan`.
-- [ ] Controlar por dispositivo la salida a internet de `IOT` y `MEDIA`
-  - Hoy las zonas `iot` y `media` reenvían sin restricciones a `wan`. Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
-- [ ] Aislar entre sí los dispositivos de `IOT`
-  - [barba-azul](../barba-azul/) entra a `IOT` por la misma Wi-Fi y habla directo con los dispositivos, así que el aislamiento también lo cortaría a él.
-- [ ] Aislar entre sí los dispositivos de `MEDIA`
+- [ ] Endurecer las reglas de `DMZ`, `SBC`, `VPS`, `IOT`, `MEDIA` y `GUEST`
+  - [ ] Bloquear el acceso al módem (`192.168.100.1`)
+  - [ ] Limitar la salida a internet de `DMZ`, `SBC` y `VPS` en ancho de banda y en servicios
+    - Bloquear correo (`25`, `465` y `587`), SSH (`22`), Telnet (`23`), SMB (`139` y `445`) y RDP (`3389`).
+    - Si un servicio necesita mandar correo, abrirle solo su servidor SMTP.
+    - A `GUEST` se le limita solo el ancho de banda.
+  - [ ] Controlar por dispositivo la salida a internet de `IOT` y `MEDIA`
+    - Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
+  - [ ] Aislar entre sí los dispositivos de `IOT` y los de `MEDIA`
+    - [barba-azul](../barba-azul/) entra a `IOT` por la misma Wi-Fi y habla directo con los dispositivos, así que el aislamiento también lo cortaría a él.
 - [ ] Quitar el gateway sobrante de `lan`: `Network → Interfaces → lan → General Settings`
   - `network.lan.gateway` apunta a `192.168.100.1`, que no está en `br-lan`, así que el kernel no instala esa ruta y la ruta por omisión real sale por `wan`.
 
