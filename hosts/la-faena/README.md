@@ -30,6 +30,7 @@
 - `/etc/network/interfaces`: Wi-Fi `nic1` con IP fija, las credenciales de la red y el ahorro de energía apagado, bridge interno `vmbr0` sin puertos físicos y Ethernet `nic0` sin dirección.
 - `/usr/local/lib/systemd/network/50-pmx-nic1.link`: fija el nombre `nic1` de la tarjeta Wi-Fi. Lo genera Proxmox con `Type=ether` y está cambiado a mano a `Type=wlan`.
 - `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic1`.
+- [nftables.conf](nftables.conf): firewall del host y de `VPS`. Al host solo entran SSH, la interfaz web y ping, y las instancias solo salen a internet, aisladas entre sí. En el host vive en `/etc/nftables.conf`.
 
 ## Mantenimiento
 
@@ -41,6 +42,9 @@
     - `Offline_Uncorrectable`
     - `UDMA_CRC_Error_Count`
 - [ ] Tareas comunes de Proxmox: [MAINTENANCE.md](../../MAINTENANCE.md#proxmox)
+- [ ] Verificar que el firewall esté cargado: `nft list ruleset`
+  - Deben aparecer las tablas `inet vps` y `bridge vps`, con `policy drop` en `input` y `forward` de la primera.
+  - Los contadores muestran el tráfico bloqueado. Si alguno crece mucho, investigar qué instancia lo genera.
 
 ## Pendientes
 
@@ -57,13 +61,22 @@
 - [ ] Subir el Wi-Fi a WPA3
 - [ ] Buscar una actualización del BIOS que corrija el reloj `tsc`
   - El kernel lo marca como inestable y usa `hpet`, que es más lento.
-- [ ] Endurecer el firewall
-  - La red `VPS` debe quedar aislada, porque hospeda servidores públicos.
-  - [salon-corona](../salon-corona/) no deja pasar `VPS` hacia `LAN`, `IOT`, `MEDIA` ni `SBC`, y tiene pendiente limitar su salida a internet. Lo que no pasa por el router se filtra aquí: el tráfico de `VPS` hacia los demás equipos de la `DMZ`, que sale directo por `nic1`, y hacia el propio `la-faena`, con su SSH y su interfaz web.
 - [ ] Endurecer los permisos de `/etc/network/interfaces`
+  - Con `600`, la interfaz web no puede leer las redes, porque corre como `www-data`.
 - [ ] Instalar el servidor Matrix de la *hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-28 Firewall del host y de VPS
+
+- Se agregó [nftables.conf](nftables.conf) para proteger al host y aislar `VPS`. SSH y la interfaz web solo aceptan a la `LAN` y a la tailnet, que llega por [la-esperanza](../la-esperanza/) con su IP. Las instancias salen a internet, menos por el puerto 25, y no alcanzan las redes privadas ni a las demás instancias. Al host solo le pueden hacer ping. Como no llegan al DNS del router, deben usar uno público.
+- Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH y la interfaz web respondían:
+
+  ```bash
+  systemd-run --on-active=5min --unit=fw-rollback systemctl disable --now nftables
+  systemctl enable --now nftables
+  systemctl stop fw-rollback.timer
+  ```
 
 ### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
 
