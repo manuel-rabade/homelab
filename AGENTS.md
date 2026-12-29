@@ -53,7 +53,7 @@ The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) grou
 
 Each host has a folder `hosts/hostname/` whose `README.md` is the source of truth for that host. Every host page has the same structure, in this order. The identity bullets and every `##` section are **always present**; an empty `##` section holds the line `Nada por ahora.` instead of being omitted.
 
-1. `# hostname`: matches the folder name.
+1. `# hostname`: matches the folder name (see [Naming hosts](#naming-hosts)).
 2. **Identity bullets**, in order, the fields the inventory table mirrors:
    - `- Propósito:` short role, one phrase.
    - `- Hardware:` the specific machine model, linked; internal components as 2-space sub-bullets when relevant, ordered processor, graphics, RAM, storage, networking, then expansion:
@@ -86,7 +86,7 @@ Each host has a folder `hosts/hostname/` whose `README.md` is the source of trut
    - An entry records what changed and the finding worth remembering, in the impersonal voice (`Se instaló…`, `Se cambió…`), never in the first person nor as instructions. A small change is one line naming the file or setting and what it does (`` Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública. ``). A reason goes in only when it is known to be true, not guessed.
    - A series of independent changes is a `-` list, one bullet per change, with its code block indented beneath it. A story with context, where each step follows from the last, is prose.
    - Commands that were run go in the entry as code blocks, even when they will be needed again (a `docker run` that recreates a container, the line that restores a cron entry): a `## Mantenimiento` task or a `## Pendientes` item that needs them links the entry. Only scripts and config files are kept as files, in the host's folder and listed in `## Archivos de configuración y scripts`, like [go-librespot/config.yml](hosts/la-esperanza/go-librespot/config.yml); the entry links them instead of copying them. A short config file can stay in the entry as a code block instead.
-   - How a script works, or what had to be learned to write it, goes in the script's own comments, not in the entry.
+   - An entry about a script explains at a high level what it does and why it works that way. Its internals, and what had to be learned to write it, go in the script's own comments.
 
 Template:
 
@@ -204,6 +204,14 @@ Nada por ahora.
 Resumen del trabajo realizado.
 ```
 
+## Naming hosts
+
+A hostname is the proper name of the place it is named after, in lowercase, without accents and with hyphens for spaces. This covers computers, instances and the devices with a hostname.
+
+- It takes the article (`el`, `la`) only when the article is part of the place's name: `la-faena`, but `savoy`.
+- `dux-de-venecia` is the one exception: it drops the article of El Dux de Venecia because the name is already long.
+- Whenever I pick or propose a new hostname, give me feedback on it before it is set up anywhere: whether it follows this rule (check the place's real name instead of assuming it), whether it is easy to confuse with an existing one, and how it reads in commands and URLs. Suggest an alternative when something is off.
+
 ## Dispositivos IoT y Multimedia
 
 Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Hostname | Red`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). `Red` holds the zone and, for a device with a reserved address, its IP joined to it by `&nbsp;` (`` `IOT`&nbsp;192.168.3.2 ``). `Hostname` holds the hostname in backticks, its hyphens written as non-breaking hyphens (U+2011) so it never wraps (`` `la‑pasita` ``). Leave it blank for devices without a reserved address.
@@ -231,6 +239,14 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
 
 [TODO.md](TODO.md) is authored directly: the backlog of improvements for the homelab, roughly in priority order. It follows the format of a host's `## Pendientes`: one `- [ ]` checkbox per item, a short instruction without a trailing period, with plain sub-bullets as full sentences for context and nested checkboxes for sub-steps. An item that concerns a single host goes to that host's `## Pendientes` instead, unless it is still hypothetical: an idea to evaluate rather than decided work (a migration, a replacement, an experiment) stays here, naming the host in the item, so a host page only carries work that is actually planned. When an item is done, remove it; the work itself is recorded in the Bitácora of the hosts it touched.
 
+## Before writing
+
+Read the context before generating anything, documentation above all. Having read this guide at the start of the session is not enough:
+
+1. **The rule**: reread the section of this guide that covers what is about to be written (for a log entry, step 8 of the [host page](#host-page) and [Bitácora](#bitácora)).
+2. **The surroundings**: read the whole page being changed, the pages it links that the change touches, and two or three recent pieces of the same kind (entries, rows, tasks) for their length and voice. When an existing piece contradicts this guide, the guide wins: point it out instead of copying it.
+3. **The draft**: check it against that section rule by rule, and fix it before showing it.
+
 ## Writing conventions
 
 - **Language**:
@@ -242,6 +258,7 @@ Checked boxes (`[x]`) are ephemeral working state for a service pass; never comm
   - The containers and virtual machines of a Proxmox host, its «guests», are «instancias» in Spanish prose, never «huéspedes» nor «invitados». The verb «hospedar» is fine.
   - Zone codes take no article, like proper names (`` hacia `IOT` ``, `` de `SBC` ``), except `LAN` and `DMZ`: they are common nouns in Spanish, so they take «la» when they stand alone (`` en la `LAN` ``, `` hacia la `DMZ` e internet ``). In a list of zones every code goes bare, `LAN` and `DMZ` included (`` no deja que `DMZ`, `SBC` ni `VPS` lleguen a la `LAN` ``).
   - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet personal», «de la tailnet», «a la tailnet», never «el tailnet».
+  - «NAS» is masculine in Spanish prose: «el NAS», «del NAS», never «la NAS».
   - The operating system is «OS» in Spanish prose too, as the `OS:` identity bullet spells it, never «SO», and it is masculine: «el OS pasó a 18.5», «se actualizó el OS».
 - **Dashes**: use a regular hyphen (`-`); never em dashes (`—`) or en dashes (`–`).
 - **Lines**: let prose flow, one line per paragraph; don't hard-wrap by hand.
@@ -285,14 +302,14 @@ PR messages follow the same voice.
 
 ### Before a commit
 
-Before proposing a commit, check what it touches:
+Before proposing a commit, reread this whole guide from the file, not from memory, and check the full diff and the commit message against every rule that applies to them, content as well as format. The list below is the minimum, not the limit: a rule that isn't on it still counts.
 
-1. **Derived views**: the tables in [README.md](README.md) match the host pages that changed: inventory cells, and for the Bitácora the date, anchor and order of each row, with one row per entry. The `## Linux` host list in [MAINTENANCE.md](MAINTENANCE.md) matches the hosts that link it.
+1. **Derived views**: the tables in [README.md](README.md) match the host pages that changed: inventory cells, and for the Bitácora the date, anchor and order of each row, with one row per entry. The host list of each group in [MAINTENANCE.md](MAINTENANCE.md) matches the hosts and instances that link it.
 2. **Section summaries**: each summary paragraph in [README.md](README.md) still agrees with the content below it (see [Resúmenes de sección](#resúmenes-de-sección)).
 3. **Writing conventions**: no em or en dashes, link text without backticks, every fenced block tagged with its language, trailing periods and colons by kind of line (task, sentence or fragment), Spanish only in the documentation prose and «depósito» for repository (see [Writing conventions](#writing-conventions)).
 4. **Links**: internal links and anchors resolve, and new or changed external links respond. When a site refuses automated checks, say so instead of assuming the link works.
 5. **Public repository**: the check in [Public repository](#public-repository).
-6. **Report**: when proposing the commit, say what was checked and what could not be.
+6. **Report**: when proposing the commit, say what was checked, what was fixed along the way and what could not be checked.
 
 ## Remote hosts
 
