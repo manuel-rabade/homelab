@@ -49,6 +49,17 @@
 
 ## Pendientes
 
+- [ ] Pedir una llave para usar Ollama por la red
+  - Ollama no revisa llaves, así que cualquier equipo de la `LAN` o de los usuarios de la tailnet puede usarlo, y también borrar o descargar modelos.
+  - Poner Caddy enfrente, en el mismo puerto `11434`, con una llave por aplicación: Open WebUI y Home Assistant. Las llaves se guardan solo en `/opt/ollama/.env`.
+  - Bloquear por la red descargar, borrar y crear modelos, que se siguen administrando con `docker exec`.
+  - Hacerlo antes de conectar más cosas a Ollama.
+- [ ] Escoger el modelo principal
+  - Hacerles las mismas preguntas a todos los modelos y comparar las respuestas completas: una abierta, un dato conocido para ver cuál inventa, un texto por redactar y una que se conteste solo con un `.md` de contexto.
+  - Al terminar, borrar los que no se vayan a usar.
+- [ ] Escoger un modelo rápido para mensajes cortos, como los de Home Assistant
+  - Debe contestar en 2 o 3 segundos, sin pensar antes, siempre cargado en la GPU y con un `.md` corto de contexto.
+  - Los candidatos son `gemma4:e2b`, `qwen3.5:4b`, `gemma4:e4b` y `gemma4:26b` sin pensar.
 - [ ] Agregar los embeddings a Ollama: `docker exec ollama ollama pull nomic-embed-text`
 - [ ] Evaluar Lemonade, Whisper y ComfyUI
 - [ ] Comparar la velocidad de Ollama con ROCm contra Vulkan

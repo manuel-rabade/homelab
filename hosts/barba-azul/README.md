@@ -67,6 +67,11 @@
     - Un add-on que agregue la ruta al arrancar: depende de un add-on de terceros y a veces falla.
     - DHCP con IP reservada: recibiría la ruta por la opción 121 de [salon-corona](../salon-corona/), pero la `LAN` deja de tener IP fija.
     - Quedarse con el NOTRACK: no requiere nada más.
+- [ ] Conectar Home Assistant a Ollama en [el-regio](../../instances/el-regio/)
+  - Antes, pedir una llave en Ollama y escoger el modelo rápido, que son pendientes de [el-regio](../../instances/el-regio/).
+  - En `Settings → Devices & services → Add Integration → Ollama`, usar la URL `http://el-regio.homelab:11434` y la llave de Home Assistant.
+  - En `Add conversation agent`, poner el `.md` de contexto en `Instructions`, elegir `Device control` en `AI tools` y dejar apagado `Think before responding`.
+  - Exponer a Assist solo un par de luces al principio, y dejar fuera la bomba, los calentadores y el enchufe del disco de respaldo.
 
 ## Bitácora
 
