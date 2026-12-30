@@ -16,6 +16,7 @@
 ## Servicios
 
 - Hipervisor para contenedores LXC y máquinas virtuales en la `DMZ`, conectado por Wi-Fi.
+  - [bombay](../../instances/bombay/): máquina virtual para el servidor público del homelab.
 - Gateway de `VPS`, la red interna de las instancias.
 
 ## Referencias

@@ -80,13 +80,14 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 
 ## Instancias
 
-Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. `balalaika` es un servidor público rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
+Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. Los servidores públicos son `balalaika`, rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa, y `bombay`, en `la-faena`, que todavía no se expone. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
 
 | Hostname | Propósito | Tipo | Hardware y OS | Redes |
 | -------- | --------- | ---- | ------------- | ----- |
 | [balalaika](instances/balalaika/) | Servidor público | VM [GCP](https://cloud.google.com) | 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org) 12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
 | [el-regio](instances/el-regio/) | Inferencia de LLMs | LXC [covadonga](hosts/covadonga/) | 8 núcleos, AMD Radeon 780M, 16 GB RAM, 40 GB en `/`, 200 GB en `/srv` con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.2 |
 | [la-barata](instances/la-barata/) | Aplicaciones de IA | LXC [covadonga](hosts/covadonga/) | 4 núcleos, 8 GB RAM, 40 GB en `/` con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.3 |
+| [bombay](instances/bombay/) | Servidor público | VM [la-faena](hosts/la-faena/) | 2 núcleos, 2 GB RAM, 40 GB en `/` con [Debian](https://www.debian.org) 13 (trixie) | `VPS`&nbsp;192.168.7.2 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -118,6 +119,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑29](instances/bombay/README.md#2026-12-29-instalación-de-bombay) | [bombay](instances/bombay/) | Alta de la primera máquina virtual de `la-faena`, un servidor público con Debian 13. Sale a internet y no alcanza al resto del homelab |
 | [2026‑12‑28](hosts/la-faena/README.md#2026-12-28-firewall-del-host-y-de-vps) | [la-faena](hosts/la-faena/) | Firewall con nftables: al host solo entran la `LAN` y la tailnet, y las instancias de `VPS` solo salen a internet, aisladas entre sí y de las redes privadas |
 | [2026‑12‑27](instances/la-barata/README.md#2026-12-27-instalación-de-la-barata) | [la-barata](instances/la-barata/) | Alta del contenedor LXC con Open WebUI, conectado a Ollama en `el-regio`. Caddy lo publica por HTTPS con un certificado autofirmado |
 | [2026‑12‑27](hosts/savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime) | [savoy](hosts/savoy/) | Página nueva con el *Museo de SBCs*, y phpSysInfo con tema oscuro y récords de uptime. No tiene reloj propio, así que `uptimed` espera la hora de internet para contar |
