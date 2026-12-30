@@ -16,18 +16,18 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cinco zonas segmentan el homelab por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` aislada para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). `VPN` es la tailnet personal en [Tailscale](https://tailscale.com).
+Cinco zonas segmentan el homelab por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). `VPN` es la tailnet personal en [Tailscale](https://tailscale.com).
 
-| Zona | Medio | Propósito | Políticas |
-| ---- | ----- | --------- | --------- |
+| Zona | Medio | Descripción | Políticas |
+| ---- | ----- | ----------- | --------- |
 | `LAN`&nbsp;192.168.1.0/24 | <kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd><br><kbd>Ethernet</kbd> | Equipos confiables | Sin restricciones |
-| `DMZ`&nbsp;192.168.2.0/24 | <kbd>5 GHz</kbd> | Equipos expuestos | Dispositivos aislados<br>Acceso a internet limitado |
-| `IOT`&nbsp;192.168.3.0/24 | <kbd>2.4 GHz</kbd> | Dispositivos IoT | Dispositivos aislados<br>Acceso a internet controlado por dispositivo |
-| `MEDIA`&nbsp;192.168.4.0/24 | <kbd>5 GHz</kbd> | Dispositivos multimedia | Dispositivos aislados<br>Acceso a internet controlado por dispositivo<br>Acceso limitado a `LAN` |
+| `DMZ`&nbsp;192.168.2.0/24 | <kbd>5 GHz</kbd> | Equipos expuestos | Clientes aislados con acceso limitado a internet |
+| `IOT`&nbsp;192.168.3.0/24 | <kbd>2.4 GHz</kbd> | Dispositivos IoT | Clientes aislados con acceso a internet controlado por dispositivo |
+| `MEDIA`&nbsp;192.168.4.0/24 | <kbd>5 GHz</kbd> | Dispositivos multimedia | Clientes aislados con acceso limitado a `LAN` y a internet controlado por dispositivo |
 | `VMS`&nbsp;192.168.5.0/24 | <kbd>Virtual</kbd> | VMs y contenedores privados | Sin restricciones |
-| `SBC`&nbsp;192.168.6.0/24 | <kbd>Ethernet</kbd> | Colección SBC | Red aislada<br>Acceso a internet limitado |
-| `VPS`&nbsp;192.168.7.0/24 | <kbd>Virtual</kbd> | Servidores virtuales públicos | Red aislada<br>Acceso a internet limitado por servidor |
-| `GUEST`&nbsp;192.168.8.0/24 | <kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd> | Equipos de visitas | Dispositivos aislados<br>Acceso a internet limitado |
+| `SBC`&nbsp;192.168.6.0/24 | <kbd>Ethernet</kbd> | Colección SBC | Red aislada con acceso limitado a internet |
+| `VPS`&nbsp;192.168.7.0/24 | <kbd>Virtual</kbd> | Servidores virtuales públicos | Red aislada con acceso a internet limitado por servidor |
+| `GUEST`&nbsp;192.168.8.0/24 | <kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd> | Equipos de visitas | Clientes aislados con acceso limitado a internet |
 | `VPN`&nbsp;100.64.0.0/10 | <kbd>WireGuard</kbd> | Acceso remoto | Acceso controlado por cliente |
 
 ### Mapa
@@ -80,18 +80,18 @@ Las computadoras administradas del homelab, sin contar las personales, cada una 
 
 ## Instancias
 
-Máquinas virtuales y contenedores LXC, en los hipervisores del homelab o rentados fuera de él, cada uno con su página en [instances/](instances/) como fuente de verdad. Los servidores públicos son `balalaika`, rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada del homelab, y `bombay`, en `la-faena`, que todavía no se expone. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
+Las máquinas virtuales y contenedores LXC del homelab, cada instancia con su página en [instances/](instances/) como fuente de verdad. Las privadas son las de IA local en `covadonga`: `el-regio` corre los modelos y `la-barata` las aplicaciones que los usan. Las públicas son servidores para internet, sin acceso al resto del homelab: `balalaika`, rentado en la nube, y `bombay`, en `la-faena`, que todavía no se expone.
 
-| Hostname | Propósito | Tipo | Hardware y OS | Redes |
-| -------- | --------- | ---- | ------------- | ----- |
-| [balalaika](instances/balalaika/) | Servidor público | VM [GCP](https://cloud.google.com) | 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org) 12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
-| [el-regio](instances/el-regio/) | Inferencia de LLMs | LXC [covadonga](hosts/covadonga/) | 8 núcleos, AMD Radeon 780M, 16 GB RAM, 40 GB en `/`, 200 GB en `/srv` con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.2 |
-| [la-barata](instances/la-barata/) | Aplicaciones de IA | LXC [covadonga](hosts/covadonga/) | 4 núcleos, 8 GB RAM, 40 GB en `/` con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.3 |
-| [bombay](instances/bombay/) | Servidor público | VM [la-faena](hosts/la-faena/) | 2 núcleos, 2 GB RAM, 40 GB en `/` con [Debian](https://www.debian.org) 13 (trixie) | `VPS`&nbsp;192.168.7.2 |
+| Hostname | Propósito | Tipo y OS | Redes |
+| -------- | --------- | --------- | ----- |
+| [balalaika](instances/balalaika/) | Servidor público | VM en [GCP](https://cloud.google.com) con [Debian](https://www.debian.org) 12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
+| [el-regio](instances/el-regio/) | Inferencia de LLMs | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.2 |
+| [la-barata](instances/la-barata/) | Aplicaciones de IA | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.3 |
+| [bombay](instances/bombay/) | Servidor público | VM en [la-faena](hosts/la-faena/) con [Debian](https://www.debian.org) 13 (trixie) | `VPS`&nbsp;192.168.7.2 |
 
 ## Dispositivos IoT y Multimedia
 
-Dispositivos de propósito específico, a diferencia de las computadoras de propósito general, repartidos entre las redes `IOT` y `MEDIA`. En `IOT` predominan enchufes inteligentes (Wemo, Kasa, Wyze), iluminación (Magic Home, Wiz), nodos LoRa para TinyGS y Meshtastic y una estación EcoFlow que respalda el homelab como UPS; en `MEDIA` están las bocinas, pantallas y el reproductor de Google.
+Los aparatos conectados del hogar que no son computadoras administradas. Los de automatización, desde el riego y la iluminación hasta la energía, se están integrando a `barba-azul` para controlarlos desde ahí. Los multimedia son las pantallas y bocinas para ver y escuchar contenido en distintos cuartos. Los nodos LoRa son para experimentar con radio: `la-pasita` recibe telemetría satelital y `cuatro-veinte` mensajes en malla.
 
 | Dispositivo | Propósito | Hostname | Red |
 | ----------- | --------- | -------- | --- |
