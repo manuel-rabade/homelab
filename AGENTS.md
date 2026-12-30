@@ -262,6 +262,7 @@ Read the context before generating anything, documentation above all. Having rea
   - Zone codes take no article, like proper names (`` hacia `IOT` ``, `` de `SBC` ``), except `LAN` and `DMZ`: they are common nouns in Spanish, so they take «la» when they stand alone (`` en la `LAN` ``, `` hacia la `DMZ` e internet ``). In a list of zones every code goes bare, `LAN` and `DMZ` included (`` no deja que `DMZ`, `SBC` ni `VPS` lleguen a la `LAN` ``). Two phrases in [README.md](README.md) are accepted exceptions and stay as they are: `` se administra por la `VPN` `` in the summary of [Instancias](#instancias), and `` Acceso limitado a `LAN` `` in the `Políticas` of `MEDIA`.
   - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet personal», «de la tailnet», «a la tailnet», never «el tailnet».
   - «NAS» is masculine in Spanish prose: «el NAS», «del NAS», never «la NAS».
+  - «Firewall» is masculine in Spanish prose, like «cortafuegos»: «el firewall», «del firewall», never «la firewall». It stays in English, never translated.
   - The operating system is «OS» in Spanish prose too, as the `OS:` identity bullet spells it, never «SO», and it is masculine: «el OS pasó a 18.5», «se actualizó el OS».
 - **Dashes**: use a regular hyphen (`-`); never em dashes (`—`) or en dashes (`–`).
 - **Lines**: let prose flow, one line per paragraph; don't hard-wrap by hand.
