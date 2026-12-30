@@ -21,7 +21,9 @@
 - Router principal y punto de acceso inalámbrico.
 - Aplica segmentación, enrutamiento y políticas de firewall entre las zonas de red.
 - Servidor DHCP de las redes `LAN`, `DMZ`, `IOT` y `MEDIA`.
-- Servidor DNS de todas las redes con los hosts locales bajo el dominio `homelab`, también para la tailnet personal: en la consola de Tailscale, `DNS → Nameservers` le manda `homelab` por split DNS a `192.168.2.1`, alcanzable por el subnet router de [la-esperanza](../la-esperanza/), y `DNS → Search domains` agrega `homelab` para los nombres cortos.
+- Servidor DNS de todas las redes y de la tailnet personal, con los hosts locales bajo el dominio `homelab`. En la tailnet se configura desde la consola de Tailscale:
+  - `DNS → Nameservers` le manda `homelab` por split DNS a `192.168.2.1`, alcanzable por el subnet router de [la-esperanza](../la-esperanza/).
+  - `DNS → Search domains` agrega `homelab` para los nombres cortos.
 
 ## Referencias
 
@@ -30,12 +32,27 @@
 
 ## Archivos de configuración y scripts
 
-- `/etc/config/network`: interfaces y bridges de cada zona. `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-dmz`, `br-iot` y `br-media` no tienen puertos y solo reciben redes Wi-Fi. El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet. Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
-- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`. Las reglas `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` de cada zona abren en el router solo ping, DHCP y DNS, `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`) y `Allow-TinyGS-Savoy` deja a [savoy](../savoy/) (`192.168.2.2`) llegar solo a la interfaz web de `la-pasita` en `IOT` (`192.168.3.2:80`). Las reglas `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN` sacan del seguimiento de conexiones el tráfico entre la `LAN` y `VMS`, como respaldo para los equipos de la `LAN` sin la ruta directa a `VMS`: sin ella la ruta es asimétrica y `drop_invalid` tira lo que el router ve a medias.
-- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes. Cada host e instancia tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada. En la `LAN`, la opción 121 entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión, porque quien acepta la 121 ignora el gateway normal.
-- `/etc/config/wireless`: las cinco redes Wi-Fi. En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí. En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
-- `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`. Las llaves autorizadas están en `/etc/dropbear/authorized_keys`.
-- `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS. El certificado autofirmado y su llave están en `/etc/uhttpd.crt` y `/etc/uhttpd.key`.
+- `/etc/config/network`: interfaces, bridges y rutas de cada zona.
+  - `br-lan` agrupa los puertos `lan1` a `lan5`, mientras que `br-dmz`, `br-iot` y `br-media` no tienen puertos y solo reciben redes Wi-Fi.
+  - El puerto WAN (`eth1`) va al módem del proveedor con la IP fija `192.168.100.2`, y el módem en `192.168.100.1` es su salida a internet.
+  - Las rutas estáticas llevan a `VMS` por [covadonga](../covadonga/), a `SBC` por [savoy](../savoy/) y a `VPS` por [la-faena](../la-faena/).
+- `/etc/config/firewall`: una zona por red. `lan` entra a todas las demás, mientras que `dmz`, `iot` y `media` rechazan lo que llega al router o va hacia otra zona y solo salen a `wan`.
+  - `Allow-Ping-*`, `Allow-DHCP-*` y `Allow-DNS-*` abren en el router solo ping, DHCP y DNS para cada zona.
+  - `Allow-Jellyfin-Media` deja a `MEDIA` llegar solo a Jellyfin en [el-respiro](../el-respiro/) (`192.168.1.3:8096`).
+  - `Allow-TinyGS-Savoy` deja a [savoy](../savoy/) (`192.168.2.2`) llegar solo a la interfaz web de `la-pasita` en `IOT` (`192.168.3.2:80`).
+  - `Block-Private-*` rechaza lo que sale por `wan` de `dmz`, `iot` y `media` hacia redes privadas, con el módem incluido.
+  - `Block-Ports-*` rechaza en esas mismas zonas la salida por los puertos TCP de SSH, Telnet, correo, RPC y SMB de Windows, RDP, ADB y VNC. Un servicio que mande correo necesita una excepción solo hacia su servidor SMTP.
+  - `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN` sacan del seguimiento de conexiones el tráfico entre la `LAN` y `VMS`, como respaldo para los equipos de la `LAN` sin la ruta directa a `VMS`: sin ella la ruta es asimétrica y `drop_invalid` tira lo que el router ve a medias.
+- `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes.
+  - Cada host e instancia tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada.
+  - En la `LAN`, la opción 121 entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión, porque quien acepta la 121 ignora el gateway normal.
+- `/etc/config/wireless`: las cinco redes Wi-Fi.
+  - En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí.
+  - En 2.4 GHz (`HT20`, canal 11) van `lan` con `sae-mixed` e `iot` solo con WPA2 (`psk2+ccmp`) y sin PMF, por compatibilidad con sus dispositivos.
+- `/etc/config/dropbear`: SSH solo con llave pública, sin password para ningún usuario, incluido `root`.
+- `/etc/dropbear/authorized_keys`: llaves públicas autorizadas para SSH.
+- `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS.
+- `/etc/uhttpd.crt` y `/etc/uhttpd.key`: certificado autofirmado de LuCI y su llave.
 - [dhcp-probe.py](dhcp-probe.py): manda un `DHCPDISCOVER` que pide la opción 121 y muestra la oferta del router, sin tomar una IP. Se corre con `sudo` desde un host de la `LAN` con IP fija, como [la-esperanza](../la-esperanza/).
 
 ## Mantenimiento
@@ -63,17 +80,16 @@
   - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
   - [ ] Cambiar la lista de paquetes de `## Mantenimiento` de `opkg list-installed` a `apk`
     - OpenWrt 25 reemplaza `opkg` por `apk`.
-- [ ] Cambiar el SSID de la red Wi-Fi de la `DMZ`
-  - El SSID actual se recicla para `GUEST`.
 - [ ] Crear la zona `GUEST` para visitas
-  - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, su DHCP y una zona de firewall que rechace lo que va hacia otra zona, solo salga a `wan` y abra en el router solo ping, DHCP y DNS.
-  - Usar el SSID actual de la `DMZ` con los clientes aislados entre sí.
-- [ ] Endurecer las reglas de `DMZ`, `SBC`, `VPS`, `IOT`, `MEDIA` y `GUEST`
-  - [ ] Bloquear el acceso al módem (`192.168.100.1`)
-  - [ ] Limitar la salida a internet de `DMZ`, `SBC` y `VPS` en ancho de banda y en servicios
-    - Bloquear correo (`25`, `465` y `587`), SSH (`22`), Telnet (`23`), SMB (`139` y `445`) y RDP (`3389`).
-    - Si un servicio necesita mandar correo, abrirle solo su servidor SMTP.
-    - A `GUEST` se le limita solo el ancho de banda.
+  - [ ] Cambiar el SSID de la red Wi-Fi de la `DMZ`
+    - El actual se recicla para `GUEST`. [savoy](../savoy/) y [la-faena](../la-faena/) se conectan por esa red, así que también hay que cambiarlo en ellos.
+  - [ ] Crear la red
+    - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, DHCP y los clientes del Wi-Fi aislados entre sí.
+  - [ ] Crear su zona de firewall
+    - Solo sale a `wan`, sin alcanzar las otras zonas, y en el router solo tiene ping, DHCP y DNS. Lleva una regla `Block-Private-*` como las demás zonas, pero no la de puertos.
+  - [ ] Limitar su ancho de banda
+- [ ] Endurecer el firewall de las otras zonas
+  - [ ] Limitar el ancho de banda de la salida a internet de `DMZ`, `SBC` y `VPS`
   - [ ] Controlar por dispositivo la salida a internet de `IOT` y `MEDIA`
     - Hace falta saber qué servicios en la nube usa cada dispositivo, incluidas las integraciones de [barba-azul](../barba-azul/), para dejar pasar solo eso.
   - [ ] Aislar entre sí los dispositivos de `IOT` y los de `MEDIA`
@@ -82,6 +98,52 @@
   - `network.lan.gateway` apunta a `192.168.100.1`, que no está en `br-lan`, así que el kernel no instala esa ruta y la ruta por omisión real sale por `wan`.
 
 ## Bitácora
+
+### 2026-12-29 Firewall de salida y nombres en el DNS
+
+- Se agregaron a `/etc/config/firewall` dos reglas por zona para `DMZ`, `IOT` y `MEDIA`, que podían salir a internet por cualquier puerto y llegar a la interfaz web del módem. `Block-Private-*` rechaza las redes privadas, con el módem incluido, y `Block-Ports-*` los puertos de correo y de acceso remoto. Las de `DMZ` también cubren a `SBC` y `VPS`, y las de las otras dos zonas son iguales:
+
+  ```text
+  config rule 'block_private_dmz'
+  	option name 'Block-Private-DMZ'
+  	option src 'dmz'
+  	option dest 'wan'
+  	option family 'ipv4'
+  	option proto 'all'
+  	list dest_ip '10.0.0.0/8'
+  	list dest_ip '100.64.0.0/10'
+  	list dest_ip '169.254.0.0/16'
+  	list dest_ip '172.16.0.0/12'
+  	list dest_ip '192.168.0.0/16'
+  	option target 'REJECT'
+
+  config rule 'block_ports_dmz'
+  	option name 'Block-Ports-DMZ'
+  	option src 'dmz'
+  	option dest 'wan'
+  	option proto 'tcp'
+  	option dest_port '22 23 25 135 139 445 465 587 2323 2525 3389 5555 5900'
+  	option target 'REJECT'
+  ```
+
+  ```bash
+  uci commit firewall && service firewall reload
+  ```
+
+- Las reglas se probaron desde [savoy](../savoy/), [la-faena](../la-faena/), [bombay](../../instances/bombay/) y [dux-de-venecia](../dux-de-venecia/). En `IOT` y `MEDIA` solo se comprobó que cargaran y que los dispositivos siguieran conectados.
+- Se quitaron `Allow-IPSec-ESP` y `Allow-ISAKMP`, las reglas de fábrica de OpenWrt que dejaban pasar IPSec desde internet hacia la `LAN`.
+
+  ```bash
+  for n in Allow-ISAKMP Allow-IPSec-ESP; do s=$(uci show firewall | grep "\.name=.$n.\$" | sed "s/\.name=.*//"); uci delete "$s"; uci commit firewall; done
+  service firewall reload
+  ```
+
+- Se agregaron al DNS dos instancias de `VPS`: [bombay](../../instances/bombay/), la primera, en `192.168.7.2`, y [el-jacalito](../../instances/el-jacalito/), la máquina virtual que se va a crear para el servidor Matrix de la *hipermegaRHED*, en `192.168.7.3`.
+
+  ```bash
+  uci add dhcp domain && uci set dhcp.@domain[-1].name='bombay' && uci set dhcp.@domain[-1].ip='192.168.7.2' && uci commit dhcp && service dnsmasq reload
+  uci add dhcp domain && uci set dhcp.@domain[-1].name='el-jacalito' && uci set dhcp.@domain[-1].ip='192.168.7.3' && uci commit dhcp && service dnsmasq reload
+  ```
 
 ### 2026-12-27 Tráfico entre la LAN y VMS y DNS de sus instancias
 

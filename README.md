@@ -120,6 +120,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
 | [2026‑12‑29](instances/bombay/README.md#2026-12-29-instalación-de-bombay) | [bombay](instances/bombay/) | Alta de la primera máquina virtual de `la-faena`, un servidor público con Debian 13. Sale a internet y no alcanza al resto del homelab |
+| [2026‑12‑29](hosts/salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns) | [salon‑corona](hosts/salon-corona/) | Firewall más estricto para lo que sale a internet desde `DMZ`, `SBC`, `VPS`, `IOT` y `MEDIA`, y nombres de `bombay` y `el-jacalito` en el DNS |
 | [2026‑12‑28](hosts/la-faena/README.md#2026-12-28-firewall-del-host-y-de-vps) | [la-faena](hosts/la-faena/) | Firewall con nftables: al host solo entran la `LAN` y la tailnet, y las instancias de `VPS` solo salen a internet, aisladas entre sí y de las redes privadas |
 | [2026‑12‑27](instances/la-barata/README.md#2026-12-27-instalación-de-la-barata) | [la-barata](instances/la-barata/) | Alta del contenedor LXC con Open WebUI, conectado a Ollama en `el-regio`. Caddy lo publica por HTTPS con un certificado autofirmado |
 | [2026‑12‑27](hosts/savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime) | [savoy](hosts/savoy/) | Página nueva con el *Museo de SBCs*, y phpSysInfo con tema oscuro y récords de uptime. No tiene reloj propio, así que `uptimed` espera la hora de internet para contar |
