@@ -119,6 +119,8 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 
 | Fecha | Host | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑29](hosts/savoy/README.md#2026-12-29-firewall-de-savoy-y-de-sbc) | [savoy](hosts/savoy/) | Firewall nuevo: la *hipermegaRHED* solo alcanza la página web y ping, y `SBC` queda aislada de las demás redes |
+| [2026‑12‑29](hosts/la-faena/README.md#2026-12-29-ajustes-al-firewall) | [la-faena](hosts/la-faena/) | La `LAN` y la tailnet entran completas al host, y `VPS` sale a internet con los mismos límites que en `salon-corona` |
 | [2026‑12‑29](instances/bombay/README.md#2026-12-29-instalación-de-bombay) | [bombay](instances/bombay/) | Alta de la primera máquina virtual de `la-faena`, un servidor público con Debian 13. Sale a internet y no alcanza al resto del homelab |
 | [2026‑12‑29](hosts/salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns) | [salon‑corona](hosts/salon-corona/) | Firewall más estricto para lo que sale a internet desde `DMZ`, `SBC`, `VPS`, `IOT` y `MEDIA`, y nombres de `bombay` y `el-jacalito` en el DNS |
 | [2026‑12‑28](hosts/la-faena/README.md#2026-12-28-firewall-del-host-y-de-vps) | [la-faena](hosts/la-faena/) | Firewall con nftables: al host solo entran la `LAN` y la tailnet, y las instancias de `VPS` solo salen a internet, aisladas entre sí y de las redes privadas |

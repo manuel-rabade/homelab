@@ -39,6 +39,9 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
+- [nftables.conf](nftables.conf): firewall del host y de `SBC`. En el host vive en `/etc/nftables.conf`.
+  - Al host entra completa la `LAN`, la *hipermegaRHED* solo alcanza la página web y las demás redes solo pueden hacerle ping.
+  - `SBC` solo sale a internet, sin los puertos de correo ni de acceso remoto, y al DNS de [salon-corona](../salon-corona/).
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de la `DMZ` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
 - `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
@@ -53,6 +56,9 @@
 ## Mantenimiento
 
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
+- [ ] Verificar que el firewall esté cargado: `nft list table inet savoy`
+  - `input` y `forward` deben tener `policy drop`.
+  - Los cambios se aplican con `systemctl reload nftables`. Detener o reiniciar el servicio borra también las reglas de Tailscale.
 - [ ] Verificar conectividad hacia la red `SBC`: `ping -c 3 192.168.6.2`
 - [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
@@ -66,10 +72,22 @@
   - Partir de `/root/tinygs.conf`, el proxy que tenía [dux-de-venecia](../dux-de-venecia/). La estación ahora es `la-pasita` en `IOT`, y la regla `Allow-TinyGS-Savoy` de [salon-corona](../salon-corona/) ya deja pasar a `savoy`.
   - La estación contesta `/` como portal cautivo si el `Host` no es su IP, así que el proxy tiene que mandar `Host: 192.168.3.2`.
   - Su firmware manda `Content-Length` dos veces en `/` y `/dashboard`, y NGINX lo rechaza con `502` desde la 1.23.0, sin opción para evitarlo.
-- [ ] Endurecer el firewall de la red `SBC`
-  - Solo la `LAN` y `savoy` deben tener acceso a `SBC`.
 
 ## Bitácora
+
+### 2026-12-29 Firewall de savoy y de SBC
+
+- Se instaló `nftables` con `apt install nftables` y se agregó [nftables.conf](nftables.conf), que protege al host y aísla `SBC`.
+- Las reglas de Tailscale aceptan todo lo que llega de la *hipermegaRHED*, SSH incluido. Ahora solo alcanza la página web y ping, comprobado desde otro nodo.
+- La `LAN` y la tailnet personal, que llega por [la-esperanza](../la-esperanza/) con su IP, entran completas a `savoy` y a `SBC`.
+- `SBC` ya no alcanza las redes privadas, salvo el DNS del router, ni sale a internet por los puertos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [dux-de-venecia](../dux-de-venecia/).
+- Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH, la página y Tailscale respondían. La reversión borra solo la tabla propia, porque detener `nftables` también borra las de Tailscale:
+
+  ```bash
+  systemd-run --on-active=5min --unit=fw-rollback sh -c "nft destroy table inet savoy; systemctl disable nftables"
+  systemctl enable --now nftables
+  systemctl stop fw-rollback.timer
+  ```
 
 ### 2026-12-27 Página nueva, phpSysInfo y récords de uptime
 

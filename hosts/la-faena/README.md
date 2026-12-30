@@ -31,7 +31,9 @@
 - `/etc/network/interfaces`: Wi-Fi `nic1` con IP fija, las credenciales de la red y el ahorro de energía apagado, bridge interno `vmbr0` sin puertos físicos y Ethernet `nic0` sin dirección.
 - `/usr/local/lib/systemd/network/50-pmx-nic1.link`: fija el nombre `nic1` de la tarjeta Wi-Fi. Lo genera Proxmox con `Type=ether` y está cambiado a mano a `Type=wlan`.
 - `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic1`.
-- [nftables.conf](nftables.conf): firewall del host y de `VPS`. Al host solo entran SSH, la interfaz web y ping, y las instancias solo salen a internet, aisladas entre sí. En el host vive en `/etc/nftables.conf`.
+- [nftables.conf](nftables.conf): firewall del host y de `VPS`. En el host vive en `/etc/nftables.conf`.
+  - Al host entra completa la `LAN`, y las demás redes solo pueden hacerle ping.
+  - Las instancias solo salen a internet, sin los puertos de correo ni de acceso remoto, y están aisladas entre sí.
 
 ## Mantenimiento
 
@@ -50,7 +52,7 @@
 ## Pendientes
 
 - [ ] Configurar los avisos por correo: `Datacenter → Notifications`
-  - Hoy no llegan: Proxmox los manda directo por el puerto 25, que no tiene salida, y se quedan en la cola de `mailq`. Usar un servidor SMTP autenticado o Gotify.
+  - Hoy no llegan: Proxmox los manda directo por el puerto 25, que no tiene salida, y se quedan en la cola de `mailq`. Usar un servidor SMTP autenticado, que necesita una excepción en el firewall de [salon-corona](../salon-corona/), o Gotify.
 - [ ] Respaldar las instancias en [el-respiro](../el-respiro/)
   - Hoy el único destino es `local`, en el mismo SSD, así que no protege si falla el disco.
   - [ ] Definir cómo llegan los respaldos a la `LAN`
@@ -67,6 +69,12 @@
 - [ ] Instalar el servidor Matrix de la *hipermegaRHED*
 
 ## Bitácora
+
+### 2026-12-29 Ajustes al firewall
+
+- La `LAN` y la tailnet ahora entran completas al host, no solo a SSH y a la interfaz web, igual que en [savoy](../savoy/).
+- Las instancias de `VPS` ya no salen a internet por los puertos de correo ni de acceso remoto, los mismos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [bombay](../../instances/bombay/) con SSH y correo.
+- Los cambios de [nftables.conf](nftables.conf) se cargaron con `systemctl reload nftables`.
 
 ### 2026-12-28 Firewall del host y de VPS
 
