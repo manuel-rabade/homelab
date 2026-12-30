@@ -16,7 +16,7 @@
 
 - Host para pruebas, scripts, automatizaciones y servicios dentro de la `LAN`.
 - Reproductor de Spotify Connect con salida a un amplificador Fosi Audio TB10D1 y bocinas LG FBS162V.
-- Nodo de Tailscale en la tailnet personal (`VPN`).
+- Nodo de Tailscale en la tailnet del homelab (`VPN`).
 - Subnet router de la tailnet hacia `DMZ` (`192.168.2.0/24`), `SBC` (`192.168.6.0/24`) y `VPS` (`192.168.7.0/24`), con SNAT.
   - El acceso va en un solo sentido: [salon-corona](../salon-corona/) no deja que `DMZ`, `SBC` ni `VPS` lleguen a la `LAN`, así que desde esas zonas no se alcanza `la-esperanza` ni la tailnet. Del lado de la tailnet, la política de acceso solo deja usar las rutas a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../instances/balalaika/).
 

@@ -79,7 +79,7 @@
 
 - Se instaló `nftables` con `apt install nftables` y se agregó [nftables.conf](nftables.conf), que protege al host y aísla `SBC`.
 - Las reglas de Tailscale aceptan todo lo que llega de la *hipermegaRHED*, SSH incluido. Ahora solo alcanza la página web y ping, comprobado desde otro nodo.
-- La `LAN` y la tailnet personal, que llega por [la-esperanza](../la-esperanza/) con su IP, entran completas a `savoy` y a `SBC`.
+- La `LAN` y la tailnet del homelab, que llega por [la-esperanza](../la-esperanza/) con su IP, entran completas a `savoy` y a `SBC`.
 - `SBC` ya no alcanza las redes privadas, salvo el DNS del router, ni sale a internet por los puertos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [dux-de-venecia](../dux-de-venecia/).
 - Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH, la página y Tailscale respondían. La reversión borra solo la tabla propia, porque detener `nftables` también borra las de Tailscale:
 

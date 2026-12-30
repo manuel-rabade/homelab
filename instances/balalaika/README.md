@@ -21,7 +21,7 @@
   - Fotoetnografías de la pandemia: [fotoetnografiasdelapandemia.com](https://fotoetnografiasdelapandemia.com)
 - Servidor de [oPodSync](https://ops.rabade.net) para sincronizar mi historial de podcasts escuchados en AntennaPod.
 - Aloja depósitos Git personales.
-- Nodo de Tailscale en la tailnet personal (`VPN`), con `tag:public`.
+- Nodo de Tailscale en la tailnet del homelab (`VPN`), con `tag:public`.
   - Solo los equipos de los usuarios de la tailnet le abren conexiones, `balalaika` no alcanza ningún equipo ni subred del homelab.
   - SSH, y con él git, solo entra por la tailnet: el firewall de Google Cloud deja el puerto 22 abierto únicamente a IAP (`35.235.240.0/20`), como entrada de emergencia desde la consola.
 
@@ -61,7 +61,7 @@
 
 ## Bitácora
 
-### 2026-12-26 Conexión a la tailnet personal
+### 2026-12-26 Conexión a la tailnet del homelab
 
 Se instaló Tailscale desde su depósito oficial y `balalaika` entró a la tailnet con `tag:public`, sin su DNS:
 

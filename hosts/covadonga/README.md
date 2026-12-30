@@ -21,7 +21,7 @@
   - [el-regio](../../instances/el-regio/): contenedor LXC para la inferencia de LLMs, con la GPU.
   - [la-barata](../../instances/la-barata/): contenedor LXC para las aplicaciones de IA.
 - Gateway de `VMS`, la red interna de las instancias.
-- Nodo de Tailscale en la tailnet personal (`VPN`).
+- Nodo de Tailscale en la tailnet del homelab (`VPN`).
 - Subnet router de la tailnet hacia `VMS` (`192.168.5.0/24`), con SNAT.
   - La política de acceso de la tailnet solo deja usar la ruta a los equipos de los usuarios (`autogroup:member`), no a los nodos con tag como [balalaika](../../instances/balalaika/).
 
@@ -118,7 +118,7 @@
   echo 'net.ipv4.ip_forward=1' > /etc/sysctl.d/10-forward.conf
   ```
 
-- Se instaló Tailscale desde su depósito oficial y se anunció `VMS` a la tailnet personal:
+- Se instaló Tailscale desde su depósito oficial y se anunció `VMS` a la tailnet del homelab:
 
   ```bash
   curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg -o /usr/share/keyrings/tailscale-archive-keyring.gpg

@@ -21,7 +21,7 @@
 - Servidor multimedia Jellyfin, puerto `8096`.
 - Cliente de torrents qBittorrent, puerto `8080`.
 - Respaldo automático de datos al disco externo.
-- Nodo de Tailscale en la tailnet personal (`VPN`).
+- Nodo de Tailscale en la tailnet del homelab (`VPN`).
 
 ## Referencias
 
@@ -156,7 +156,7 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
 
-Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo de forma remota.
+Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet del homelab (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo de forma remota.
 
 El perfil activo de `QuFirewall`, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
 

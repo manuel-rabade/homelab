@@ -30,8 +30,8 @@ Keep the summary in sync with the data it describes: whenever the table or the h
 
 Authored directly in [README.md](README.md). Defines the network zones.
 
-- The section summary (see [Resúmenes de sección](#resúmenes-de-sección)), which for this section also names the personal tailnet, `VPN`. It only names it: what the tailnet reaches through a host (subnet routes, split DNS) is documented on that host's page. An external zone, one run by someone else that a host joins as a client, like the [RHED](https://rhed.xyz) tailnet (`RHED`), stays out of the summary and the table, and is documented on that host's page.
-- A table `Zona | Medio | Descripción | Políticas`, one row per zone, the personal tailnet `VPN` included. `Zona` holds the zone code and its segment, joined by `&nbsp;` so they never split (`` `LAN`&nbsp;192.168.1.0/24 ``). `Medio` holds its media as `<kbd>` tags, one per medium, stacked with `<br>` (`<kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd><br><kbd>Ethernet</kbd>`). A Wi-Fi band goes as the band alone, one tag per band, never as `Wi-Fi 5`, which reads as the 802.11ac standard. `Políticas` holds a single short phrase covering all the policies of the zone, capitalized and without a trailing period (`Clientes aislados con acceso limitado a internet`).
+- The section summary (see [Resúmenes de sección](#resúmenes-de-sección)), which for this section also names the homelab tailnet, `VPN`. It only names it: what the tailnet reaches through a host (subnet routes, split DNS) is documented on that host's page. An external zone, one run by someone else that a host joins as a client, like the [RHED](https://rhed.xyz) tailnet (`RHED`), stays out of the summary and the table, and is documented on that host's page.
+- A table `Zona | Medio | Descripción | Políticas`, one row per zone, the homelab tailnet `VPN` included. `Zona` holds the zone code and its segment, joined by `&nbsp;` so they never split (`` `LAN`&nbsp;192.168.1.0/24 ``). `Medio` holds its media as `<kbd>` tags, one per medium, stacked with `<br>` (`<kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd><br><kbd>Ethernet</kbd>`). A Wi-Fi band goes as the band alone, one tag per band, never as `Wi-Fi 5`, which reads as the 802.11ac standard. `Políticas` holds a single short phrase covering all the policies of the zone, capitalized and without a trailing period (`Clientes aislados con acceso limitado a internet`).
 - A `### Mapa` subsection holding an ASCII diagram of how the zones connect (only the hosts that route between networks, not every host). It comes from outside this repo: maintained in [textik.com](https://textik.com) and imported as-is, so never edit or regenerate it. Its lines stay within 93 columns, the widest a code block renders on the GitHub repo page without a horizontal scrollbar: check the widest line whenever the diagram changes and warn when it goes over, rather than fixing it here.
 
 Keep zone codes in backticks. Update the table when a zone is added or removed.
@@ -47,7 +47,7 @@ The inventory table in [README.md](README.md) is **derived** from the host pages
 
 Strip the trailing period from every cell. `Redes` is plural because a host can sit on several networks. Rows go by the host's main network, in the order `LAN`, `DMZ`, `SBC`, then by IP. When you add or retire a host, update this table.
 
-The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) groups the computers by kind of machine, not by network or host by host: the dedicated appliances (`salon-corona`, `el-respiro`, `barba-azul`), each with its own system and a single role (router, NAS, IoT hub); the Linux hosts (the labs `la-esperanza` and `savoy`, and `dux-de-venecia` behind `savoy`), with `savoy` also named as a *hipermegaRHED* node and the router of `SBC`; and the hypervisors (`covadonga`, `la-faena`). Networks appear only to tell each pair apart, one on the `LAN` and the other on the `DMZ`, so the router, which sits on several zones, isn't pinned to one. What each host runs stays out of the summary, since it lives on the host page. When a host is added, retired or repurposed, place it in its group.
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) groups the computers by kind of machine: dedicated appliances, Linux labs, the SBC collection and hypervisors. Networks appear only to tell two hosts of the same kind apart, and what each host runs stays on its page. When a host is added, retired or repurposed, update its group.
 
 ### Host page
 
@@ -143,7 +143,7 @@ The `## Instancias` table in [README.md](README.md) is **derived** from the inst
 
 Strip the trailing period from every cell. Rows go rented instances first, then the ones in the homelab by network and IP. When you add or retire an instance, update this table.
 
-The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here, points at [instances/](instances/) as the source of truth, and groups the instances by whom they serve, not by type or hypervisor: the private ones, for use inside the homelab (`el-regio` and `la-barata`, the local AI on `covadonga`), and the public ones, servers for the internet that reach nothing else in the homelab (`balalaika`, rented, and `bombay`, on `la-faena`). It says how the instances of a group relate to each other, and which public ones are not exposed yet. Their resources, OS and how they are administered stay out of the summary, since they live on the instance page, the OS also in the table. When an instance is added, retired, repurposed or exposed, update its group.
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here, points at [instances/](instances/) as the source of truth, and groups the instances by whom they serve: the private ones, for use inside the homelab, and the public ones, servers for the internet. Resources, OS and administration details stay out of it. When an instance is added, retired or repurposed, update its group.
 
 ### Instance page
 
@@ -216,9 +216,9 @@ A hostname is the proper name of the place it is named after, in lowercase, with
 
 ## Dispositivos IoT y Multimedia
 
-Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Hostname | Red`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). `Red` holds the zone and, for a device with a reserved address, its IP joined to it by `&nbsp;` (`` `IOT`&nbsp;192.168.3.2 ``). `Hostname` holds the hostname in backticks, its hyphens written as non-breaking hyphens (U+2011) so it never wraps (`` `la‑pasita` ``). Leave it blank for devices without a reserved address.
+Authored directly in [README.md](README.md). Devices that aren't full hosts (no folder). Table `Dispositivo | Propósito | Hostname | Red`. The column is `Red` (singular) because each device sits on exactly one network, unlike the computers table's `Redes` (plural). `Dispositivo` holds the commercial name, without a part number or a link (`Kasa Smart Power Strip`, not `Kasa Smart Power Strip KP303`), plus the board version when it decides the firmware (`Lilygo TTGO LoRa 32 V1.6.1`). `Red` holds the zone and, for a device with a reserved address, its IP joined to it by `&nbsp;` (`` `IOT`&nbsp;192.168.3.2 ``). `Hostname` holds the hostname in backticks, its hyphens written as non-breaking hyphens (U+2011) so it never wraps (`` `la‑pasita` ``). Leave it blank for devices without a reserved address.
 
-The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) groups the devices by function, not by network, brand or model, which live in the table: home automation, with its relation to `barba-azul`; multimedia, the screens and speakers, the TV included even though it sits on `IOT`; and the LoRa nodes, named with what each one receives. When a device is added, retired or repurposed, place it in its group.
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says how the devices relate to the rest of the homelab, not what the table already shows: networks, brands and models.
 
 ## Bitácora
 
@@ -226,7 +226,7 @@ The `## Bitácora` table in [README.md](README.md) is a **derived** view of the 
 
 - **Fecha** ← the date of the entry heading, `YYYY-MM-DD`, linked to the entry, its hyphens written as non-breaking hyphens (U+2011) in the link text, never in the URL, so the date never wraps: `[2026‑08‑22](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga)`. The anchor is the whole heading text lowercased, spaces turned into hyphens, accents kept and punctuation dropped, so `### 2026-06-23 Audio roto por kernel 6.18` anchors as `#2026-06-23-audio-roto-por-kernel-618` and the italics of `### 2026-07-04 Conexión a la *hipermegaRHED*` vanish in `#2026-07-04-conexión-a-la-hipermegarhed`.
 - **Host** ← folder name, linked to `hosts/hostname/` or `instances/hostname/`, the same link text as the inventory tables, except that `la-esperanza` and `salon-corona` take non-breaking hyphens (U+2011) in the link text, never in the URL (`[la‑esperanza](hosts/la-esperanza/)`). The other hosts keep the regular hyphen: `dux-de-venecia` is too long to hold on one line.
-- **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering, in around 180 characters. Versions in between, counts, and temporary or pending steps stay in the entry. Keep the prose conventions of the entry itself, backticks for technical terms and italics for *hipermegaRHED*.
+- **Descripción** ← two sentences at most, written for this table rather than copied from the entry: what was done and the part worth remembering, in around 180 characters. Versions in between, counts, and temporary or pending steps stay in the entry. Keep the prose conventions of the entry itself: backticks for technical terms, italics for *hipermegaRHED* and links for the other hosts, with the path from the root (`[covadonga](hosts/covadonga/)`).
 
 Rows carry no trailing period. Rows sort by the entry date, newest first; two entries on the same host and date sort by the order they appear on the host page. When an entry is added, edited or removed, update this table in the same edit.
 
@@ -261,7 +261,7 @@ Read the context before generating anything, documentation above all. Having rea
   - When writing Spanish prose, translate «repository» as «depósito», not «repositorio».
   - The containers and virtual machines of a Proxmox host, its «guests», are «instancias» in Spanish prose, never «huéspedes» nor «invitados». The verb «hospedar» is fine.
   - Zone codes take no article, like proper names (`` hacia `IOT` ``, `` de `SBC` ``), except `LAN` and `DMZ`: they are common nouns in Spanish, so they take «la» when they stand alone (`` en la `LAN` ``, `` hacia la `DMZ` e internet ``). In a list of zones every code goes bare, `LAN` and `DMZ` included (`` no deja que `DMZ`, `SBC` ni `VPS` lleguen a la `LAN` ``). One phrase in [README.md](README.md) is an accepted exception and stays as it is: `` acceso limitado a `LAN` `` in the `Políticas` of `MEDIA`.
-  - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet personal», «de la tailnet», «a la tailnet», never «el tailnet».
+  - «Tailnet» is feminine in Spanish prose, because it is a network («la red»): «la tailnet del homelab», «de la tailnet», «a la tailnet», never «el tailnet».
   - «NAS» is masculine in Spanish prose: «el NAS», «del NAS», never «la NAS».
   - «Firewall» is masculine in Spanish prose, like «cortafuegos»: «el firewall», «del firewall», never «la firewall». It stays in English, never translated.
   - The operating system is «OS» in Spanish prose too, as the `OS:` identity bullet spells it, never «SO», and it is masculine: «el OS pasó a 18.5», «se actualizó el OS».
@@ -276,7 +276,8 @@ Read the context before generating anything, documentation above all. Having rea
 - **Hostnames**: a link or backticks, depending on where the name appears:
   - On a host or instance page, another host is linked to its folder (`[savoy](../savoy/)`, or `[balalaika](../../instances/balalaika/)` across `hosts/` and `instances/`) in every section, `## Bitácora` included. Every mention is linked, even when a paragraph repeats the name.
   - The page's own host takes backticks, and so does a host without a page, such as a retired one: when a host's folder is removed, its links turn into backticks.
-  - In [README.md](README.md), [MAINTENANCE.md](MAINTENANCE.md) and [TODO.md](TODO.md) hostnames take backticks, with three exceptions that are linked: the `Hostname` and `Host` columns of the tables, the hosts named in the summary of `## Redes` as the ones in front of each subnet, and the host list that opens each group in [MAINTENANCE.md](MAINTENANCE.md).
+  - In [README.md](README.md) every mention of a host or instance with a page is linked to its folder too, in the summaries and in the `Descripción` cells of [Bitácora](#bitácora), so it isn't mistaken for a network zone. The devices with a hostname have no page, so they take backticks.
+  - In [MAINTENANCE.md](MAINTENANCE.md) and [TODO.md](TODO.md) hostnames take backticks, except in the host list that opens each group in [MAINTENANCE.md](MAINTENANCE.md), which is linked.
   - A hostname used as a literal value (in a command, path, URL, domain name or command output, or as a name being resolved) always takes backticks.
   - A homelab host goes by its short name everywhere, commands and URLs included (`http://el-respiro:8080`). The `.homelab` domain is kept for the values a service uses on its own, so they don't depend on the search domain (`dux-de-venecia.homelab` in the `proxy_pass` of `savoy`), and for quoting a value that carries it, such as a certificate, `/etc/hosts` or a command's output.
   - In headings the hostname is plain text.
@@ -291,7 +292,7 @@ Read the context before generating anything, documentation above all. Having rea
 - **Verbatim records**: material kept as evidence of what a tool produced (model answers, a benchmark's output, a log) stays exactly as it came out, mistakes included, so these conventions don't apply to it. The rules of [Public repository](#public-repository) still do: anything private is replaced with a placeholder.
   - A short one goes in the Bitácora entry, in a fenced block. A long one gets its own file in the host's or instance's folder, named in English with its date as `YYYYMMDD` (`model-comparison-20261227.md`), and linked from the entry instead of listed in `## Archivos de configuración y scripts`.
   - The text around it follows the conventions as usual, and says what the record is and where it came from. Prose is quoted in blockquotes, and output goes in fenced blocks tagged `text`.
-- **Tone**: concise and technical; no filler. OS versions and hardware models always specific and linked.
+- **Tone**: concise and technical; no filler. OS versions and hardware models always specific and linked, except in the table of [Dispositivos IoT y Multimedia](#dispositivos-iot-y-multimedia).
 
 ## Commits
 
