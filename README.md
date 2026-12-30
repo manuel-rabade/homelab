@@ -16,7 +16,7 @@ Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#
 
 ## Redes
 
-Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` aislada para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). `VPN` es la tailnet personal en [Tailscale](https://tailscale.com).
+Cinco zonas segmentan el homelab por nivel de confianza: `LAN` confiable, `DMZ` para los equipos expuestos, `GUEST` aislada para las visitas, e `IOT` y `MEDIA` para los dispositivos del hogar. `VMS`, `SBC` y `VPS` son subredes internas detrás de [covadonga](hosts/covadonga/), [savoy](hosts/savoy/) y [la-faena](hosts/la-faena/). `VPN` es la tailnet personal en [Tailscale](https://tailscale.com).
 
 | Zona | Medio | Propósito | Políticas |
 | ---- | ----- | --------- | --------- |
@@ -65,7 +65,7 @@ Cinco zonas segmentan la casa por nivel de confianza: `LAN` confiable, `DMZ` par
 
 ## Computadoras y Equipos
 
-Las computadoras administradas del hogar, sin contar las personales, cada una con su página en [hosts/](hosts/) como fuente de verdad. Los equipos dedicados son el router `salon-corona`, el NAS `el-respiro` y el hub IoT `barba-azul`. Los hosts Linux son los laboratorios `la-esperanza` en la `LAN` y `savoy` en la `DMZ`, nodo de la *hipermegaRHED* y router de la red `SBC`, donde vive `dux-de-venecia`. Los hipervisores son `covadonga` en la `LAN` y `la-faena` en la `DMZ`.
+Las computadoras administradas del homelab, sin contar las personales, cada una con su página en [hosts/](hosts/) como fuente de verdad. Los equipos dedicados son el router `salon-corona`, el NAS `el-respiro` y el hub IoT `barba-azul`. Los hosts Linux son los laboratorios `la-esperanza` en la `LAN` y `savoy` en la `DMZ`, nodo de la *hipermegaRHED* y router de la red `SBC`, donde vive `dux-de-venecia`. Los hipervisores son `covadonga` en la `LAN` y `la-faena` en la `DMZ`.
 
 | Hostname | Propósito | Hardware y OS | Redes |
 | -------- | --------- | ------------- | ----- |
@@ -80,7 +80,7 @@ Las computadoras administradas del hogar, sin contar las personales, cada una co
 
 ## Instancias
 
-Máquinas virtuales y contenedores LXC, en los hipervisores de la casa o rentados fuera de ella, cada uno con su página en [instances/](instances/) como fuente de verdad. Los servidores públicos son `balalaika`, rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada de la casa, y `bombay`, en `la-faena`, que todavía no se expone. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
+Máquinas virtuales y contenedores LXC, en los hipervisores del homelab o rentados fuera de él, cada uno con su página en [instances/](instances/) como fuente de verdad. Los servidores públicos son `balalaika`, rentado y expuesto a internet, que se administra por la `VPN` y no alcanza nada del homelab, y `bombay`, en `la-faena`, que todavía no se expone. En `covadonga` corren `el-regio`, para la inferencia de LLMs, y `la-barata`, para las aplicaciones de IA que los usan.
 
 | Hostname | Propósito | Tipo | Hardware y OS | Redes |
 | -------- | --------- | ---- | ------------- | ----- |
@@ -131,7 +131,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | [2026‑12‑27](hosts/salon-corona/README.md#2026-12-27-tráfico-entre-la-lan-y-vms-y-dns-de-sus-instancias) | [salon‑corona](hosts/salon-corona/) | La ruta de la `LAN` a `VMS` era asimétrica y `drop_invalid` tiraba sus conexiones. Ahora va directa por `covadonga`, con NOTRACK en el router como respaldo |
 | [2026‑12‑27](hosts/la-esperanza/README.md#2026-12-27-ruta-directa-a-vms) | [la‑esperanza](hosts/la-esperanza/) | La ruta a `VMS` por `covadonga` quedó fija en netplan, así que el tráfico hacia las instancias ya no pasa por el router |
 | [2026‑12‑27](hosts/el-respiro/README.md#2026-12-27-ruta-a-vms-jellyfin-por-la-tailnet-y-filtro-de-respaldo) | [el-respiro](hosts/el-respiro/) | Ruta estática a `VMS` por `covadonga`, sin las rutas de la tailnet, que le ganaban, y Jellyfin acepta la tailnet como red local. `HBS` ya excluye `incomplete`, por nombre y no por ruta |
-| [2026‑12‑26](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, sin acceso a nada de la casa. El puerto 22 se cerró a internet, así que SSH y git van por la tailnet |
+| [2026‑12‑26](instances/balalaika/README.md#2026-12-26-conexión-a-la-tailnet-personal) | [balalaika](instances/balalaika/) | Entró a la tailnet personal con `tag:public`, sin acceso a nada del homelab. El puerto 22 se cerró a internet, así que SSH y git van por la tailnet |
 | [2026‑12‑26](hosts/el-respiro/README.md#2026-12-26-interfaz-web-solo-por-https) | [el-respiro](hosts/el-respiro/) | La interfaz de QTS solo funciona por HTTPS: el puerto HTTP pasó del `8080` al `80` y solo redirige al `443`. `backup-usb` llama a Home Assistant por HTTPS y valida su certificado |
 | [2026‑12‑26](hosts/barba-azul/README.md#2026-12-26-interfaz-web-solo-por-https) | [barba-azul](hosts/barba-azul/) | Home Assistant solo funciona por HTTPS, con un certificado autofirmado que vence el 2029-03-30 |
 | [2026‑12‑25](hosts/salon-corona/README.md#2026-12-25-rutas-wi-fi-ssh-https-zona-dmz-y-nodos-lora) | [salon‑corona](hosts/salon-corona/) | Rutas a `VMS` y `VPS`, canales de Wi-Fi fijos, SSH solo con llave pública y LuCI solo por HTTPS. La zona `guest` pasó a `dmz` y los nodos LoRa cambiaron de nombre |

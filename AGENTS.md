@@ -10,13 +10,13 @@ Guide for maintaining this repository's documentation. Read it before adding or 
 
 ## Overview
 
-This repository is the source of truth for my home infrastructure.
+This repository is the source of truth for my homelab infrastructure.
 
 - [README.md](README.md): top-level inventory of networks, computers and devices, plus the aggregated work log.
 - [MAINTENANCE.md](MAINTENANCE.md): recurring-maintenance tasks shared by several hosts.
 - [TODO.md](TODO.md): backlog of improvements for the homelab.
 - [hosts/](hosts/): one folder per computer (e.g. [hosts/la-esperanza/](hosts/la-esperanza/)): scripts, config files and a `README.md`.
-- [instances/](instances/): one folder per virtual machine or LXC container, at home or rented (e.g. [instances/balalaika/](instances/balalaika/)): same page structure as a host.
+- [instances/](instances/): one folder per virtual machine or LXC container, in the homelab or rented (e.g. [instances/balalaika/](instances/balalaika/)): same page structure as a host.
 
 Each host's `hosts/hostname/README.md` (and each instance's `instances/hostname/README.md`) is the single source of truth for that host. The `## Computadoras y Equipos`, `## Instancias` and `## Bitácora` tables in [README.md](README.md) are **aggregated views**: regenerated from the host pages, never authored directly. When you change a host page, regenerate the affected views to match. [hosts/la-esperanza/README.md](hosts/la-esperanza/README.md) is the canonical example of a host page.
 
@@ -142,9 +142,9 @@ The `## Instancias` table in [README.md](README.md) is **derived** from the inst
 - **Hardware y OS** ← one phrase, as in [Computadoras y Equipos](#computadoras-y-equipos): the `Recursos:` sub-bullets, joined with commas and their parentheses dropped, then `con` and the `OS:` bullet verbatim without its label, link included, with regular spaces (`` 2 vCPU, 1 GB RAM, 30 GB en `/` con [Debian](https://www.debian.org) 12 (bookworm) ``).
 - **Redes** ← `Redes:` sub-bullets, under the same rules as in [Computadoras y Equipos](#computadoras-y-equipos).
 
-Strip the trailing period from every cell. Rows go rented instances first, then the ones at home by network and IP. When you add or retire an instance, update this table.
+Strip the trailing period from every cell. Rows go rented instances first, then the ones in the homelab by network and IP. When you add or retire an instance, update this table.
 
-The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here, points at [instances/](instances/) as the source of truth, and names the instances with their role. It says which ones are rented and exposed to the internet, and how those relate to the home network (administered over the `VPN`, reaching nothing at home). Their resources and OS stay out of the summary, since they live on the instance page and in the table.
+The section summary (see [Resúmenes de sección](#resúmenes-de-sección)) says what belongs here, points at [instances/](instances/) as the source of truth, and names the instances with their role. It says which ones are rented and exposed to the internet, and how those relate to the homelab (administered over the `VPN`, reaching nothing in it). Their resources and OS stay out of the summary, since they live on the instance page and in the table.
 
 ### Instance page
 
@@ -153,7 +153,7 @@ Each instance has a folder `instances/hostname/` whose `README.md` is its source
 - `- Hipervisor:` where it runs: the host, linked to its folder, or the provider for a rented instance, linked to its site.
 - `- Tipo:` `VM` or `LXC`, followed for a rented instance by the provider's instance type, in backticks and parentheses, which stays on the page and out of the table (`` VM (`e2-micro`) ``).
 - `- Recursos:` one 2-space sub-bullet per resource, in the same order as the components of `Hardware`. Anything beyond the bare resource goes in parentheses, which stay on the page and out of the table:
-  - Processor: `8 núcleos` for an instance at home, `2 vCPU` for a rented one.
+  - Processor: `8 núcleos` for an instance in the homelab, `2 vCPU` for a rented one.
   - Graphics: only when the instance has access to a GPU (`AMD Radeon 780M (compartida con el host)`).
   - RAM: `<capacity> RAM` (`16 GB RAM`).
   - Storage: one sub-bullet per volume, `/` first, reading `` <capacity> en `<mount point>` ``, with what it holds and whether it is backed up in parentheses when it matters (`` 200 GB en `/srv` (modelos, sin respaldo) ``). A rented instance gives the kind of disk and the provider's name for it there (`` 30 GB en `/` (HDD, `pd-standard`) ``).

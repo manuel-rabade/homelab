@@ -13,7 +13,7 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
   - El registro de cada pasada iría en un `LOG.md` propio, no en la Bitácora. Más adelante ese archivo también podría recibir la tabla de Bitácora del README cuando crezca demasiado, en una sección aparte.
 - [ ] Centralizar los respaldos y tener una copia fuera de casa
   - Automatizar el respaldo de las demás computadoras hacia `el-respiro`, empezando por los de `salon-corona`, que hoy se bajan a mano a `~`.
-  - El RAID 1 de `el-respiro` es disponibilidad, no respaldo: mantener el disco externo de 16 TB como copia sincronizada y tener otra fuera de casa (`balalaika` o un bucket en la nube) para los datos irremplazables (3-2-1).
+  - El RAID 1 de `el-respiro` es disponibilidad, no respaldo: mantener el disco externo de 16 TB como copia sincronizada y tener otra fuera de casa para los datos irremplazables (3-2-1).
 - [ ] Versionar los archivos de configuración, no solo sus rutas
   - Las páginas de host documentan rutas como `/etc/netplan` en `savoy` y `la-esperanza` o las rutas estáticas de `salon-corona`, pero los archivos solo viven en los equipos. Traerlos a la carpeta `hosts/hostname/` de cada uno, limpios según `## Public repository`, y listarlos en `## Archivos de configuración y scripts`.
   - Antes de traer el primero, correr gitleaks sobre todo el historial del depósito y considerar dejarlo en CI, como respaldo de la revisión de `## Public repository` de [AGENTS.md](AGENTS.md).

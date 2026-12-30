@@ -88,7 +88,7 @@
   - [ ] Verificar el contenedor de qBittorrent: `Container Station → Containers`
     - `qbittorrent` debe estar en `Running`, y su interfaz web debe abrir en `http://el-respiro:8080`.
   - [ ] Abrir una carpeta compartida por SMB
-    - Fuera de casa, abrir `smb://el-respiro` por la tailnet, o listar los shares desde [la-esperanza](../la-esperanza/), que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
+    - De forma remota, abrir `smb://el-respiro` por la tailnet, o listar los shares desde [la-esperanza](../la-esperanza/), que tiene `smbclient`: `ssh -t la-esperanza 'smbclient -L //192.168.1.3 -U manuel'`.
   - [ ] Verificar Tailscale desde una computadora de la tailnet: `tailscale ping el-respiro`
     - Debe responder `pong`. Si responde pero SSH o la interfaz web no, revisar las reglas de Tailscale en el perfil activo de `QuFirewall`.
   - [ ] Verificar que siga la entrada de cron de `backup-usb`: `grep backup-usb /etc/config/crontab`
@@ -156,7 +156,7 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
 
-Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo desde fuera de casa.
+Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet personal (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo de forma remota.
 
 El perfil activo de `QuFirewall`, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
 
