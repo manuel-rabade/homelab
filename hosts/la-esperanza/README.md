@@ -86,7 +86,6 @@ Se agregó a `/etc/netplan/20-lan.yaml` la ruta a `VMS` por [covadonga](../covad
 ### 2026-12-25 Endurecimiento de SSH y subnet router de Tailscale
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
-
 - Se activó el reenvío de IPv4 en `/etc/sysctl.d/99-tailscale.conf` y Tailscale anuncia `DMZ`, `SBC` y `VPS` a la tailnet con `sudo tailscale set --advertise-routes=192.168.2.0/24,192.168.6.0/24,192.168.7.0/24`. En la consola de Tailscale se aprobaron las rutas, se desactivó la expiración de la llave y se agregó `homelab` como split DNS hacia [salon-corona](../salon-corona/) (`192.168.2.1`) y como dominio de búsqueda.
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot

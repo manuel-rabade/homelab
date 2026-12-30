@@ -90,7 +90,6 @@
 ### 2026-12-25 Mantenimiento, accesos y actualización a 9.3
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
-
 - Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
 
   ```bash
@@ -100,9 +99,7 @@
   ```
 
 - Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
-
 - Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
-
 - Se apagó el ahorro de energía del Wi-Fi con una línea en el bloque de `nic1` de `/etc/network/interfaces`:
 
   ```text

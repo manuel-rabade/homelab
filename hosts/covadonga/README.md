@@ -77,7 +77,6 @@
 ### 2026-12-25 Mantenimiento, accesos, red interna y actualización a 9.3
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
-
 - Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
 
   ```bash
@@ -87,9 +86,7 @@
   ```
 
 - Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
-
 - Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
-
 - Se movió la IP `192.168.1.5` de `vmbr0` a `nic0` y `vmbr0` quedó como bridge interno de `VMS`. `/etc/network/interfaces` quedó así:
 
   ```text

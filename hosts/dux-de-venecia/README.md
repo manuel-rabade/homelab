@@ -59,11 +59,8 @@
 ### 2026-12-25 Endurecimiento de SSH, limpieza y phpSysInfo 3.4.7
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
-
 - Se desinstaló Tailscale (`apt purge tailscale tailscale-archive-keyring`) y se quitó `/etc/apt/sources.list.d/tailscale.list`.
-
 - Se quitó el proxy de TinyGS: `/etc/nginx/snippets/tinygs.conf` y su `include` en el sitio. La configuración se copió a [savoy](../savoy/) para migrarla.
-
 - phpSysInfo pasó de 3.4.4 a 3.4.7, con la configuración unificada con [savoy](../savoy/), y NGINX dejó de servir `phpsysinfo.ini` y los archivos ocultos.
 
 ### 2026-12-19 Mantenimiento y DNS solo local

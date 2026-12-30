@@ -105,11 +105,8 @@
 ### 2026-12-25 Endurecimiento de SSH, phpSysInfo y proxies
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
-
 - Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
-
 - NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, así que el sitio de [dux-de-venecia](../dux-de-venecia/) queda publicado en `savoy` y su phpSysInfo en `/dux-de-venecia/phpsysinfo/`.
-
 - Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
 
 ### 2026-12-19 Mantenimiento y cambio de cable
