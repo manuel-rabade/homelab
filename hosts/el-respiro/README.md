@@ -177,11 +177,13 @@ Se instaló qBittorrent en un contenedor con la imagen oficial `qbittorrentoffic
 
 ### 2026-12-19 Tailscale y mantenimiento a fondo
 
+#### Tailscale
+
 Se instaló Tailscale desde `App Center` y el NAS quedó como nodo de la tailnet del homelab (`VPN`), así que su SSH, su interfaz web y SMB se alcanzan directo de forma remota.
 
 El perfil activo de `QuFirewall`, `Include subnets only`, solo deja entrar a la `LAN` y tiraba todo el tráfico de la tailnet aunque `tailscale ping` respondiera. Se le agregaron dos reglas `Allow` antes de los `All → Deny`, una para `100.64.0.0/10` en IPv4 y otra para `fd7a:115c:a1e0::/48` en IPv6, con `Interface: All`: con `VPN (Gateway)` no coinciden con la interfaz de Tailscale y el tráfico sigue bloqueado.
 
-De paso se hizo un mantenimiento a fondo:
+#### Mantenimiento a fondo
 
 - QTS pasó de 5.2.9 a 5.2.11, junto con seis apps. Como el NAS llevaba encendido desde septiembre, QTS se reinició primero sin instalar nada y hubo que volver a dar `Update` al regresar.
 - El `Security Checkup` programado no corría desde el 2026-06-30: la autorización de la cuenta `Log On As` había caducado (`Authorization Expired`) y la programación aparecía como `Unavailable`, con una alerta cada semana. Se renovó con `Apply` en el icono de calendario, la programación quedó los viernes a las 03:00 y el escaneo, ya con todo actualizado, salió `No risk detected`.

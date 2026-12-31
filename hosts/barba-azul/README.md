@@ -77,17 +77,15 @@
 
 ### 2026-12-26 Interfaz web solo por HTTPS
 
-Se creó un certificado autofirmado en `Terminal`:
-
-```bash
-apk add openssl
-openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
-  -days 825 -subj "/CN=barba-azul" \
-  -addext "subjectAltName=DNS:barba-azul,DNS:barba-azul.homelab,DNS:localhost,IP:192.168.1.4" \
-  -keyout /ssl/barba-azul.key -out /ssl/barba-azul.crt
-chmod 600 /ssl/barba-azul.key
-```
-
+- Se creó un certificado autofirmado en `Terminal`:
+  ```bash
+  apk add openssl
+  openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
+    -days 825 -subj "/CN=barba-azul" \
+    -addext "subjectAltName=DNS:barba-azul,DNS:barba-azul.homelab,DNS:localhost,IP:192.168.1.4" \
+    -keyout /ssl/barba-azul.key -out /ssl/barba-azul.crt
+  chmod 600 /ssl/barba-azul.key
+  ```
 - Se configuró en `Settings → System → Network → HTTP server`, y el `8123` dejó de responder por HTTP. Vence el 2029-03-30.
 - En `Home Assistant URL`, la URL de `Local network` pasó de `Automatic` a `https://barba-azul:8123`, porque el modo automático no funciona con un certificado propio.
 - [backup-usb](../el-respiro/backup-usb) de [el-respiro](../el-respiro/) ahora llama a la API por HTTPS.

@@ -99,6 +99,8 @@ Se agregó a `/etc/netplan/20-lan.yaml` la ruta a `VMS` por [covadonga](../covad
 
 ### 2026-12-19 DNS local y fallo controlado de go-librespot
 
+#### DNS local
+
 Los nombres de la red local solo se resolvían por Tailscale. Se cambió el DNS de la `LAN` a [salon-corona](../salon-corona/) y se agregó `homelab` como dominio de búsqueda en `/etc/netplan/20-lan.yaml`:
 
 ```yaml
@@ -114,6 +116,8 @@ sudo netplan generate && sudo netplan apply
 ```
 
 El DNS de Tailscale queda activo como secundario: systemd-resolved solo le manda el dominio de la tailnet y las búsquedas inversas de sus rangos (`100.64.0.0/10` y `fd7a:115c:a1e0::/48`). El orden de búsqueda en `/etc/resolv.conf` queda `homelab <tailnet>.ts.net`, así que un nombre que exista en las dos redes resuelve primero a su IP local. Verificado con `getent hosts` y `resolvectl query`: `savoy`, `el-respiro` y `dux-de-venecia` resuelven por [salon-corona](../salon-corona/), y los equipos de la tailnet por el DNS de Tailscale.
+
+#### Fallo controlado de go-librespot
 
 La revisión del arranque del mantenimiento muestra `go-librespot.service: Failed with result 'exit-code'`, pero no es una falla real. [go-librespot.service](go-librespot/go-librespot.service) declara `After=network-online.target`, y una unidad de usuario no puede esperar a un target del sistema, así que esa línea no tiene efecto. Al encender, el primer arranque corre antes de que haya DNS y falla con `failed fetching apresolve URL`; `Restart=always` lo vuelve a arrancar a los 5 segundos y ya engancha.
 
