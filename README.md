@@ -20,15 +20,15 @@ Cinco zonas segmentan el homelab por nivel de confianza: `LAN` confiable, `DMZ` 
 
 | Zona | Medio | Descripción | Políticas |
 | ---- | ----- | ----------- | --------- |
-| `LAN`&nbsp;192.168.1.0/24 | <kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd><br><kbd>Ethernet</kbd> | Equipos confiables | Sin restricciones |
-| `DMZ`&nbsp;192.168.2.0/24 | <kbd>5 GHz</kbd> | Equipos expuestos | Clientes aislados con acceso limitado a internet |
-| `IOT`&nbsp;192.168.3.0/24 | <kbd>2.4 GHz</kbd> | Dispositivos IoT | Clientes aislados con acceso a internet controlado por dispositivo |
-| `MEDIA`&nbsp;192.168.4.0/24 | <kbd>5 GHz</kbd> | Dispositivos multimedia | Clientes aislados con acceso limitado a `LAN` y a internet controlado por dispositivo |
-| `VMS`&nbsp;192.168.5.0/24 | <kbd>Virtual</kbd> | VMs y contenedores privados | Sin restricciones |
-| `SBC`&nbsp;192.168.6.0/24 | <kbd>Ethernet</kbd> | Colección SBC | Red aislada con acceso limitado a internet |
-| `VPS`&nbsp;192.168.7.0/24 | <kbd>Virtual</kbd> | Servidores virtuales públicos | Red aislada con acceso a internet limitado por servidor |
-| `GUEST`&nbsp;192.168.8.0/24 | <kbd>2.4 GHz</kbd><br><kbd>5 GHz</kbd> | Equipos de visitas | Clientes aislados con acceso limitado a internet |
-| `VPN`&nbsp;100.64.0.0/10 | <kbd>WireGuard</kbd> | Acceso remoto | Acceso controlado por cliente |
+| `LAN`&nbsp;192.168.1.0/24 | Ethernet y Wi-Fi | Equipos confiables | Sin restricciones |
+| `DMZ`&nbsp;192.168.2.0/24 | Wi-Fi | Equipos expuestos | Clientes aislados con acceso limitado a internet |
+| `IOT`&nbsp;192.168.3.0/24 | Wi-Fi | Dispositivos IoT | Clientes aislados con acceso a internet controlado por dispositivo |
+| `MEDIA`&nbsp;192.168.4.0/24 | Wi-Fi | Dispositivos multimedia | Clientes aislados con acceso limitado a `LAN` y a internet controlado por dispositivo |
+| `VMS`&nbsp;192.168.5.0/24 | Virtual | VMs y contenedores privados | Sin restricciones |
+| `SBC`&nbsp;192.168.6.0/24 | Ethernet | Colección SBC | Red aislada con acceso limitado a internet |
+| `VPS`&nbsp;192.168.7.0/24 | Virtual | Servidores virtuales públicos | Red aislada con acceso a internet limitado por servidor |
+| `GUEST`&nbsp;192.168.8.0/24 | Wi-Fi | Equipos de visita | Clientes aislados con acceso limitado a internet |
+| `VPN`&nbsp;100.64.0.0/10 | WireGuard | Acceso remoto | Acceso controlado por cliente |
 
 ### Mapa
 

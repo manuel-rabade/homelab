@@ -85,7 +85,7 @@
   - [ ] Cambiar el SSID de la red Wi-Fi de la `DMZ`
     - El actual se recicla para `GUEST`. [savoy](../savoy/) y [la-faena](../la-faena/) se conectan por esa red, así que también hay que cambiarlo en ellos.
   - [ ] Crear la red
-    - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, DHCP y los clientes del Wi-Fi aislados entre sí.
+    - Segmento `192.168.8.0/24`, con un bridge `br-guest` sin puertos, DHCP, Wi-Fi en 2.4 y 5 GHz y los clientes aislados entre sí.
   - [ ] Crear su zona de firewall
     - Solo sale a `wan`, sin alcanzar las otras zonas, y en el router solo tiene ping, DHCP y DNS. Lleva una regla `Block-Private-*` como las demás zonas, pero no la de puertos.
   - [ ] Limitar su ancho de banda
