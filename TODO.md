@@ -17,8 +17,12 @@ Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada d
 - [ ] Versionar los archivos de configuración, no solo sus rutas
   - Las páginas de cada equipo documentan rutas como `/etc/netplan` en `savoy` y `la-esperanza` o las rutas estáticas de `salon-corona`, pero los archivos solo viven en los equipos. Traerlos a la carpeta `hosts/hostname/` de cada uno, limpios según `## Public repository`, y listarlos en `## Archivos de configuración y scripts`.
   - Antes de traer el primero, correr gitleaks sobre todo el historial del depósito y considerar dejarlo en CI, como respaldo de la revisión de `## Public repository` de [AGENTS.md](AGENTS.md).
-- [ ] Agregar monitoreo ligero y alertas
-  - Solo `savoy` y `dux-de-venecia` corren phpSysInfo. Uptime Kuma (en `barba-azul` o `la-esperanza`) o pings desde Home Assistant avisarían de un equipo caído, un disco lleno en el NAS o un certificado por vencer en `balalaika` antes del siguiente mantenimiento.
+- [ ] Evaluar una solución de monitoreo y alertas
+  - Debe avisar de un equipo caído, un disco lleno en el NAS o un certificado por vencer.
+  - [ ] Evaluar Beszel para los equipos, con el hub en `la-esperanza`
+  - [ ] Comparar Home Assistant y Uptime Kuma para los sitios web y certificados
+  - [ ] Evaluar NetAlertX para detectar equipos desconocidos en la red, en `la-esperanza`
+    - Investigar cómo integrarlo con el OpenWrt de `salon-corona`.
 - [ ] Escribir notas de recuperación por equipo
   - Un "cómo reconstruir" corto por equipo, o las configuraciones en el depósito más un script de arranque, para que una SD o una placa muerta se restaure rápido, sobre todo en `savoy`, `dux-de-venecia` y `salon-corona`.
 - [ ] Evaluar migrar `el-respiro` de QTS a TrueNAS Community Edition
