@@ -82,7 +82,6 @@
 - La `LAN` y la tailnet del homelab, que llega por [la-esperanza](../la-esperanza/) con su IP, entran completas a `savoy` y a `SBC`.
 - `SBC` ya no alcanza las redes privadas, salvo el DNS del router, ni sale a internet por los puertos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [dux-de-venecia](../dux-de-venecia/).
 - Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH, la página y Tailscale respondían. La reversión borra solo la tabla propia, porque detener `nftables` también borra las de Tailscale:
-
   ```bash
   systemd-run --on-active=5min --unit=fw-rollback sh -c "nft destroy table inet savoy; systemctl disable nftables"
   systemctl enable --now nftables
@@ -94,7 +93,6 @@
 - Se publicó la página nueva, con el *Museo de SBCs* en `/museo-sbcs/`, desde el depósito `rhed-www`.
 - Se configuró phpSysInfo con el tema `dark` y los récords de uptime, sin inodos ni opciones de montaje.
 - Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque la Raspberry Pi 4 no tiene reloj propio. Los timers con horario también la esperan.
-
   ```bash
   sudo apt install --no-install-recommends uptimed
   sudo sed -i -e "s/^UPDATE_INTERVAL=.*/UPDATE_INTERVAL=300/" -e "s/^LOG_MINIMUM_UPTIME=.*/LOG_MINIMUM_UPTIME=300/" /etc/uptimed.conf

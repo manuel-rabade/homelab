@@ -78,17 +78,14 @@
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 - Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
-
   ```bash
   pveum user add <usuario>@pve
   pveum acl modify / --users <usuario>@pve --roles Administrator
   pveum passwd <usuario>@pve
   ```
-
 - Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
 - Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
 - Se movió la IP `192.168.1.5` de `vmbr0` a `nic0` y `vmbr0` quedó como bridge interno de `VMS`. `/etc/network/interfaces` quedó así:
-
   ```text
   auto lo
   iface lo inet loopback
@@ -111,22 +108,17 @@
 
   source /etc/network/interfaces.d/*
   ```
-
 - Se activó el reenvío de paquetes en `/etc/sysctl.d/10-forward.conf`:
-
   ```bash
   echo 'net.ipv4.ip_forward=1' > /etc/sysctl.d/10-forward.conf
   ```
-
 - Se instaló Tailscale desde su depósito oficial y se anunció `VMS` a la tailnet del homelab:
-
   ```bash
   curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg -o /usr/share/keyrings/tailscale-archive-keyring.gpg
   curl -fsSL https://pkgs.tailscale.com/stable/debian/trixie.tailscale-keyring.list -o /etc/apt/sources.list.d/tailscale.list
   apt update && apt install tailscale
   tailscale up --advertise-routes=192.168.5.0/24 --accept-dns=false
   ```
-
   Con `--accept-dns=false`, Tailscale no reescribe `/etc/resolv.conf`, que los contenedores heredan por omisión. En la consola de Tailscale se aprobó la ruta y se desactivó la expiración de la llave.
 
 ### 2026-10-03 Migración a Proxmox VE

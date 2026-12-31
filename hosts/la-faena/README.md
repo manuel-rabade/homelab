@@ -80,7 +80,6 @@
 
 - Se agregó [nftables.conf](nftables.conf) para proteger al host y aislar `VPS`. SSH y la interfaz web solo aceptan a la `LAN` y a la tailnet, que llega por [la-esperanza](../la-esperanza/) con su IP. Las instancias salen a internet, menos por el puerto 25, y no alcanzan las redes privadas ni a las demás instancias. Al host solo le pueden hacer ping. Como no llegan al DNS del router, deben usar uno público.
 - Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH y la interfaz web respondían:
-
   ```bash
   systemd-run --on-active=5min --unit=fw-rollback systemctl disable --now nftables
   systemctl enable --now nftables
@@ -91,21 +90,17 @@
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública.
 - Se creó una cuenta propia con el rol `Administrator` para la interfaz web:
-
   ```bash
   pveum user add <usuario>@pve
   pveum acl modify / --users <usuario>@pve --roles Administrator
   pveum passwd <usuario>@pve
   ```
-
 - Se desactivaron los depósitos enterprise de Proxmox VE y Ceph y se agregaron los gratuitos en `/etc/apt/sources.list.d/proxmox.sources`.
 - Se actualizó a Proxmox VE 9.3.1 con el kernel 7.0.14 y se reinició sin problemas.
 - Se apagó el ahorro de energía del Wi-Fi con una línea en el bloque de `nic1` de `/etc/network/interfaces`:
-
   ```text
       post-up /usr/sbin/iw dev nic1 set power_save off
   ```
-
   El ping promedio desde [la-esperanza](../la-esperanza/) bajó de 54 a 1.1 ms.
 
 ### 2026-10-04 Instalación de la-faena

@@ -103,7 +103,6 @@
 ### 2026-12-29 Firewall de salida y nombres en el DNS
 
 - Se agregaron a `/etc/config/firewall` dos reglas por zona para `DMZ`, `IOT` y `MEDIA`, que podían salir a internet por cualquier puerto y llegar a la interfaz web del módem. `Block-Private-*` rechaza las redes privadas, con el módem incluido, y `Block-Ports-*` los puertos de correo y de acceso remoto. Las de `DMZ` también cubren a `SBC` y `VPS`, y las de las otras dos zonas son iguales:
-
   ```text
   config rule 'block_private_dmz'
   	option name 'Block-Private-DMZ'
@@ -126,21 +125,16 @@
   	option dest_port '22 23 25 135 139 445 465 587 2323 2525 3389 5555 5900'
   	option target 'REJECT'
   ```
-
   ```bash
   uci commit firewall && service firewall reload
   ```
-
 - Las reglas se probaron desde [savoy](../savoy/), [la-faena](../la-faena/), [bombay](../../instances/bombay/) y [dux-de-venecia](../dux-de-venecia/). En `IOT` y `MEDIA` solo se comprobó que cargaran y que los dispositivos siguieran conectados.
 - Se quitaron `Allow-IPSec-ESP` y `Allow-ISAKMP`, las reglas de fábrica de OpenWrt que dejaban pasar IPSec desde internet hacia la `LAN`.
-
   ```bash
   for n in Allow-ISAKMP Allow-IPSec-ESP; do s=$(uci show firewall | grep "\.name=.$n.\$" | sed "s/\.name=.*//"); uci delete "$s"; uci commit firewall; done
   service firewall reload
   ```
-
 - Se agregaron al DNS dos instancias de `VPS`: [bombay](../../instances/bombay/), la primera, en `192.168.7.2`, y [el-jacalito](../../instances/el-jacalito/), la máquina virtual que se va a crear para el servidor Matrix de la *hipermegaRHED*, en `192.168.7.3`.
-
   ```bash
   uci add dhcp domain && uci set dhcp.@domain[-1].name='bombay' && uci set dhcp.@domain[-1].ip='192.168.7.2' && uci commit dhcp && service dnsmasq reload
   uci add dhcp domain && uci set dhcp.@domain[-1].name='el-jacalito' && uci set dhcp.@domain[-1].ip='192.168.7.3' && uci commit dhcp && service dnsmasq reload
@@ -151,13 +145,10 @@
 Desde la `LAN`, las conexiones hacia [el-regio](../../instances/el-regio/), la primera instancia de `VMS`, abrían pero no pasaban datos, y [el-regio](../../instances/el-regio/) no alcanzaba a los equipos de la `LAN`. Por la tailnet sí funcionaba. La ruta era asimétrica: los equipos de la `LAN` mandaban al router el tráfico hacia `VMS` y el router lo reenviaba a [covadonga](../covadonga/), pero las instancias responden directo por [covadonga](../covadonga/). El router veía solo la mitad de cada conexión, y `drop_invalid` la tiraba. La solución es que los equipos de la `LAN` vayan directo a `VMS` por [covadonga](../covadonga/), con una ruta estática los de IP fija y por DHCP los demás. Para los que no tengan la ruta, el router deja pasar ese tráfico sin seguimiento de conexiones, como respaldo.
 
 - Se agregó a `/etc/config/dhcp` la opción 121 en la `LAN`, que entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión por el router. [dhcp-probe.py](dhcp-probe.py), corrido desde [la-esperanza](../la-esperanza/), confirmó que la oferta la trae.
-
   ```bash
   uci add_list dhcp.lan.dhcp_option='121,192.168.5.0/24,192.168.1.5,0.0.0.0/0,192.168.1.1' && uci commit dhcp && service dnsmasq reload
   ```
-
 - Como respaldo, se agregaron a `/etc/config/firewall` las reglas `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN`, una por sentido entre `192.168.1.0/24` y `192.168.5.0/24`. `drop_invalid` sigue activo para todo lo demás.
-
   ```text
   config rule 'notrack_lan_vms'
   	option name 'NoTrack-LAN-VMS'
@@ -177,14 +168,11 @@ Desde la `LAN`, las conexiones hacia [el-regio](../../instances/el-regio/), la p
   	option dest_ip '192.168.1.0/24'
   	option target 'NOTRACK'
   ```
-
   ```bash
   uci commit firewall && service firewall reload
   ```
-
 - `NoTrack-VMS-LAN` no ve tráfico: lo que va de `VMS` a la `LAN` sale directo por [covadonga](../covadonga/), sin pasar por el router.
 - Se agregaron al DNS las instancias de `VMS`: [el-regio](../../instances/el-regio/) en `192.168.5.2` y [la-barata](../../instances/la-barata/) en `192.168.5.3`.
-
   ```bash
   uci add dhcp domain && uci set dhcp.@domain[-1].name='el-regio' && uci set dhcp.@domain[-1].ip='192.168.5.2' && uci add dhcp domain && uci set dhcp.@domain[-1].name='la-barata' && uci set dhcp.@domain[-1].ip='192.168.5.3' && uci commit dhcp && service dnsmasq reload
   ```

@@ -78,7 +78,6 @@ Aplica a [savoy](hosts/savoy/) y [dux-de-venecia](hosts/dux-de-venecia/), que si
   - Compararla con la última de [phpSysInfo releases](https://github.com/phpsysinfo/phpsysinfo/releases); si hay una nueva, seguir los pasos de [Versiones nuevas](#versiones-nuevas).
   - [ ] Actualizar phpSysInfo
     - Descarga la versión nueva junto a la instalada, le copia el `phpsysinfo.ini` y deja la anterior en `phpsysinfo.old`:
-
       ```bash
       v=<version>
       cd ~/www
@@ -87,7 +86,6 @@ Aplica a [savoy](hosts/savoy/) y [dux-de-venecia](hosts/dux-de-venecia/), que si
       cp phpsysinfo/phpsysinfo.ini "phpsysinfo-$v/"
       mv phpsysinfo phpsysinfo.old && mv "phpsysinfo-$v" phpsysinfo
       ```
-
     - El `diff` muestra lo que cambió en las opciones por omisión; pasar a `phpsysinfo.ini` lo que aplique, igual en los dos hosts.
   - [ ] Verificar que phpSysInfo responda sin errores: `curl -s http://localhost/phpsysinfo/xml.php | grep -o '<Errors.*'`
     - Debe mostrar `<Errors/></tns:phpsysinfo>`, y `/phpsysinfo/` debe verse bien en el navegador.

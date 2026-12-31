@@ -79,17 +79,14 @@
   - Repetir hasta que la sección `Update` quede vacía: al actualizar unas apps pueden aparecer otras.
 - [ ] Revisar las versiones de Jellyfin y qBittorrent
   - No vienen de `App Center`. La versión se puede ver en la interfaz de cada uno, en `Container Station` o por SSH:
-
     ```bash
     curl -s http://localhost:8096/System/Info/Public | grep -o '"Version":"[^"]*"'
     /share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker exec qbittorrent qbittorrent-nox --version
     ```
-
   - Compararlas con las últimas de [Jellyfin releases](https://github.com/jellyfin/jellyfin/releases) y [qBittorrent tags](https://github.com/qbittorrent/qBittorrent/tags); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
   - Las notas de qBittorrent están en [qBittorrent news](https://www.qbittorrent.org/news).
   - [ ] Actualizar los contenedores con versión nueva
     - Baja la imagen, detiene el contenedor, copia su carpeta `config` a `config.old` y lo guarda con otro nombre. En `config` están la configuración y los datos: la base de Jellyfin, y la lista y el avance de los torrents de qBittorrent:
-
       ```bash
       d=/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker
       c=jellyfin; i=jellyfin/jellyfin:latest
@@ -99,7 +96,6 @@
         cp -a /share/containers/$c/config /share/containers/$c/config.old &&
         $d rename $c $c-old
       ```
-
     - Después, crear el contenedor con su `docker run`: [Jellyfin](#2026-04-01-servidor-multimedia-jellyfin) o [qBittorrent](#2026-12-20-cliente-de-torrents-qbittorrent).
     - Si la versión nueva falla, borrar el contenedor nuevo, reponer `config.old` y regresar al anterior con `docker rename` y `docker start`.
     - Si funciona, borrar el contenedor `-old` y la carpeta `config.old`.
@@ -142,11 +138,9 @@
 
 - Se agregó la ruta estática a `VMS` por [covadonga](../covadonga/) en `Network & Virtual Switch → Network → Route`, que solo aparece en `Advanced mode`. QTS la instala en tablas de enrutamiento propias, así que no se ve en `ip route` ni en `Main Routing Table`.
 - Tailscale tenía activado `accept-routes`, así que su tabla `52` llevaba `DMZ`, `SBC`, `VPS` y `VMS` por la tailnet y le ganaba a la ruta de QTS. Se desactivó, y esas zonas van ahora por la `LAN`. No hizo falta root, porque el socket de `tailscaled` acepta a `manuel`, pero sí la ruta completa, porque la app no deja `tailscale` en el `PATH`.
-
   ```bash
   /share/CACHEDEV1_DATA/.qpkg/Tailscale/tailscale set --accept-routes=false
   ```
-
 - Tras reiniciar, Jellyfin rechazaba las conexiones desde la tailnet (`RejectDueToRemoteAccessDisabled`): con `LAN networks` vacío solo trata como locales los rangos privados. Se agregaron `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` y `100.64.0.0/10` en `Dashboard → Networking → LAN networks`, sin activar el acceso remoto.
 - `Backup SSD` seguía copiando `incomplete` al disco externo, porque `HBS` no aplicó la exclusión de `Rules` escrita con la ruta completa. Se cambió por el nombre `incomplete` a secas, y un archivo de prueba confirmó que la carpeta ya no se copia.
 

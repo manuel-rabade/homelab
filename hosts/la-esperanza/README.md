@@ -56,14 +56,12 @@
   - Compararla con la última de [go-librespot releases](https://github.com/devgianlu/go-librespot/releases); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
   - [ ] Actualizar go-librespot
     - Descarga la última versión y deja la anterior en `~/bin/go-librespot.old`:
-
       ```bash
       curl -fsSL https://github.com/devgianlu/go-librespot/releases/latest/download/go-librespot_linux_arm64.tar.gz | tar -xz -C /tmp go-librespot &&
         mv ~/bin/go-librespot ~/bin/go-librespot.old &&
         mv /tmp/go-librespot ~/bin/ &&
         systemctl --user restart go-librespot
       ```
-
     - Si la versión nueva falla, regresar a la anterior: `mv ~/bin/go-librespot.old ~/bin/go-librespot && systemctl --user restart go-librespot`.
 - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
   - Sus logs van al journal del sistema, no al de usuario: `journalctl -t go-librespot`.
@@ -74,12 +72,10 @@
   - Mientras se prueba, `la-esperanza` sigue anunciando las mismas rutas como respaldo. Al terminar, quitarlas con `sudo tailscale set --advertise-routes=` y borrar `/etc/sysctl.d/99-tailscale.conf`.
 - [ ] Probar si un kernel nuevo corrige el audio del rt5616
   - Quitar el `hold` de los paquetes del kernel, actualizar y probar el audio:
-
     ```bash
     sudo apt-mark unhold linux-image-current-rockchip64 linux-dtb-current-rockchip64
     sudo apt update && sudo apt upgrade
     ```
-
   - Si falla, volver a 6.12 con armbian-config (`System → Kernel`) y reaplicar el `hold`, como en la entrada [2026-06-23 Audio roto por kernel 6.18](#2026-06-23-audio-roto-por-kernel-618).
 
 ## Bitácora

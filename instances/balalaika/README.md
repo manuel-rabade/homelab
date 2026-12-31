@@ -53,7 +53,6 @@
   - Sus notas están en [CHANGES.md](https://github.com/kd2org/opodsync/blob/main/CHANGES.md).
   - [ ] Actualizar oPodSync
     - Copia la base de datos a `~/opodsync.sqlite` y cambia el código a la versión nueva:
-
       ```bash
       v=<version>
       cd ~/www/opodsync
@@ -61,7 +60,6 @@
         git fetch --tags &&
         git checkout "$v"
       ```
-
     - Si la versión nueva falla, regresar a la anterior con `git checkout` y, si migró la base, reponer `~/opodsync.sqlite`.
 - [ ] Verificar que AntennaPod sincronice con oPodSync: `sqlite3 -readonly /home/manuel/www/opodsync/server/data/data.sqlite "SELECT datetime(max(changed), 'unixepoch', 'localtime') FROM episodes_actions"`
   - Antes, reproducir unos segundos de un episodio en AntennaPod y forzar la sincronización desde la app. La fecha que devuelve la consulta debe ser la de esa reproducción.
