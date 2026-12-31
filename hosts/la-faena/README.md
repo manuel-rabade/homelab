@@ -31,8 +31,8 @@
 - `/etc/network/interfaces`: Wi-Fi `nic1` con IP fija, las credenciales de la red y el ahorro de energía apagado, bridge interno `vmbr0` sin puertos físicos y Ethernet `nic0` sin dirección.
 - `/usr/local/lib/systemd/network/50-pmx-nic1.link`: fija el nombre `nic1` de la tarjeta Wi-Fi. Lo genera Proxmox con `Type=ether` y está cambiado a mano a `Type=wlan`.
 - `/etc/sysctl.d/10-forward.conf`: activa el reenvío de paquetes IPv4 entre `vmbr0` y `nic1`.
-- [nftables.conf](nftables.conf): firewall del host y de `VPS`. En el host vive en `/etc/nftables.conf`.
-  - Al host entra completa la `LAN`, y las demás redes solo pueden hacerle ping.
+- [nftables.conf](nftables.conf): firewall del hipervisor y de `VPS`. En el hipervisor vive en `/etc/nftables.conf`.
+  - Al hipervisor entra completa la `LAN`, y las demás redes solo pueden hacerle ping.
   - Las instancias solo salen a internet, sin los puertos de correo ni de acceso remoto, y están aisladas entre sí.
 
 ## Mantenimiento
@@ -59,7 +59,7 @@
     - [salon-corona](../salon-corona/) no deja pasar de la `DMZ` a la `LAN`, así que no alcanza el NFS de [el-respiro](../el-respiro/). La alternativa a abrir ese paso es que un equipo de la `LAN` los recoja.
   - [ ] Programar un trabajo nocturno que guarde 7 diarios, 4 semanales y 3 mensuales: `Datacenter → Backup → Add`
   - [ ] Probar la restauración de una instancia
-- [ ] Respaldar la configuración del host en [el-respiro](../el-respiro/)
+- [ ] Respaldar la configuración del hipervisor en [el-respiro](../el-respiro/)
   - Los trabajos de Proxmox solo cubren las instancias. Programar una copia de `/etc`, que incluye `/etc/pve`, por el mismo camino.
 - [ ] Subir el Wi-Fi a WPA3
 - [ ] Buscar una actualización del BIOS que corrija el reloj `tsc`
@@ -72,13 +72,13 @@
 
 ### 2026-12-29 Ajustes al firewall
 
-- La `LAN` y la tailnet ahora entran completas al host, no solo a SSH y a la interfaz web, igual que en [savoy](../savoy/).
+- La `LAN` y la tailnet ahora entran completas al hipervisor, no solo a SSH y a la interfaz web, igual que en [savoy](../savoy/).
 - Las instancias de `VPS` ya no salen a internet por los puertos de correo ni de acceso remoto, los mismos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [bombay](../../instances/bombay/) con SSH y correo.
 - Los cambios de [nftables.conf](nftables.conf) se cargaron con `systemctl reload nftables`.
 
-### 2026-12-28 Firewall del host y de VPS
+### 2026-12-28 Firewall del hipervisor y de VPS
 
-- Se agregó [nftables.conf](nftables.conf) para proteger al host y aislar `VPS`. SSH y la interfaz web solo aceptan a la `LAN` y a la tailnet, que llega por [la-esperanza](../la-esperanza/) con su IP. Las instancias salen a internet, menos por el puerto 25, y no alcanzan las redes privadas ni a las demás instancias. Al host solo le pueden hacer ping. Como no llegan al DNS del router, deben usar uno público.
+- Se agregó [nftables.conf](nftables.conf) para proteger al hipervisor y aislar `VPS`. SSH y la interfaz web solo aceptan a la `LAN` y a la tailnet, que llega por [la-esperanza](../la-esperanza/) con su IP. Las instancias salen a internet, menos por el puerto 25, y no alcanzan las redes privadas ni a las demás instancias. Al hipervisor solo le pueden hacer ping. Como no llegan al DNS del router, deben usar uno público.
 - Las reglas se aplicaron con una reversión automática a los 5 minutos, porque el Wi-Fi es el único acceso al equipo, y se canceló al comprobar que SSH y la interfaz web respondían:
   ```bash
   systemd-run --on-active=5min --unit=fw-rollback systemctl disable --now nftables

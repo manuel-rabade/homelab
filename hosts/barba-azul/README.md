@@ -40,7 +40,7 @@
 - [ ] Verificar copias de seguridad automáticas: `Settings → System → Backups`
   - Debe decir `Backed up`, con la última copia automática de menos de 24 horas y guardada en `2 locations`: la microSD y `Off-site backups` de `Home Assistant Link`.
 - [ ] Aplicar actualizaciones de integraciones, Core, apps y OS: `Settings → System → Updates`
-  - Actualizar primero las integraciones de `Marketplace`, que se cargan con el reinicio de Core; después Core, las apps y al final OS, que reinicia el host.
+  - Actualizar primero las integraciones de `Marketplace`, que se cargan con el reinicio de Core; después Core, las apps y al final OS, que reinicia el equipo.
   - Cuando Core salta varias versiones, leer antes la sección de cambios incompatibles de cada versión en `Read release announcement`.
   - Dejar activado `Automatic backup before update`.
   - OS puede pedir una versión intermedia; después de reiniciar, volver a `Updates` hasta que no quede ninguna.
@@ -63,7 +63,7 @@
 - [ ] Resolver la ruta directa a `VMS`
   - Home Assistant OS no tiene rutas estáticas persistentes, así que el tráfico hacia `VMS` pasa por [salon-corona](../salon-corona/) gracias al NOTRACK.
   - Opciones posibles:
-    - `nmcli` en el host: no está soportado, y según el foro la ruta se pierde al reiniciar o al cambiar la red desde la interfaz.
+    - `nmcli` en el equipo: no está soportado, y según el foro la ruta se pierde al reiniciar o al cambiar la red desde la interfaz.
     - Un add-on que agregue la ruta al arrancar: depende de un add-on de terceros y a veces falla.
     - DHCP con IP reservada: recibiría la ruta por la opción 121 de [salon-corona](../salon-corona/), pero la `LAN` deja de tener IP fija.
     - Quedarse con el NOTRACK: no requiere nada más.

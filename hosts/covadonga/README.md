@@ -66,7 +66,7 @@
   - [ ] Dejar los modelos de los LLMs en un volumen aparte y sin respaldo
     - Pesan mucho y se pueden volver a descargar.
   - [ ] Probar la restauración de una instancia
-- [ ] Respaldar la configuración del host en [el-respiro](../el-respiro/)
+- [ ] Respaldar la configuración del hipervisor en [el-respiro](../el-respiro/)
   - Los trabajos de Proxmox solo cubren las instancias. Programar una copia de `/etc`, que incluye `/etc/pve`.
 - [ ] Revisar en el BIOS si se puede bajar la VRAM de la Radeon 780M
   - Hoy aparta 2 GB de los 64, que Linux no puede usar como RAM. La GPU no depende de ellos, porque además toma hasta 30 GB de la RAM por GTT.

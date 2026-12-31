@@ -8,19 +8,19 @@
 Pendientes de mejora para el homelab, más o menos en orden de prioridad. Nada de esto tiene fecha; se toma de aquí cuando haya tiempo.
 
 - [ ] Actualizar `dux-de-venecia` y `balalaika` a Debian 13 (trixie)
-  - Debian 12 dejó el soporte de seguridad regular en julio de 2026 y solo tiene LTS hasta el 2028-06-30. El resto de los hosts Debian ya están en trixie.
+  - Debian 12 dejó el soporte de seguridad regular en julio de 2026 y solo tiene LTS hasta el 2028-06-30. El resto de los equipos Debian ya están en trixie.
 - [ ] Darle al mantenimiento una cadencia y un registro
   - El registro de cada pasada iría en un `LOG.md` propio, no en la Bitácora. Más adelante ese archivo también podría recibir la tabla de Bitácora del README cuando crezca demasiado, en una sección aparte.
 - [ ] Centralizar los respaldos y tener una copia fuera de casa
   - Automatizar el respaldo de las demás computadoras hacia `el-respiro`, empezando por los de `salon-corona`, que hoy se bajan a mano a `~`.
   - El RAID 1 de `el-respiro` es disponibilidad, no respaldo: mantener el disco externo de 16 TB como copia sincronizada y tener otra fuera de casa para los datos irremplazables (3-2-1).
 - [ ] Versionar los archivos de configuración, no solo sus rutas
-  - Las páginas de host documentan rutas como `/etc/netplan` en `savoy` y `la-esperanza` o las rutas estáticas de `salon-corona`, pero los archivos solo viven en los equipos. Traerlos a la carpeta `hosts/hostname/` de cada uno, limpios según `## Public repository`, y listarlos en `## Archivos de configuración y scripts`.
+  - Las páginas de cada equipo documentan rutas como `/etc/netplan` en `savoy` y `la-esperanza` o las rutas estáticas de `salon-corona`, pero los archivos solo viven en los equipos. Traerlos a la carpeta `hosts/hostname/` de cada uno, limpios según `## Public repository`, y listarlos en `## Archivos de configuración y scripts`.
   - Antes de traer el primero, correr gitleaks sobre todo el historial del depósito y considerar dejarlo en CI, como respaldo de la revisión de `## Public repository` de [AGENTS.md](AGENTS.md).
 - [ ] Agregar monitoreo ligero y alertas
-  - Solo `savoy` y `dux-de-venecia` corren phpSysInfo. Uptime Kuma (en `barba-azul` o `la-esperanza`) o pings desde Home Assistant avisarían de un host caído, un disco lleno en el NAS o un certificado por vencer en `balalaika` antes del siguiente mantenimiento.
-- [ ] Escribir notas de recuperación por host
-  - Un "cómo reconstruir" corto por host, o las configuraciones en el depósito más un script de arranque, para que una SD o una placa muerta se restaure rápido, sobre todo en `savoy`, `dux-de-venecia` y `salon-corona`.
+  - Solo `savoy` y `dux-de-venecia` corren phpSysInfo. Uptime Kuma (en `barba-azul` o `la-esperanza`) o pings desde Home Assistant avisarían de un equipo caído, un disco lleno en el NAS o un certificado por vencer en `balalaika` antes del siguiente mantenimiento.
+- [ ] Escribir notas de recuperación por equipo
+  - Un "cómo reconstruir" corto por equipo, o las configuraciones en el depósito más un script de arranque, para que una SD o una placa muerta se restaure rápido, sobre todo en `savoy`, `dux-de-venecia` y `salon-corona`.
 - [ ] Evaluar migrar `el-respiro` de QTS a TrueNAS Community Edition
   - QTS queda intacto en la flash interna y TrueNAS arranca desde un disco propio (un SSD por USB o un slot M.2 libre), así que el cambio se revierte con el orden de arranque del BIOS.
   - El RAID 1 de QTS (mdadm y LVM) no sirve para ZFS: hay que borrar los dos discos de 16 TB y volver a copiar todo, con el disco externo como única copia mientras tanto, salvo que antes exista la copia fuera de casa del punto de respaldos.

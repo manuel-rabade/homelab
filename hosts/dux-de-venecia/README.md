@@ -14,7 +14,7 @@
 
 - SBC (single board computer) de colección.
 - Servidor web NGINX.
-- phpSysInfo en `/phpsysinfo`, con el estado del host.
+- phpSysInfo en `/phpsysinfo`, con el estado del equipo.
 - Récords de uptime con uptimed, que se ven en phpSysInfo.
 
 ## Referencias

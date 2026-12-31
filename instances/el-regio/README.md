@@ -5,7 +5,7 @@
 - Tipo: LXC
 - Recursos:
   - 8 núcleos
-  - AMD Radeon 780M (compartida con el host)
+  - AMD Radeon 780M (compartida por el hipervisor)
   - 16 GB RAM
   - 40 GB en `/` (sistema e imágenes de Docker)
   - 200 GB en `/srv` (modelos, sin respaldo)
@@ -86,7 +86,7 @@ pct create 102 local:vztmpl/ubuntu-26.04-standard_26.04-1_amd64.tar.zst \
 pct start 102
 ```
 
-Se le dio acceso a la GPU y la zona horaria del host, y se reinició. `991` es el grupo `render` dentro del contenedor, distinto del `993` del host:
+Se le dio acceso a la GPU y la zona horaria del hipervisor, y se reinició. `991` es el grupo `render` dentro del contenedor, distinto del `993` del hipervisor:
 
 ```bash
 pct set 102 --dev0 /dev/dri/renderD128,gid=991

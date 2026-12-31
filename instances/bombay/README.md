@@ -105,4 +105,4 @@ sudo apt purge exim4-base exim4-config exim4-daemon-light mailutils mailutils-co
 sudo apt autoremove --purge
 ```
 
-Desde `bombay` se comprobó el firewall de [la-faena](../../hosts/la-faena/README.md#2026-12-28-firewall-del-host-y-de-vps): sale a internet, pero no alcanza las redes privadas ni el puerto 25, y al host solo le puede hacer ping. Al reiniciar volvió con su red y sus servicios bien.
+Desde `bombay` se comprobó el firewall de [la-faena](../../hosts/la-faena/README.md#2026-12-28-firewall-del-hipervisor-y-de-vps): sale a internet, pero no alcanza las redes privadas ni el puerto 25, y al hipervisor solo le puede hacer ping. Al reiniciar volvió con su red y sus servicios bien.

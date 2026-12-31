@@ -8,10 +8,10 @@
     \/_/\/_/\/___/  \/_/\/_/\/_/\/____/\/____/\/__/\/_/ \/___/
 ```
 
-Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [instancias](#instancias) y [dispositivos](#dispositivos-iot-y-multimedia), más la [bitácora](#bitácora) del trabajo hecho en cada host.
+Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [instancias](#instancias) y [dispositivos](#dispositivos-iot-y-multimedia), más la [bitácora](#bitácora) del trabajo hecho en cada equipo.
 
-- [MAINTENANCE.md](MAINTENANCE.md): tareas de mantenimiento comunes a varios hosts.
-- [TODO.md](TODO.md): pendientes de mejora del homelab.
+- [MAINTENANCE.md](MAINTENANCE.md): tareas de mantenimiento comunes.
+- [TODO.md](TODO.md): pendientes para mejorar el homelab.
 - [LICENSE](LICENSE): licencia del depósito (CC0 1.0).
 
 ## Redes
@@ -80,7 +80,7 @@ Las computadoras administradas del homelab, sin contar las personales, cada una 
 
 ## Instancias
 
-Las máquinas virtuales y contenedores LXC del homelab, cada instancia con su página en [instances/](instances/) como fuente de verdad. En [covadonga](hosts/covadonga/) viven las privadas: [el-regio](instances/el-regio/) corre modelos de IA local y [la-barata](instances/la-barata/) las aplicaciones que los usan. Las públicas son servidores para internet, sin acceso al resto del homelab: [balalaika](instances/balalaika/), rentado en la nube, y [bombay](instances/bombay/), en [la-faena](hosts/la-faena/).
+Las máquinas virtuales y contenedores del homelab, cada instancia con su página en [instances/](instances/) como fuente de verdad. En [covadonga](hosts/covadonga/) viven las privadas: [el-regio](instances/el-regio/) corre modelos de IA local y [la-barata](instances/la-barata/) las aplicaciones que los usan. Las públicas son servidores para internet, sin acceso al resto del homelab: [balalaika](instances/balalaika/), rentado en la nube, y [bombay](instances/bombay/), en [la-faena](hosts/la-faena/).
 
 | Hostname | Propósito | Tipo y OS | Redes |
 | -------- | --------- | --------- | ----- |
@@ -91,7 +91,7 @@ Las máquinas virtuales y contenedores LXC del homelab, cada instancia con su p�
 
 ## Dispositivos IoT y Multimedia
 
-Los aparatos conectados del hogar que no son computadoras administradas. Los estoy integrando poco a poco, hasta donde sea posible, a mi instancia de [Home Assistant](https://www.home-assistant.io), que vive en [barba-azul](hosts/barba-azul/). Aparte están los nodos LoRa, con los que experimento con radio: `la-pasita` recibe telemetría de satélites y `cuatro-veinte` mensajes de una red en malla.
+Los aparatos conectados del hogar que no son computadoras administradas. Los estoy integrando poco a poco, hasta donde sea posible, a mi instancia de [Home Assistant](https://www.home-assistant.io) que vive en [barba-azul](hosts/barba-azul/). Aparte están los nodos LoRa, con los que experimento con radio: `la-pasita` recibe telemetría de satélites y `cuatro-veinte` mensajes de una red en malla.
 
 | Dispositivo | Propósito | Hostname | Red |
 | ----------- | --------- | -------- | --- |
@@ -115,15 +115,15 @@ Los aparatos conectados del hogar que no son computadoras administradas. Los est
 
 ## Bitácora
 
-Vista agregada del trabajo registrado en cada host, de lo más reciente a lo más viejo.
+Vista agregada del trabajo registrado en cada equipo, de lo más reciente a lo más viejo.
 
-| Fecha | Host | Descripción |
+| Fecha | Equipo | Descripción |
 | ----- | ---- | ----------- |
 | [2026‑12‑29](hosts/savoy/README.md#2026-12-29-firewall-de-savoy-y-de-sbc) | [savoy](hosts/savoy/) | Firewall nuevo: la *hipermegaRHED* solo alcanza la página web y ping, y `SBC` queda aislada de las demás redes |
-| [2026‑12‑29](hosts/la-faena/README.md#2026-12-29-ajustes-al-firewall) | [la-faena](hosts/la-faena/) | La `LAN` y la tailnet entran completas al host, y `VPS` sale a internet con los mismos límites que en [salon-corona](hosts/salon-corona/) |
+| [2026‑12‑29](hosts/la-faena/README.md#2026-12-29-ajustes-al-firewall) | [la-faena](hosts/la-faena/) | La `LAN` y la tailnet entran completas al hipervisor, y `VPS` sale a internet con los mismos límites que en [salon-corona](hosts/salon-corona/) |
 | [2026‑12‑29](instances/bombay/README.md#2026-12-29-instalación-de-bombay) | [bombay](instances/bombay/) | Alta de la primera máquina virtual de [la-faena](hosts/la-faena/), un servidor público con Debian 13. Sale a internet y no alcanza al resto del homelab |
 | [2026‑12‑29](hosts/salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns) | [salon‑corona](hosts/salon-corona/) | Firewall más estricto para lo que sale a internet desde `DMZ`, `SBC`, `VPS`, `IOT` y `MEDIA`, y nombres de `bombay` y `el-jacalito` en el DNS |
-| [2026‑12‑28](hosts/la-faena/README.md#2026-12-28-firewall-del-host-y-de-vps) | [la-faena](hosts/la-faena/) | Firewall con nftables: al host solo entran la `LAN` y la tailnet, y las instancias de `VPS` solo salen a internet, aisladas entre sí y de las redes privadas |
+| [2026‑12‑28](hosts/la-faena/README.md#2026-12-28-firewall-del-hipervisor-y-de-vps) | [la-faena](hosts/la-faena/) | Firewall con nftables: al hipervisor solo entran la `LAN` y la tailnet, y las instancias de `VPS` solo salen a internet, aisladas entre sí y de las redes privadas |
 | [2026‑12‑27](instances/la-barata/README.md#2026-12-27-instalación-de-la-barata) | [la-barata](instances/la-barata/) | Alta del contenedor LXC con Open WebUI, conectado a Ollama en [el-regio](instances/el-regio/). Caddy lo publica por HTTPS con un certificado autofirmado |
 | [2026‑12‑27](hosts/savoy/README.md#2026-12-27-página-nueva-configuración-de-phpsysinfo-y-récords-de-uptime) | [savoy](hosts/savoy/) | Página nueva con el *Museo de SBCs*, y phpSysInfo con tema oscuro y récords de uptime. No tiene reloj propio, así que `uptimed` espera la hora de internet para contar |
 | [2026‑12‑27](hosts/dux-de-venecia/README.md#2026-12-27-configuración-de-phpsysinfo-y-récords-de-uptime) | [dux-de-venecia](hosts/dux-de-venecia/) | phpSysInfo con tema oscuro y récords de uptime. Su reloj se reinicia cuando se apaga, así que `uptimed` espera la hora de internet para contar |
@@ -148,7 +148,7 @@ Vista agregada del trabajo registrado en cada host, de lo más reciente a lo má
 | [2026‑12‑19](hosts/la-esperanza/README.md#2026-12-19-dns-local-y-fallo-controlado-de-go-librespot) | [la‑esperanza](hosts/la-esperanza/) | El DNS de la `LAN` pasó a [salon-corona](hosts/salon-corona/), con `homelab` como dominio de búsqueda. El fallo de go-librespot al arrancar es esperado: `Restart=always` lo recupera a los 5 segundos |
 | [2026‑12‑19](hosts/savoy/README.md#2026-12-19-mantenimiento-y-cambio-de-cable) | [savoy](hosts/savoy/) | Un apagado por bajo voltaje dejó dpkg a medias: se cambió el cable de alimentación y se reparó dpkg. Se actualizó la EEPROM del bootloader y `homelab` quedó como dominio de búsqueda |
 | [2026‑10‑04](hosts/la-faena/README.md#2026-10-04-instalación-de-la-faena) | [la-faena](hosts/la-faena/) | Alta del segundo hipervisor Proxmox VE, en la `DMZ` y solo por Wi-Fi. Las instancias quedan en una red interna ruteada, porque una interfaz Wi-Fi no puede ser puerto de un bridge |
-| [2026‑10‑03](hosts/covadonga/README.md#2026-10-03-migración-a-proxmox-ve) | [covadonga](hosts/covadonga/) | Reinstalación con Proxmox VE 9.2 para hospedar contenedores LXC y máquinas virtuales |
+| [2026‑10‑03](hosts/covadonga/README.md#2026-10-03-migración-a-proxmox-ve) | [covadonga](hosts/covadonga/) | Reinstalación con Proxmox VE 9.2 para hospedar contenedores y máquinas virtuales |
 | [2026‑08‑22](hosts/covadonga/README.md#2026-08-22-instalación-de-covadonga) | [covadonga](hosts/covadonga/) | Alta del mini PC dedicado a experimentar con LLMs locales. Se instaló Ubuntu Server 26.04 LTS con IP fija en la `LAN` |
 | [2026‑08‑16](hosts/el-respiro/README.md#2026-08-16-respaldo-automático-al-disco-externo) | [el-respiro](hosts/el-respiro/) | `backup-usb` prende el disco externo con un enchufe inteligente y vigila los trabajos de `HBS`. Si todos salen bien, desmonta y apaga el disco |
 | [2026‑07‑20](hosts/barba-azul/README.md#2026-07-20-monitoreo-de-la-estación-ecoflow) | [barba-azul](hosts/barba-azul/) | Se instalaron HACS y la integración EcoFlow Cloud para monitorear y controlar la DELTA 3 Classic |

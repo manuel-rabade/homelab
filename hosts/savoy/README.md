@@ -20,7 +20,7 @@
   - [dux-de-venecia](../dux-de-venecia/): rutea su tráfico hacia la `DMZ` e internet.
 - Servidor web NGINX con la página de `savoy` para la *hipermegaRHED*.
   - [dux-de-venecia](../dux-de-venecia/): publica su sitio en `/dux-de-venecia/`.
-- phpSysInfo en `/phpsysinfo`, con el estado del host.
+- phpSysInfo en `/phpsysinfo`, con el estado del equipo.
 - Récords de uptime con uptimed, que se ven en phpSysInfo.
 
 ## Referencias
@@ -39,8 +39,8 @@
 - `/etc/ssh/sshd_config.d/10-homelab.conf`: SSH solo con llave pública y sin login de `root`.
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/sysctl.d/10-ip_forward.conf`: IP forwarding.
-- [nftables.conf](nftables.conf): firewall del host y de `SBC`. En el host vive en `/etc/nftables.conf`.
-  - Al host entra completa la `LAN`, la *hipermegaRHED* solo alcanza la página web y las demás redes solo pueden hacerle ping.
+- [nftables.conf](nftables.conf): firewall del equipo y de `SBC`. En el equipo vive en `/etc/nftables.conf`.
+  - Al equipo entra completa la `LAN`, la *hipermegaRHED* solo alcanza la página web y las demás redes solo pueden hacerle ping.
   - `SBC` solo sale a internet, sin los puertos de correo ni de acceso remoto, y al DNS de [salon-corona](../salon-corona/).
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de la `DMZ` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
@@ -77,7 +77,7 @@
 
 ### 2026-12-29 Firewall de savoy y de SBC
 
-- Se instaló `nftables` con `apt install nftables` y se agregó [nftables.conf](nftables.conf), que protege al host y aísla `SBC`.
+- Se instaló `nftables` con `apt install nftables` y se agregó [nftables.conf](nftables.conf), que protege al equipo y aísla `SBC`.
 - Las reglas de Tailscale aceptan todo lo que llega de la *hipermegaRHED*, SSH incluido. Ahora solo alcanza la página web y ping, comprobado desde otro nodo.
 - La `LAN` y la tailnet del homelab, que llega por [la-esperanza](../la-esperanza/) con su IP, entran completas a `savoy` y a `SBC`.
 - `SBC` ya no alcanza las redes privadas, salvo el DNS del router, ni sale a internet por los puertos que bloquea [salon-corona](../salon-corona/README.md#2026-12-29-firewall-de-salida-y-nombres-en-el-dns). Se probó desde [dux-de-venecia](../dux-de-venecia/).

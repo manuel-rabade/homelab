@@ -21,7 +21,7 @@
 - Router principal y punto de acceso inalámbrico.
 - Aplica segmentación, enrutamiento y políticas de firewall entre las zonas de red.
 - Servidor DHCP de las redes `LAN`, `DMZ`, `IOT` y `MEDIA`.
-- Servidor DNS de todas las redes y de la tailnet del homelab, con los hosts locales bajo el dominio `homelab`. En la tailnet se configura desde la consola de Tailscale:
+- Servidor DNS de todas las redes y de la tailnet del homelab, con los equipos locales bajo el dominio `homelab`. En la tailnet se configura desde la consola de Tailscale:
   - `DNS → Nameservers` le manda `homelab` por split DNS a `192.168.2.1`, alcanzable por el subnet router de [la-esperanza](../la-esperanza/).
   - `DNS → Search domains` agrega `homelab` para los nombres cortos.
 
@@ -44,7 +44,7 @@
   - `Block-Ports-*` rechaza en esas mismas zonas la salida por los puertos TCP de SSH, Telnet, correo, RPC y SMB de Windows, RDP, ADB y VNC. Un servicio que mande correo necesita una excepción solo hacia su servidor SMTP.
   - `NoTrack-LAN-VMS` y `NoTrack-VMS-LAN` sacan del seguimiento de conexiones el tráfico entre la `LAN` y `VMS`, como respaldo para los equipos de la `LAN` sin la ruta directa a `VMS`: sin ella la ruta es asimétrica y `drop_invalid` tira lo que el router ve a medias.
 - `/etc/config/dhcp`: dnsmasq como DHCP y DNS de todas las zonas, con el dominio `homelab` resuelto solo aquí y entregado a los clientes.
-  - Cada host e instancia tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada.
+  - Cada equipo e instancia tiene su nombre fijo con su IP, y `la-pasita` (estación TinyGS) y `cuatro-veinte` (nodo Meshtastic) en `IOT` tienen IP reservada.
   - En la `LAN`, la opción 121 entrega la ruta a `VMS` por [covadonga](../covadonga/) junto con la ruta por omisión, porque quien acepta la 121 ignora el gateway normal.
 - `/etc/config/wireless`: las cinco redes Wi-Fi.
   - En 5 GHz (`HE80`, canal 161) van `lan`, `dmz` y `media` con WPA2/WPA3 (`sae-mixed`), y en `dmz` los clientes están aislados entre sí.
@@ -53,7 +53,7 @@
 - `/etc/dropbear/authorized_keys`: llaves públicas autorizadas para SSH.
 - `/etc/config/uhttpd`: servidor web de LuCI, con `redirect_https` para que HTTP solo redirija a HTTPS.
 - `/etc/uhttpd.crt` y `/etc/uhttpd.key`: certificado autofirmado de LuCI y su llave.
-- [dhcp-probe.py](dhcp-probe.py): manda un `DHCPDISCOVER` que pide la opción 121 y muestra la oferta del router, sin tomar una IP. Se corre con `sudo` desde un host de la `LAN` con IP fija, como [la-esperanza](../la-esperanza/).
+- [dhcp-probe.py](dhcp-probe.py): manda un `DHCPDISCOVER` que pide la opción 121 y muestra la oferta del router, sin tomar una IP. Se corre con `sudo` desde un equipo de la `LAN` con IP fija, como [la-esperanza](../la-esperanza/).
 
 ## Mantenimiento
 
