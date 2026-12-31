@@ -36,8 +36,10 @@
 
 - [ ] Tareas comunes de LXC: [MAINTENANCE.md](../../MAINTENANCE.md#lxc)
 - [ ] Borrar los modelos que ya no se usen: `docker exec ollama ollama list` y `docker exec ollama ollama rm <modelo>`
-- [ ] Actualizar Ollama: `docker compose -f /opt/ollama/compose.yaml pull && docker compose -f /opt/ollama/compose.yaml up -d`
-  - Antes, cambiar la versión de la imagen en [compose.yaml](compose.yaml) y copiarlo a `/opt/ollama/`.
+- [ ] Revisar la versión de Ollama: `grep image: /opt/ollama/compose.yaml`
+  - Compararla con la última de [Ollama releases](https://github.com/ollama/ollama/releases); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
+  - [ ] Actualizar Ollama: `docker compose -f /opt/ollama/compose.yaml pull && docker compose -f /opt/ollama/compose.yaml up -d`
+    - Antes, cambiar la versión de la imagen en [compose.yaml](compose.yaml) y copiarlo a `/opt/ollama/`.
 - [ ] Verificar que Ollama detecte la GPU: `docker logs ollama 2>&1 | grep 'inference compute'`
   - Debe mostrar `library=Vulkan` y la Radeon 780M.
 - [ ] Verificar que los modelos corran en la GPU: `docker exec ollama ollama ps`

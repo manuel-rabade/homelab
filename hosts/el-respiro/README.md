@@ -77,6 +77,32 @@
 - [ ] Actualizar las apps: `App Center → My Apps → Install Updates: All`
   - Actualizar `Container Station` reinicia los contenedores, y `SMB Service` corta un momento las carpetas compartidas.
   - Repetir hasta que la sección `Update` quede vacía: al actualizar unas apps pueden aparecer otras.
+- [ ] Revisar las versiones de Jellyfin y qBittorrent
+  - No vienen de `App Center`. La versión se puede ver en la interfaz de cada uno, en `Container Station` o por SSH:
+
+    ```bash
+    curl -s http://localhost:8096/System/Info/Public | grep -o '"Version":"[^"]*"'
+    /share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker exec qbittorrent qbittorrent-nox --version
+    ```
+
+  - Compararlas con las últimas de [Jellyfin releases](https://github.com/jellyfin/jellyfin/releases) y [qBittorrent tags](https://github.com/qbittorrent/qBittorrent/tags); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
+  - Las notas de qBittorrent están en [qBittorrent news](https://www.qbittorrent.org/news).
+  - [ ] Actualizar los contenedores con versión nueva
+    - Baja la imagen, detiene el contenedor, copia su carpeta `config` a `config.old` y lo guarda con otro nombre. En `config` están la configuración y los datos: la base de Jellyfin, y la lista y el avance de los torrents de qBittorrent:
+
+      ```bash
+      d=/share/CACHEDEV1_DATA/.qpkg/container-station/bin/docker
+      c=jellyfin; i=jellyfin/jellyfin:latest
+      # c=qbittorrent; i=qbittorrentofficial/qbittorrent-nox:latest
+      $d pull $i &&
+        $d stop $c &&
+        cp -a /share/containers/$c/config /share/containers/$c/config.old &&
+        $d rename $c $c-old
+      ```
+
+    - Después, crear el contenedor con su `docker run`: [Jellyfin](#2026-04-01-servidor-multimedia-jellyfin) o [qBittorrent](#2026-12-20-cliente-de-torrents-qbittorrent).
+    - Si la versión nueva falla, borrar el contenedor nuevo, reponer `config.old` y regresar al anterior con `docker rename` y `docker start`.
+    - Si funciona, borrar el contenedor `-old` y la carpeta `config.old`.
 - [ ] Revisar el escaneo de seguridad: `Security Center → Security Checkup`
   - [ ] Ejecutar un escaneo con `Scan`
     - El resultado debe ser `No risk detected`.
@@ -101,7 +127,8 @@
 - [ ] Programar pruebas SMART en cada disco: rápida semanal y completa mensual
 - [ ] Configurar reglas de alerta para eventos SMART, de temperatura y del ventilador
 - [ ] Configurar instantáneas
-- [ ] Actualizar Jellyfin
+- [ ] Actualizar Jellyfin a la serie 12
+  - El salto de serie puede traer cambios incompatibles.
 - [ ] Activar la transcodificación por GPU en Jellyfin
   - El contenedor no recibe `/dev/dri`, así que transcodifica por CPU aunque el NAS tiene la GPU integrada del Celeron J6412. Hay que recrearlo con `--device /dev/dri`, así que conviene hacerlo junto con la actualización, y después activar Intel QuickSync en `Dashboard → Playback → Transcoding`.
 - [ ] Monitorear la copia de seguridad programada de la configuración

@@ -48,6 +48,21 @@
 - [ ] Revisar la vigencia de los certificados SSL: `certbot certificates`
 - [ ] Verificar que los sitios web respondan: `curl -sI https://<sitio>`
   - Cada sitio de `## Servicios` debe responder `200` con `Server: nginx`, sin versión; `rabade.mx` responde `302` hacia `rabade.net`.
+- [ ] Revisar la versión de oPodSync: `git -C ~/www/opodsync describe --tags`
+  - Compararla con la última de [oPodSync tags](https://github.com/kd2org/opodsync/tags); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
+  - Sus notas están en [CHANGES.md](https://github.com/kd2org/opodsync/blob/main/CHANGES.md).
+  - [ ] Actualizar oPodSync
+    - Copia la base de datos a `~/opodsync.sqlite` y cambia el código a la versión nueva:
+
+      ```bash
+      v=<version>
+      cd ~/www/opodsync
+      sqlite3 -readonly server/data/data.sqlite ".backup $HOME/opodsync.sqlite" &&
+        git fetch --tags &&
+        git checkout "$v"
+      ```
+
+    - Si la versión nueva falla, regresar a la anterior con `git checkout` y, si migró la base, reponer `~/opodsync.sqlite`.
 - [ ] Verificar que AntennaPod sincronice con oPodSync: `sqlite3 -readonly /home/manuel/www/opodsync/server/data/data.sqlite "SELECT datetime(max(changed), 'unixepoch', 'localtime') FROM episodes_actions"`
   - Antes, reproducir unos segundos de un episodio en AntennaPod y forzar la sincronización desde la app. La fecha que devuelve la consulta debe ser la de esa reproducción.
   - Si no aparece, buscar la petición en el log con `grep -i antennapod /var/log/nginx/opodsync.access.log`: un `POST /api/2/episodes` con `200` que no llegó a la base apunta a oPodSync, y si no hay petición, a la app.

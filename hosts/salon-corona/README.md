@@ -64,7 +64,7 @@
   - [ ] Guardar lista de paquetes: `opkg list-installed > /tmp/backup-opkg-salon-corona.txt`
   - [ ] Descargar respaldos: `scp -O root@salon-corona:/tmp/backup-*-salon-corona.* ~`
 - [ ] Buscar actualizaciones: `owut check`
-- [ ] Aplicar actualización: `owut upgrade`
+  - [ ] Aplicar actualización: `owut upgrade`
 - [ ] Buscar actualizaciones mayores: `owut versions`
 - [ ] Revisar canales y congestión Wi-Fi: `Network → Wireless`
 - [ ] Revisar reglas de firewall y redirecciones de puertos: `Network → Firewall`
@@ -76,8 +76,9 @@
 
 - [ ] Actualizar a OpenWrt 25
   - La imagen del GL-MT6000 está en el Firmware Selector de `## Referencias`.
-  - [ ] Revisar la actualización: `owut check --version-to 25.12.4 --verbose`
-  - [ ] Aplicar la actualización: `owut upgrade --version-to 25.12.4`
+  - [ ] Buscar la última versión de la serie 25: `owut versions`
+  - [ ] Revisar la actualización: `owut check --version-to <version> --verbose`
+  - [ ] Aplicar la actualización: `owut upgrade --version-to <version>`
   - [ ] Cambiar la lista de paquetes de `## Mantenimiento` de `opkg list-installed` a `apk`
     - OpenWrt 25 reemplaza `opkg` por `apk`.
 - [ ] Crear la zona `GUEST` para visitas

@@ -43,7 +43,7 @@
   - Actualizar primero las integraciones de `Marketplace`, que se cargan con el reinicio de Core; después Core, las apps y al final OS, que reinicia el host.
   - Cuando Core salta varias versiones, leer antes la sección de cambios incompatibles de cada versión en `Read release announcement`.
   - Dejar activado `Automatic backup before update`.
-  - OS puede pedir una versión intermedia (de 18.1 hubo que pasar por 18.3 para llegar a 18.5); después de reiniciar, volver a `Updates` hasta que no quede ninguna.
+  - OS puede pedir una versión intermedia; después de reiniciar, volver a `Updates` hasta que no quede ninguna.
 - [ ] Revisar que la conexión remota siga activa: `Settings → Home Assistant Link → Remote access` en `On`
 - [ ] Revisar entidades no disponibles: `Settings → Devices & services → Entities` con `Filters → Status → Unavailable`
 - [ ] Revisar sesiones y tokens: `Profile → Security`

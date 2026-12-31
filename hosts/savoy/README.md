@@ -44,7 +44,7 @@
   - `SBC` solo sale a internet, sin los puertos de correo ni de acceso remoto, y al DNS de [salon-corona](../salon-corona/).
 - `/etc/netplan/30-wifi-static.yaml`: IP estática de la `DMZ` por netplan, con [salon-corona](../salon-corona/) como DNS y `homelab` como dominio de búsqueda.
 - `/etc/netplan/40-eth-static.yaml`: IP estática de `SBC` por netplan.
-- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.4.
+- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM.
   - Hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`.
 - `~/www/`: página de `savoy`, que se edita y se publica desde el depósito `rhed-www`, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
 - `~/www/museo-sbcs/`: página del *Museo de SBCs*, del mismo depósito.
@@ -89,7 +89,7 @@
   systemctl stop fw-rollback.timer
   ```
 
-### 2026-12-27 Página nueva, phpSysInfo y récords de uptime
+### 2026-12-27 Página nueva, configuración de phpSysInfo y récords de uptime
 
 - Se publicó la página nueva, con el *Museo de SBCs* en `/museo-sbcs/`, desde el depósito `rhed-www`.
 - Se configuró phpSysInfo con el tema `dark` y los récords de uptime, sin inodos ni opciones de montaje.
@@ -102,10 +102,10 @@
   sudo systemctl enable systemd-time-wait-sync
   ```
 
-### 2026-12-25 Endurecimiento de SSH, phpSysInfo y proxies
+### 2026-12-25 Endurecimiento de SSH, instalación de phpSysInfo y proxies
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
-- Se instaló NGINX con PHP-FPM 8.4 y phpSysInfo 3.4.7 de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
+- Se instaló NGINX con PHP-FPM y phpSysInfo de la página del proyecto en `~/www`, con la misma configuración que [dux-de-venecia](../dux-de-venecia/).
 - NGINX hace de proxy de `/dux-de-venecia/` hacia `dux-de-venecia.homelab`, así que el sitio de [dux-de-venecia](../dux-de-venecia/) queda publicado en `savoy` y su phpSysInfo en `/dux-de-venecia/phpsysinfo/`.
 - Se copió a `/root/tinygs.conf` el proxy de TinyGS de [dux-de-venecia](../dux-de-venecia/), para migrarlo.
 

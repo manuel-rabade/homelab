@@ -52,6 +52,19 @@
 - [ ] Verificar estado de Tailscale: `tailscale status`
 - [ ] Verificar las rutas anunciadas: `tailscale debug prefs | grep -A4 AdvertiseRoutes`
   - Deben aparecer `192.168.2.0/24`, `192.168.6.0/24` y `192.168.7.0/24`, y `/proc/sys/net/ipv4/ip_forward` debe valer `1`.
+- [ ] Revisar la versión de go-librespot: `journalctl -t go-librespot | grep running | tail -1`
+  - Compararla con la última de [go-librespot releases](https://github.com/devgianlu/go-librespot/releases); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
+  - [ ] Actualizar go-librespot
+    - Descarga la última versión y deja la anterior en `~/bin/go-librespot.old`:
+
+      ```bash
+      curl -fsSL https://github.com/devgianlu/go-librespot/releases/latest/download/go-librespot_linux_arm64.tar.gz | tar -xz -C /tmp go-librespot &&
+        mv ~/bin/go-librespot ~/bin/go-librespot.old &&
+        mv /tmp/go-librespot ~/bin/ &&
+        systemctl --user restart go-librespot
+      ```
+
+    - Si la versión nueva falla, regresar a la anterior: `mv ~/bin/go-librespot.old ~/bin/go-librespot && systemctl --user restart go-librespot`.
 - [ ] Verificar go-librespot: `systemctl --user status go-librespot`
   - Sus logs van al journal del sistema, no al de usuario: `journalctl -t go-librespot`.
 

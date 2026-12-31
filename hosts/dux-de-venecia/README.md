@@ -31,7 +31,7 @@
 - `/etc/sudoers.d/manuel`: `sudo` sin password para `manuel`.
 - `/etc/systemd/network/eth0.network`: IP estática de `SBC` por systemd-networkd.
 - `/etc/resolvconf.conf`: DNS por openresolv, con [salon-corona](../salon-corona/) como único servidor y `homelab` como dominio de búsqueda.
-- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM 8.2.
+- `/etc/nginx/sites-available/www`: sitio de NGINX en el puerto 80, sirve `~/www` y pasa los `.php` a PHP-FPM.
 - `~/www/`: raíz del sitio, con permisos `755`; el home tiene `711` para que NGINX pueda llegar a ella.
 - `~/www/phpsysinfo/`: phpSysInfo, con la versión de la página del proyecto.
 - `~/www/phpsysinfo/phpsysinfo.ini`: configuración de phpSysInfo, la misma que en [savoy](../savoy/).
@@ -51,17 +51,17 @@
 
 ## Bitácora
 
-### 2026-12-27 phpSysInfo y récords de uptime
+### 2026-12-27 Configuración de phpSysInfo y récords de uptime
 
 - Se configuró phpSysInfo con el tema `dark` y los récords de uptime, sin inodos ni opciones de montaje, igual que en [savoy](../savoy/).
-- Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque el reloj de la BeagleBone vuelve al 2000-01-01 sin corriente. Los timers con horario y `exim4` también la esperan. Los comandos son los mismos que en [savoy](../savoy/README.md#2026-12-27-página-nueva-phpsysinfo-y-récords-de-uptime).
+- Se instaló `uptimed`, que guarda los récords cada 5 minutos, y se activó `systemd-time-wait-sync` para que espere la hora de internet, porque el reloj de la BeagleBone vuelve al 2000-01-01 sin corriente. Los timers con horario y `exim4` también la esperan. Los comandos son los mismos que en [savoy](../savoy/README.md#2026-12-27-página-nueva-configuración-de-phpsysinfo-y-récords-de-uptime).
 
-### 2026-12-25 Endurecimiento de SSH, limpieza y phpSysInfo 3.4.7
+### 2026-12-25 Endurecimiento de SSH, limpieza y actualización de phpSysInfo
 
 - Se agregó `/etc/ssh/sshd_config.d/10-homelab.conf` para que SSH solo acepte llave pública y nunca `root`.
 - Se desinstaló Tailscale (`apt purge tailscale tailscale-archive-keyring`) y se quitó `/etc/apt/sources.list.d/tailscale.list`.
 - Se quitó el proxy de TinyGS: `/etc/nginx/snippets/tinygs.conf` y su `include` en el sitio. La configuración se copió a [savoy](../savoy/) para migrarla.
-- phpSysInfo pasó de 3.4.4 a 3.4.7, con la configuración unificada con [savoy](../savoy/), y NGINX dejó de servir `phpsysinfo.ini` y los archivos ocultos.
+- phpSysInfo se actualizó, con la configuración unificada con [savoy](../savoy/), y NGINX dejó de servir `phpsysinfo.ini` y los archivos ocultos.
 
 ### 2026-12-19 Mantenimiento y DNS solo local
 

@@ -33,8 +33,10 @@
 ## Mantenimiento
 
 - [ ] Tareas comunes de LXC: [MAINTENANCE.md](../../MAINTENANCE.md#lxc)
-- [ ] Actualizar Open WebUI y Caddy: `docker compose -f /opt/open-webui/compose.yaml pull && docker compose -f /opt/open-webui/compose.yaml up -d`
-  - Antes, leer las notas de la versión, cambiar las versiones en [compose.yaml](compose.yaml) y copiarlo a `/opt/open-webui/`.
+- [ ] Revisar las versiones de Open WebUI y Caddy: `grep image: /opt/open-webui/compose.yaml`
+  - Compararlas con las últimas de [Open WebUI releases](https://github.com/open-webui/open-webui/releases) y [Caddy releases](https://github.com/caddyserver/caddy/releases); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
+  - [ ] Actualizar Open WebUI y Caddy: `docker compose -f /opt/open-webui/compose.yaml pull && docker compose -f /opt/open-webui/compose.yaml up -d`
+    - Antes, cambiar las versiones en [compose.yaml](compose.yaml) y copiarlo a `/opt/open-webui/`.
 - [ ] Verificar que los contenedores estén arriba: `docker ps`
   - `open-webui` debe decir `healthy`.
 - [ ] Verificar que conteste un modelo en `https://la-barata`
