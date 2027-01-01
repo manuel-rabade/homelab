@@ -119,6 +119,7 @@ Vista agregada del trabajo registrado en cada equipo, de lo más reciente a lo m
 
 | Fecha | Equipo | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑31](instances/balalaika/README.md#2026-12-31-nginx-certbot-y-sismoalertamx) | [balalaika](instances/balalaika/) | Se agregó `sismoalerta.mx` y se quitó `rabade.mx`, que se migró a [bombay](instances/bombay/). NGINX ya no acepta TLS 1.0 y 1.1 y rechaza las visitas por IP |
 | [2026‑12‑30](instances/bombay/README.md#2026-12-30-túnel-de-privatebyte-firewall-y-sitios-web) | [bombay](instances/bombay/) | IP pública fija por un túnel de WireGuard a PrivateByte, con firewall propio. NGINX sirve `rabade.xyz`, `rabade.mx` y los dominios de Meshtitlan, y rechaza las visitas por IP |
 | [2026‑12‑29](hosts/savoy/README.md#2026-12-29-firewall-de-savoy-y-de-sbc) | [savoy](hosts/savoy/) | Firewall nuevo: la *hipermegaRHED* solo alcanza la página web y ping, y `SBC` queda aislada de las demás redes |
 | [2026‑12‑29](hosts/la-faena/README.md#2026-12-29-ajustes-al-firewall) | [la-faena](hosts/la-faena/) | La `LAN` y la tailnet entran completas al hipervisor, y `VPS` sale a internet con los mismos límites que en [salon-corona](hosts/salon-corona/) |

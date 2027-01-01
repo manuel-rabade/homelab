@@ -1,0 +1,37 @@
+server {
+  listen 80;
+  server_name ops.rabade.net;
+  include snippets/https-redirect.conf;
+}
+
+server {
+  listen 443 ssl;
+  server_name ops.rabade.net;
+
+  ssl_certificate /etc/letsencrypt/live/ops.rabade.net/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/ops.rabade.net/privkey.pem;
+
+  root /home/manuel/www/opodsync/server;
+  index index.php index.html;
+
+  access_log /var/log/nginx/opodsync.access.log;
+  error_log /var/log/nginx/opodsync.error.log;
+
+  location ~ /\. {
+    deny all;
+  }
+
+  location ~ ^/(lib|data|templates|sql)(/|$) {
+    return 404;
+  }
+
+  location / {
+    try_files $uri $uri/ /index.php?$query_string;
+  }
+
+  location ~ \.php$ {
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass 127.0.0.1:9000;
+    fastcgi_param HTTP_AUTHORIZATION $http_authorization;
+  }
+}

@@ -1,0 +1,27 @@
+server {
+  listen 80;
+  server_name rabade.com;
+  include snippets/https-redirect.conf;
+}
+
+server {
+  listen 443 ssl;
+  server_name rabade.com;
+
+  ssl_certificate /etc/letsencrypt/live/rabade.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/rabade.com/privkey.pem;
+
+  root /home/manuel/www/rabade;
+  index index.html;
+
+  access_log /var/log/nginx/rabade.access.log;
+  error_log /var/log/nginx/rabade.error.log;
+
+  location ~ /\. {
+    deny all;
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}

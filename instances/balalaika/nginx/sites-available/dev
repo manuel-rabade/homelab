@@ -1,0 +1,40 @@
+server {
+  listen 80;
+  server_name rabade.dev;
+  include snippets/https-redirect.conf;
+}
+
+server {
+  listen 443 ssl;
+  server_name rabade.dev;
+
+  ssl_certificate /etc/letsencrypt/live/rabade.dev/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/rabade.dev/privkey.pem;
+
+  root /home/manuel/dev;
+  index index.php index.html;
+
+  access_log /var/log/nginx/dev.access.log;
+  error_log /var/log/nginx/dev.error.log;
+
+  location ~ /\. {
+    deny all;
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+
+  # Exact match, so it wins over the generic PHP block below.
+  location = /phpinfo.php {
+    auth_basic "Restricted";
+    auth_basic_user_file /etc/nginx/htpasswd;
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass 127.0.0.1:9000;
+  }
+
+  location ~ \.php$ {
+    include snippets/fastcgi-php.conf;
+    fastcgi_pass 127.0.0.1:9000;
+  }
+}

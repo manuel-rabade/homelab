@@ -15,9 +15,10 @@
 ## Servicios
 
 - Hospeda sitios web.
-  - Página personal: [rabade.net](https://rabade.net) y [rabade.mx](https://rabade.mx)
+  - Página personal: [rabade.net](https://rabade.net)
   - Sitio de experimentos: [rabade.dev](https://rabade.dev)
   - Sitio pendiente: [rabade.com](https://rabade.com)
+  - Sismo Alerta: [sismoalerta.mx](https://sismoalerta.mx)
   - Fotoetnografías de la pandemia: [fotoetnografiasdelapandemia.com](https://fotoetnografiasdelapandemia.com)
 - Servidor de [oPodSync](https://ops.rabade.net) para sincronizar mi historial de podcasts escuchados en AntennaPod.
 - Aloja depósitos Git personales.
@@ -34,10 +35,21 @@
 
 ## Archivos de configuración y scripts
 
-- `/etc/nginx/nginx.conf`: configuración general de NGINX.
-- `/etc/nginx/sites-available/`: una configuración por dominio, habilitada con un enlace en `/etc/nginx/sites-enabled/`; la de `rabade.net` incluye la redirección de `rabade.mx`, y `rabade.com` es el sitio por omisión.
-- `/etc/letsencrypt/`: certificados de certbot.
+- `/etc/nginx/nginx.conf`: configuración general de NGINX, modificada para aceptar solo TLS 1.2 y 1.3 y ocultar la versión.
+- [nginx/sites-available/](nginx/sites-available/): un archivo por sitio, que en la instancia vive en `/etc/nginx/sites-available/` y se habilita con un enlace en `/etc/nginx/sites-enabled/`.
+  - [homepage](nginx/sites-available/homepage): `rabade.net`, servido desde `~/www/homepage/public`.
+  - [dev](nginx/sites-available/dev): `rabade.dev`, servido desde `~/dev`, con PHP y un `phpinfo.php` de diagnóstico.
+  - [rabade](nginx/sites-available/rabade): `rabade.com`, servido desde `~/www/rabade`.
+  - [sismoalerta](nginx/sites-available/sismoalerta): `sismoalerta.mx`, servido desde `~/www/sismoalerta`.
+  - [fotoetnografiasdelapandemia](nginx/sites-available/fotoetnografiasdelapandemia): `fotoetnografiasdelapandemia.com`, servido desde `~/www/fotoetnografiasdelapandemia`, con PHP.
+  - [opodsync](nginx/sites-available/opodsync): `ops.rabade.net`, servido desde `~/www/opodsync/server`, con PHP.
+  - [reject](nginx/sites-available/reject): rechaza las visitas por IP o con un nombre desconocido.
+- [nginx/snippets/https-redirect.conf](nginx/snippets/https-redirect.conf): atiende en el puerto `80` la validación de certbot, en `/var/www/html`, y manda lo demás a HTTPS. En la instancia vive en `/etc/nginx/snippets/`.
+- `/etc/nginx/htpasswd`: usuario y contraseña de `phpinfo.php`.
+- `/etc/php/8.2/fpm/pool.d/www.conf`: PHP-FPM, que escucha solo en `127.0.0.1:9000`.
+- `/etc/letsencrypt/`: certificados de certbot, uno por dominio. `cli.ini` recarga NGINX al renovarlos.
 - `/etc/systemd/resolved.conf.d/no-llmnr.conf`: desactiva LLMNR en systemd-resolved.
+- `~/git/`: depósitos Git. El hook `homepage/hooks/post-receive` publica la página personal en `~/www/homepage`.
 - `~/www/opodsync/server/data/config.local.php`: configuración de oPodSync.
 
 ## Mantenimiento
@@ -45,9 +57,11 @@
 - [ ] Tareas comunes de Linux: [MAINTENANCE.md](../../MAINTENANCE.md#linux)
   - No aplican la revisión de `/etc/hosts` ni la verificación del DNS local: `balalaika` está fuera del homelab.
 - [ ] Verificar estado de NGINX: `systemctl status nginx`
-- [ ] Revisar la vigencia de los certificados SSL: `certbot certificates`
+- [ ] Verificar estado de PHP-FPM: `systemctl status php8.2-fpm`
 - [ ] Verificar que los sitios web respondan: `curl -sI https://<sitio>`
-  - Cada sitio de `## Servicios` debe responder `200` con `Server: nginx`, sin versión; `rabade.mx` responde `302` hacia `rabade.net`.
+  - Cada sitio de `## Servicios` debe responder `200` con `Server: nginx`, sin versión.
+- [ ] Revisar la vigencia de los certificados SSL: `certbot certificates`
+- [ ] Probar la renovación de los certificados: `certbot renew --dry-run`
 - [ ] Revisar la versión de oPodSync: `git -C ~/www/opodsync describe --tags`
   - Compararla con la última de [oPodSync tags](https://github.com/kd2org/opodsync/tags); si hay una nueva, seguir los pasos de [MAINTENANCE.md](../../MAINTENANCE.md#versiones-nuevas).
   - Sus notas están en [CHANGES.md](https://github.com/kd2org/opodsync/blob/main/CHANGES.md).
@@ -73,6 +87,61 @@
   - `~/www/opodsync/server/data/debug.log` crece sin límite y ya pesa más de 10 MB; no tiene regla en `/etc/logrotate.d/`.
 
 ## Bitácora
+
+### 2026-12-31 NGINX, certbot y sismoalerta.mx
+
+#### Configuración de NGINX y certbot
+
+La configuración de NGINX y certbot se dejó con la misma estructura que en [bombay](../bombay/), después de respaldar la anterior. El respaldo contiene las llaves privadas de los certificados, así que al terminar se bajó a la laptop y se borró de `balalaika`:
+
+```bash
+sudo tar -C /etc -czf /root/nginx-letsencrypt-20261231.tar.gz nginx letsencrypt
+```
+
+- Las visitas por IP o con un nombre desconocido se rechazan. Antes caían en `rabade.com`, que por HTTP tampoco pasaba a HTTPS.
+  ```bash
+  sudo ln -s ../sites-available/reject /etc/nginx/sites-enabled/reject
+  ```
+- NGINX dejó de aceptar TLS 1.0 y 1.1 y de escuchar en IPv6, que la instancia no tiene.
+  ```bash
+  sudo sed -i -E 's/^(\s*)ssl_protocols .*/\1ssl_protocols TLSv1.2 TLSv1.3;/' /etc/nginx/nginx.conf
+  sudo nginx -t && sudo systemctl reload nginx
+  ```
+- `phpinfo.php` en `rabade.dev` estaba abierto a todo internet, y ahora pide contraseña.
+  ```bash
+  h=$(openssl passwd -6)
+  sudo install -m 640 -g www-data /dev/null /etc/nginx/htpasswd
+  echo "<usuario>:$h" | sudo tee /etc/nginx/htpasswd >/dev/null
+  ```
+- El home pasó a `711` con `chmod 711 ~`, para que los demás usuarios no puedan listarlo.
+- Certbot valida todos los dominios en `/var/www/html`, ya no en la carpeta de cada sitio.
+  ```bash
+  sudo sh -c "sed -i -E 's#= /home/manuel/[^,]*#= /var/www/html#' /etc/letsencrypt/renewal/*.conf"
+  ```
+- Se quitaron los bloques de `rabade.mx` y su certificado, porque el dominio pasó a [bombay](../bombay/).
+  ```bash
+  sudo certbot delete --non-interactive --cert-name rabade.mx
+  ```
+
+Los sitios respondieron igual que antes del cambio, AntennaPod volvió a sincronizar con oPodSync y el ensayo de renovación pasó con los cinco certificados que quedaron.
+
+#### Sitio de Sismo Alerta
+
+Se agregó `sismoalerta.mx`, con una página que redirige a su depósito en GitHub, igual que la de `rabade.dev`:
+
+```bash
+mkdir ~/www/sismoalerta
+sed 's#github.com/manuel-rabade#github.com/manuel-rabade/sismo_alerta#g' ~/dev/index.html > ~/www/sismoalerta/index.html
+```
+
+NGINX rechaza los dominios que no conoce y no carga un sitio sin su certificado, así que primero se habilitó [sismoalerta](nginx/sites-available/sismoalerta) solo con el bloque del puerto `80`. Con el certificado listo se copió el archivo completo y se recargó NGINX:
+
+```bash
+sudo ln -s ../sites-available/sismoalerta /etc/nginx/sites-enabled/sismoalerta
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot certonly --non-interactive --webroot -w /var/www/html -d sismoalerta.mx
+sudo nginx -t && sudo systemctl reload nginx
+```
 
 ### 2026-12-26 Conexión a la tailnet del homelab
 
