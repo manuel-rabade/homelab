@@ -87,7 +87,7 @@ Las máquinas virtuales y contenedores del homelab, cada instancia con su págin
 | [balalaika](instances/balalaika/) | Servidor público | VM en [GCP](https://cloud.google.com) con [Debian](https://www.debian.org) 12 (bookworm) | `WAN`&nbsp;34.67.134.108<br>`VPN`&nbsp;tailnet |
 | [el-regio](instances/el-regio/) | Inferencia de LLMs | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.2 |
 | [la-barata](instances/la-barata/) | Aplicaciones de IA | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.3 |
-| [bombay](instances/bombay/) | Servidor público | VM en [la-faena](hosts/la-faena/) con [Debian](https://www.debian.org) 13 (trixie) | `VPS`&nbsp;192.168.7.2 |
+| [bombay](instances/bombay/) | Servidor público | VM en [la-faena](hosts/la-faena/) con [Debian](https://www.debian.org) 13 (trixie) | `WAN`&nbsp;144.225.93.230<br>`VPS`&nbsp;192.168.7.2 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -119,6 +119,7 @@ Vista agregada del trabajo registrado en cada equipo, de lo más reciente a lo m
 
 | Fecha | Equipo | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑30](instances/bombay/README.md#2026-12-30-túnel-de-privatebyte-firewall-y-sitios-web) | [bombay](instances/bombay/) | IP pública fija por un túnel de WireGuard a PrivateByte, con firewall propio. NGINX sirve `rabade.xyz`, `rabade.mx` y los dominios de Meshtitlan, y rechaza las visitas por IP |
 | [2026‑12‑29](hosts/savoy/README.md#2026-12-29-firewall-de-savoy-y-de-sbc) | [savoy](hosts/savoy/) | Firewall nuevo: la *hipermegaRHED* solo alcanza la página web y ping, y `SBC` queda aislada de las demás redes |
 | [2026‑12‑29](hosts/la-faena/README.md#2026-12-29-ajustes-al-firewall) | [la-faena](hosts/la-faena/) | La `LAN` y la tailnet entran completas al hipervisor, y `VPS` sale a internet con los mismos límites que en [salon-corona](hosts/salon-corona/) |
 | [2026‑12‑29](instances/bombay/README.md#2026-12-29-instalación-de-bombay) | [bombay](instances/bombay/) | Alta de la primera máquina virtual de [la-faena](hosts/la-faena/), un servidor público con Debian 13. Sale a internet y no alcanza al resto del homelab |

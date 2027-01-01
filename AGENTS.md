@@ -155,7 +155,7 @@ Each instance has a folder `instances/hostname/` whose `README.md` is its source
   - Graphics: only when the instance has access to a GPU (`AMD Radeon 780M (compartida por el hipervisor)`).
   - RAM: `<capacity> RAM` (`16 GB RAM`).
   - Storage: one sub-bullet per volume, `/` first, reading `` <capacity> en `<mount point>` ``, with what it holds and whether it is backed up in parentheses when it matters (`` 200 GB en `/srv` (modelos, sin respaldo) ``). A rented instance gives the kind of disk and the provider's name for it there (`` 30 GB en `/` (HDD, `pd-standard`) ``).
-- `- Redes:` as on a host page, plus `` `WAN` IP `` for the public IP of a rented instance. `WAN` is only that label, not a zone of the homelab, so it stays out of [Redes](#redes).
+- `- Redes:` as on a host page, plus `` `WAN` IP `` for the public IP of an instance, whether it comes with a rented one or through a tunnel. `WAN` is only that label, not a zone of the homelab, so it stays out of [Redes](#redes).
 
 The hypervisor's page links its instances from `## Servicios` without repeating their details.
 

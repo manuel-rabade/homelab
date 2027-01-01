@@ -1,0 +1,48 @@
+server {
+  listen 80;
+  server_name meshtitlan.net meshtitlan.com meshtitlan.org;
+  include snippets/https-redirect.conf;
+}
+
+server {
+  listen 443 ssl;
+  server_name meshtitlan.net;
+
+  ssl_certificate /etc/letsencrypt/live/meshtitlan.net/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/meshtitlan.net/privkey.pem;
+
+  root /home/manuel/www/meshtitlan;
+  index index.html;
+
+  access_log /var/log/nginx/meshtitlan.access.log;
+  error_log /var/log/nginx/meshtitlan.error.log;
+
+  location ~ /\. {
+    deny all;
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}
+
+# 302 because the main domain may change.
+server {
+  listen 443 ssl;
+  server_name meshtitlan.com;
+
+  ssl_certificate /etc/letsencrypt/live/meshtitlan.com/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/meshtitlan.com/privkey.pem;
+
+  return 302 https://meshtitlan.net$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  server_name meshtitlan.org;
+
+  ssl_certificate /etc/letsencrypt/live/meshtitlan.org/fullchain.pem;
+  ssl_certificate_key /etc/letsencrypt/live/meshtitlan.org/privkey.pem;
+
+  return 302 https://meshtitlan.net$request_uri;
+}
