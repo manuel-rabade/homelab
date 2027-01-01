@@ -80,7 +80,7 @@ Las computadoras administradas del homelab, sin contar las personales, cada una 
 
 ## Instancias
 
-Las máquinas virtuales y contenedores del homelab, cada instancia con su página en [instances/](instances/) como fuente de verdad. En [covadonga](hosts/covadonga/) viven las privadas: [el-regio](instances/el-regio/) corre modelos de IA local y [la-barata](instances/la-barata/) las aplicaciones que los usan. Las públicas son servidores para internet, sin acceso al resto del homelab: [balalaika](instances/balalaika/), rentado en la nube, y [bombay](instances/bombay/), en [la-faena](hosts/la-faena/).
+Las máquinas virtuales y contenedores del homelab, cada instancia con su página en [instances/](instances/) como fuente de verdad. En [covadonga](hosts/covadonga/) viven las privadas: [el-regio](instances/el-regio/) corre modelos de IA local y [la-barata](instances/la-barata/) las aplicaciones que los usan. Las públicas son servidores para internet, sin acceso al resto del homelab: [balalaika](instances/balalaika/), rentado en la nube, y, en [la-faena](hosts/la-faena/), [bombay](instances/bombay/) y [el-jacalito](instances/el-jacalito/), que será el servidor Matrix de la *hipermegaRHED*.
 
 | Hostname | Propósito | Tipo y OS | Redes |
 | -------- | --------- | --------- | ----- |
@@ -88,6 +88,7 @@ Las máquinas virtuales y contenedores del homelab, cada instancia con su págin
 | [el-regio](instances/el-regio/) | Inferencia de LLMs | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.2 |
 | [la-barata](instances/la-barata/) | Aplicaciones de IA | LXC en [covadonga](hosts/covadonga/) con [Ubuntu](https://ubuntu.com) 26.04 LTS | `VMS`&nbsp;192.168.5.3 |
 | [bombay](instances/bombay/) | Servidor público | VM en [la-faena](hosts/la-faena/) con [Debian](https://www.debian.org) 13 (trixie) | `WAN`&nbsp;144.225.93.230<br>`VPS`&nbsp;192.168.7.2 |
+| [el-jacalito](instances/el-jacalito/) | Servidor Matrix | VM en [la-faena](hosts/la-faena/) con [Debian](https://www.debian.org) 13 (trixie) | `VPS`&nbsp;192.168.7.3 |
 
 ## Dispositivos IoT y Multimedia
 
@@ -119,6 +120,7 @@ Vista agregada del trabajo registrado en cada equipo, de lo más reciente a lo m
 
 | Fecha | Equipo | Descripción |
 | ----- | ---- | ----------- |
+| [2026‑12‑31](instances/el-jacalito/README.md#2026-12-31-instalación-de-el-jacalito) | [el-jacalito](instances/el-jacalito/) | Alta de la máquina virtual para el servidor Matrix de la *hipermegaRHED* con Debian 13. Sale a internet y no alcanza al resto del homelab |
 | [2026‑12‑31](instances/balalaika/README.md#2026-12-31-nginx-certbot-y-sismoalertamx) | [balalaika](instances/balalaika/) | Se agregó `sismoalerta.mx` y se quitó `rabade.mx`, que se migró a [bombay](instances/bombay/). NGINX ya no acepta TLS 1.0 y 1.1 y rechaza las visitas por IP |
 | [2026‑12‑30](instances/bombay/README.md#2026-12-30-túnel-de-privatebyte-firewall-y-sitios-web) | [bombay](instances/bombay/) | IP pública fija por un túnel de WireGuard a PrivateByte, con firewall propio. NGINX sirve `rabade.xyz`, `rabade.mx` y los dominios de Meshtitlan, y rechaza las visitas por IP |
 | [2026‑12‑29](hosts/savoy/README.md#2026-12-29-firewall-de-savoy-y-de-sbc) | [savoy](hosts/savoy/) | Firewall nuevo: la *hipermegaRHED* solo alcanza la página web y ping, y `SBC` queda aislada de las demás redes |

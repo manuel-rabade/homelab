@@ -17,6 +17,7 @@
 
 - Hipervisor para contenedores LXC y máquinas virtuales en la `DMZ`, conectado por Wi-Fi.
   - [bombay](../../instances/bombay/): máquina virtual para el servidor público del homelab.
+  - [el-jacalito](../../instances/el-jacalito/): máquina virtual para el servidor Matrix de la *hipermegaRHED*.
 - Gateway de `VPS`, la red interna de las instancias.
 
 ## Referencias
@@ -66,7 +67,6 @@
   - El kernel lo marca como inestable y usa `hpet`, que es más lento.
 - [ ] Endurecer los permisos de `/etc/network/interfaces`
   - Con `600`, la interfaz web no puede leer las redes, porque corre como `www-data`.
-- [ ] Instalar el servidor Matrix de la *hipermegaRHED*
 
 ## Bitácora
 

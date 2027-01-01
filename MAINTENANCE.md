@@ -15,7 +15,7 @@ Rutina base, según el tipo de equipo.
 
 ### Linux
 
-Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/), [balalaika](instances/balalaika/) y [bombay](instances/bombay/). Las excepciones se anotan en la página de cada equipo.
+Aplica a [la-esperanza](hosts/la-esperanza/), [savoy](hosts/savoy/), [dux-de-venecia](hosts/dux-de-venecia/), [balalaika](instances/balalaika/), [bombay](instances/bombay/) y [el-jacalito](instances/el-jacalito/). Las excepciones se anotan en la página de cada equipo.
 
 - [ ] Revisar servicios caídos y errores antes de empezar: `systemctl --failed`, `systemctl --user --failed` y `journalctl -b -p err`
 - [ ] Revisar uso de disco: `df -h -x tmpfs -x devtmpfs -x overlay -x efivarfs`
