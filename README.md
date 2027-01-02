@@ -10,6 +10,7 @@
 
 Fuente de verdad de mi infraestructura casera: [redes](#redes), [computadoras](#computadoras-y-equipos), [instancias](#instancias) y [dispositivos](#dispositivos-iot-y-multimedia), más la [bitácora](#bitácora) del trabajo hecho en cada equipo.
 
+- [DNS.md](DNS.md): configuración de DNS para dominios.
 - [MAINTENANCE.md](MAINTENANCE.md): tareas de mantenimiento comunes.
 - [TODO.md](TODO.md): pendientes para mejorar el homelab.
 - [LICENSE](LICENSE): licencia del depósito (CC0 1.0).
